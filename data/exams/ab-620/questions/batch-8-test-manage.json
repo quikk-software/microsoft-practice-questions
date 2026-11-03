@@ -25,11 +25,11 @@
       }
     ],
     "correct": "a",
-    "explanation": "Der Preview-Tab ist für schnelle, informelle Checks – ohne Metriken und ohne wiederholbare Läufe. Der Evaluate-Tab führt ein gespeichertes Testset aus, bewertet die Antworten und speichert jeden Lauf separat, sodass sich Baseline und spätere Läufe vergleichen lassen.",
+    "explanation": "Der Preview-Tab ist für schnelle, interaktive Checks während des Bauens gedacht, führt aber kein gespeichertes, bewertetes Testset aus. Der Evaluate-Tab führt ein gespeichertes Testset aus, bewertet die Antworten und speichert jeden Lauf separat, sodass sich Baseline und spätere Läufe vergleichen lassen.",
     "source": {
       "title": "Plan and run agent evaluations",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations",
-      "quote": "Results from the Preview tab are informal because they don't record metrics or let you run the same set of inputs across multiple sessions."
+      "quote": "The Preview tab supports interactive testing, but it doesn't run a saved, scored test set in the way the Evaluate tab does."
     }
   },
   {
@@ -102,17 +102,17 @@
     "id": "ab620-130",
     "type": "single-choice",
     "skillArea": "test-manage",
-    "topic": "Authenticated user profile",
+    "topic": "Evaluation user profile",
     "difficulty": "hard",
-    "prompt": "An evaluation run returns perfect scores, but published employees report access errors when the agent reads a SharePoint knowledge source. Which evaluation setting most likely caused the blind spot?",
+    "prompt": "An evaluation run returns perfect scores, but published employees report access errors when the agent reads a SharePoint knowledge source. The maker ran the evaluation while signed in with their own administrator account. What caused the blind spot?",
     "options": [
       {
         "id": "a",
-        "text": "The authenticated user profile had broader permissions than the intended users"
+        "text": "The evaluation ran under the maker's signed-in profile with broader access"
       },
       {
         "id": "b",
-        "text": "The test method was set to General quality instead of an expected-response comparison method"
+        "text": "The test method was General quality instead of an expected-response comparison method"
       },
       {
         "id": "c",
@@ -124,11 +124,11 @@
       }
     ],
     "correct": "a",
-    "explanation": "Das Authenticated user profile ist die Identität, mit der die Evaluation Wissensquellen und Tools aufruft. Es sollte die Berechtigungen der Zielnutzer widerspiegeln – sonst bleiben Berechtigungsfehler unentdeckt. Auch nach dem Publish gilt: mit einem Standardnutzerkonto validieren, nicht als Autor oder Admin.",
+    "explanation": "Evaluationen und Tool-Verbindungen laufen mit dem Profil des aktuell angemeldeten Nutzers; ein anderes lässt sich nicht auswählen. Um mit typischen Nutzerrechten zu evaluieren, abmelden, mit einem passenden Testkonto anmelden und dann evaluieren. Auch nach dem Publish mit einem Standardnutzerkonto validieren, nicht als Autor oder Admin.",
     "source": {
       "title": "Plan and run agent evaluations",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations",
-      "quote": "Authenticated user profile: The user identity the evaluation uses when calling knowledge sources and tools. Select a profile that reflects the permissions of your intended users."
+      "quote": "To evaluate with typical user permissions, sign out, sign in with an appropriate test account, and then start the evaluation."
     }
   },
   {
@@ -141,7 +141,7 @@
     "left": [
       {
         "id": "l1",
-        "text": "Low completeness"
+        "text": "Incomplete response"
       },
       {
         "id": "l2",
@@ -180,7 +180,7 @@
       "l3": "r3",
       "l4": "r4"
     },
-    "explanation": "Die Ergebnistabelle ordnet Signale Ursachen zu: geringe Vollständigkeit → fehlendes/nicht abgerufenes Wissen; falsches Tool → Tool-Name/Beschreibung; falscher Agent → überlappende Beschreibungen; Delegationsfehler → Connected Agent nicht veröffentlicht, nicht geteilt oder in anderer Umgebung; Capability-Fehler → Verbindung/Berechtigung/Konfiguration.",
+    "explanation": "Die Ergebnistabelle ordnet Signale Ursachen zu: unvollständige Antwort → fehlendes/nicht abgerufenes Wissen; falsches Tool → Tool-Name/Beschreibung; falscher Agent → überlappende Beschreibungen; Delegationsfehler → Connected Agent nicht veröffentlicht, nicht geteilt oder in anderer Umgebung; Capability-Fehler → Verbindung/Berechtigung/Konfiguration. Relevanz und Vollständigkeit sind Qualitäten für die Prüfung, keine separaten Teil-Scores.",
     "source": {
       "title": "Plan and run agent evaluations",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations",
@@ -257,33 +257,33 @@
     "id": "ab620-134",
     "type": "single-choice",
     "skillArea": "test-manage",
-    "topic": "Publishing to Teams and Copilot",
+    "topic": "Publishing vs. distribution",
     "difficulty": "easy",
-    "prompt": "A maker publishes an agent and adds the Teams and Microsoft Copilot channel but clears Make agent available in Microsoft Copilot. Where is the agent available?",
+    "prompt": "A maker publishes an agent and configures Teams and Microsoft Copilot in the Publish agent dialog. The tenant policy prevents the maker from installing the agent or submitting it to the catalog. How should the maker treat the result?",
     "options": [
       {
         "id": "a",
-        "text": "Only in Microsoft Teams"
+        "text": "The agent is available to users, because a successful publish creates the live version in both channels"
       },
       {
         "id": "b",
-        "text": "Only in Microsoft Copilot"
+        "text": "Not as available; work with the admin on the approval path and validate once users can access it"
       },
       {
         "id": "c",
-        "text": "In both Teams and Microsoft Copilot"
+        "text": "As available in Teams only, because Microsoft Copilot requires a separate catalog submission"
       },
       {
         "id": "d",
-        "text": "In neither until an administrator approves the submission"
+        "text": "As available after republishing, because a second publish bypasses the catalog policy"
       }
     ],
-    "correct": "a",
-    "explanation": "Bleibt „Make agent available in Microsoft Copilot“ aktiviert, ist der Agent in Teams und Microsoft Copilot verfügbar; wird die Option entfernt, nur in Teams. Nach Inhaltsänderungen muss erneut veröffentlicht werden, damit verbundene Kanäle den aktuellen Stand erhalten.",
+    "correct": "b",
+    "explanation": "Veröffentlichen erzeugt die Live-Version; Nutzer brauchen zusätzlich Zugriff über einen konfigurierten Kanal und einen erlaubten Sharing- oder Katalogpfad. Verhindert die Tenant-Richtlinie Installation oder Katalogeintrag, gilt das Publish nicht als Verfügbarkeit. Validierung erst, wenn der Agent im Zielkanal mit einem Standardkonto erreichbar ist.",
     "source": {
       "title": "Publish and validate in channels",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/4-publish-validate-channels",
-      "quote": "If you clear this option, the agent is available only in Teams."
+      "quote": "Publishing and distribution are separate checks."
     }
   },
   {
@@ -323,33 +323,33 @@
     "id": "ab620-136",
     "type": "single-choice",
     "skillArea": "test-manage",
-    "topic": "Distribution in Teams",
+    "topic": "Distribution options on the GitHub Copilot harness",
     "difficulty": "medium",
-    "prompt": "An organization wants an approved agent to appear automatically, pinned, for every member of the support team in Teams without each person installing it. Which distribution path provides this?",
+    "prompt": "A maker publishes a GitHub Copilot harness agent and looks for Availability options to copy an installation link and for Built with Power Platform discovery, as described in standard harness guides. What does the learning content advise?",
     "options": [
       {
         "id": "a",
-        "text": "Preinstallation via a Teams app setup policy configured by an administrator"
+        "text": "Don't assume those controls exist; use the options shown and confirm the path with the admin"
       },
       {
         "id": "b",
-        "text": "An installation link copied from Availability options and sent to the team by email"
+        "text": "Enable Availability options in Settings > Safety & access, where they are hidden by default"
       },
       {
         "id": "c",
-        "text": "Shared-user discovery in the Built with Power Platform section of the app store"
+        "text": "Republish the agent to the Demo website, which generates the installation link for Teams"
       },
       {
         "id": "d",
-        "text": "Publishing the agent to the Demo website channel with Direct Line security"
+        "text": "Convert the agent to the standard harness, because only that harness can be distributed in Teams"
       }
     ],
     "correct": "a",
-    "explanation": "Verteilungswege: Installationslink (für Nutzer mit Zugriff), Shared-user discovery im App Store, organisationsweite Verfügbarkeit nach Admin-Freigabe und Preinstallation – ein Teams-Admin installiert und pinnt den freigegebenen Agenten per App-Setup-Richtlinie für ausgewählte Nutzer. Alle Wege hängen von Tenant-Richtlinien ab.",
+    "explanation": "Kanal- und Verteiloptionen variieren je Erlebnis und Tenant-Richtlinie. Standard-Harness-Steuerungen wie „Availability options“ oder „Built with Power Platform“ sind in diesem Erlebnis nicht vorauszusetzen. Die angezeigten Optionen nutzen und den Verteilpfad mit dem Admin klären; ein Wechsel der Harness ist nach der Erstellung nicht möglich.",
     "source": {
       "title": "Publish and validate in channels",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/4-publish-validate-channels",
-      "quote": "Preinstallation: A Teams administrator can use an app setup policy to install and pin the approved agent for selected users."
+      "quote": "Follow the options shown in your environment and contact your administrator to confirm the distribution path."
     }
   },
   {

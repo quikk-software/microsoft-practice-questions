@@ -1,62 +1,63 @@
 ---
-title: "Understand multi-agent architectures in Copilot Studio"
+title: "Decide when to use multiple agents"
 url: "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures"
 uid: "learn.wwl.design-multi-agent-solutions-copilot-studio.understand-multi-agent-architectures"
 module: "design-multi-agent-solutions-copilot-studio"
 moduleTitle: "Design multi-agent solutions in Microsoft Copilot Studio"
-learningPath: "learn.wwl.design-build-multi-agent-solutions-copilot-studio"
+learningPath: "learn.wwl.design-build-connected-agent-solutions-github-copilot-copilot-studio"
 ---
-# Understand multi-agent architectures in Copilot Studio
+# Decide when to use multiple agents
 
-A single agent can accumulate tools and knowledge rapidly as new requirements emerge. At first, that may be by design: one place to configure and one interface to maintain. Over time, as scope expands, that simplicity can become a liability. Multi-agent architectures exist to address a set of structural problems that a single agent can't solve on its own.
+Whether a solution needs more than one agent is the first decision in designing a multi-agent solution. In this unit, you learn what a multi-agent architecture is, which structural signals justify separate agents, and how to weigh the tradeoffs they introduce.
 
-## What makes an architecture "multi-agent"
+## How a multi-agent architecture works
 
-In a **multi-agent architecture**, multiple agents coordinate to handle tasks that exceed what a single agent can efficiently manage alone. Rather than one agent managing every action, such as billing inquiries, technical troubleshooting, and account changes, responsibilities are distributed across agents, each focused on what it does best.
+In a multi-agent architecture, a **primary agent** delegates parts of the work to other agents. Each of those agents has its own instructions, knowledge, and tools, so it can focus on one area of the solution. The primary agent is a single front door that routes requests to the right agent.
 
-In Copilot Studio, multi-agent solutions take two forms: **child agents**, which are built inside your main agent and add modularity without external dependencies, and **connected agents**, which are separately deployed agents your main agent communicates with at runtime. The two forms can be used independently or together. The next two units examine each in detail.
+A **connected agent** is a separately published agent that a primary agent delegates to. When a request falls within a connected agent's domain, the primary agent hands the request to it. The connected agent then runs its own orchestration to decide how to handle the request with its own instructions, knowledge, and tools.
 
-## When a multi-agent approach makes sense
+The primary agent decides when to delegate by considering:
 
-The most reliable signal that a multi-agent architecture is worth considering is **routing accuracy degradation** in your main agent. As a rule of thumb, when an agent reaches 30–40 choices of action (including topics, tools, and connected agents), the orchestration layer starts to struggle with precision. This threshold isn't a hard limit, and agents with fewer actions but similarly described tools can hit the same ceiling. It's a practical threshold, and one you should validate against your own evaluations.
+*   Each agent's name and description
+*   The user's message and the conversation context
+*   The primary agent's own instructions
 
-Fabrikam's support agent illustrates this exactly. A single agent accumulated billing workflows, technical troubleshooting sequences, and account management actions, each maintained by a different team. Once the agent surpassed 40 actions, routing became inconsistent: queries that should have triggered a billing topic would instead invoke a technical workflow, and updates from one team's actions would unexpectedly affect behavior owned by another. A multi-agent redesign lets each domain team own and maintain their own specialist agent independently, while an orchestrator routes customer requests to the right place.
+Clear, distinct descriptions help the primary agent route each request to the right agent. Overlapping descriptions make that routing decision harder.
 
-Beyond routing accuracy, other structural reasons to consider multiple agents include:
+## Start with one agent
 
-*   Multiple teams manage different parts of the solution independently
-*   Agents need separate authentication, security controls, or model configuration
-*   You need to apply different application lifecycle management (ALM) processes to different parts of the solution
-*   An agent's capability would be reused across multiple orchestrators (effectively treating it as a shared service agent)
-*   You need to publish and maintain agents separately, and make them available directly on independent channels, as well as being usable by other agents.
+Start with a single agent. Add agents only when you can name a structural boundary that one agent can't handle well, such as parts that different teams own and update independently. A single agent gives you one set of instructions to maintain, one agent to test, and one agent to publish and govern. For example, if one small team manages a solution that responds to a single intent or completes a single task, that solution usually belongs in one agent.
 
-These conditions don't all need to be present at once. Even one clear organizational boundary (like independent team ownership across three business domains) can be a valid reason to separate agents.
+When an agent's behavior falls short, try the smallest change that makes it reliable before you split the agent. If requests reach the wrong capability, start by reviewing your descriptions and instructions to see whether you can make them more distinct. If the agent needs a new capability, consider adding it to the same agent as a tool or knowledge source. A separate agent is a larger change, so save it for problems that smaller changes don't solve.
 
-## When to maintain a single agent
+## When a structural boundary justifies separate agents
 
-A multi-agent approach comes with tradeoffs. Before adding that complexity to your solution, consider whether it's actually needed.
+Look for these signals that part of a solution needs its own agent:
 
-If you're building a focused FAQ bot that provides generative answers from a single knowledge source, there's no reason to introduce orchestration overhead. A single agent handles the job cleanly, is easier to test, and has no orchestration latency to manage. Adding agents to a simple solution creates work without creating value.
+*   **Team ownership**: Different teams own and maintain different parts of the solution independently.
+*   **Distinct domains**: The solution spans large, distinct domains that each need their own instructions, knowledge, and tools.
+*   **Reuse**: More than one primary agent needs the same capability.
 
-A single-agent architecture is likely the appropriate choice when:
+One of these signals on its own can be enough reason to consider a separate agent.
 
-*   The solution responds to a single intent or completes a single task
-*   A single developer or small, cohesive team manages the entire solution
-*   There's no need for separate configuration, authentication, or deployment across components
-*   The agent won't be reused in other orchestrators
+At Fabrikam, the billing, technical support, and account management teams each own part of one support agent, and their updates collide. Team ownership gives Fabrikam a clear boundary to split along.
 
-A practical approach is to start with one agent and split into multiple agents only when you clearly see a structural boundary or limitation that the single agent can't handle well.
+**Guiding question**: Think about an agent you own or plan to build. Does its scope span distinct domains or involve different teams owning different parts, or is it a focused, single-purpose solution one agent can handle? What signal would tell you it's time to reconsider the architecture?
 
-**Guiding question:** Think about an agent you've built or are planning to build. Does the scope span multiple distinct domains, involve different teams owning different parts, or include enough actions that routing accuracy might degrade? Or is it a focused, single-purpose solution a single agent can handle cleanly? What would be the signal that tells you it's time to reconsider the architecture?
+## How the harness affects the decision
 
-## Tradeoffs to consider
+On the standard harness, three more considerations apply:
 
-Every connected agent you add introduces **orchestration hops**: extra round-trips where the main agent identifies the right connected agent, and that connected agent's own orchestration layer processes the request. These extra hops add latency to the end-user experience. Depending on an agent's use case, latency might be a real factor in the decision.
+*   **Separate configuration**: A part needs its own settings, such as which model it uses or how it authenticates.
+*   **Separate lifecycle**: A part needs its own application lifecycle management (ALM) process, or you need to publish it separately and make it available on its own channels.
+*   **Routing accuracy**: As a rule of thumb, routing precision can start to degrade when the primary agent has more than 30–40 choices of action (tools, topics, and other agents), or sooner when choices have similar descriptions. Review your descriptions and test the agent against your own evaluations before you split.
 
-The governance surface also expands with each agent you add. With a single agent, you test one system, configure one set of security rules, and monitor one set of transcripts. With multiple connected agents, each agent generates its own transcripts, requires its own policies, and needs to be correlated when debugging across sessions. Governance and audit controls apply to each agent.
+The way you keep a capability inside one agent also differs by harness. On the standard harness, child agents, which are lightweight agents inside the primary agent, group instructions, tools, and knowledge for a specific purpose. On the GitHub Copilot harness, you keep the capability in the agent as instructions, a skill, or a tool. A skill is a reusable, task-specific set of instructions that the agent activates when a request matches its purpose.
 
-Note
+## Weigh the tradeoffs of adding agents
 
-Because connected agents run their own orchestration layer, they can have different privileges or access to data that the parent agent doesn't. Ensure that calling a connected agent doesn't inadvertently bypass security restrictions that apply to the main agent.
+Every agent you delegate to adds an orchestration hop. The primary agent's orchestration first identifies which agent can handle the request, and then that agent runs its own orchestration to decide how to handle it. These extra hops can increase latency, and depending on the use case, that delay can affect the user experience.
 
-The right architectural choice isn't the one with the most agents or the fewest. It's the one that weighs these tradeoffs deliberately. If the structural benefits (modularity, team ownership, reuse, routing accuracy) justify the costs (latency, governance complexity, testing overhead), a multi-agent approach is worth building. If they don't, a single agent is the better answer.
+Each added agent also increases the testing, management, and governance surface of the solution. Weigh these costs against the structural benefit you identified. A clear boundary, such as independent team ownership, can justify the added latency and oversight. When you can't name a boundary, keep one agent.
+
+Once you decide that a solution needs more than one agent, the design question becomes how those agents coordinate to handle each request.

@@ -46,6 +46,18 @@
     }
   },
   {
+    "id": "acceptance-gate",
+    "term": "acceptance gate",
+    "aliases": [
+      "regression set"
+    ],
+    "definition": "Schwelle oder Bedingung, die ein Kandidatenmodell vor der Übernahme erfüllen muss – vor der Evaluation festlegen. Ablauf einer Modellmigration: Regression Set wählen (deckt alle relevanten Verhaltensweisen ab), Baseline mit dem aktuellen Modell laufen lassen und exportieren, solange es noch aktiv ist, Kandidat mit demselben Set testen, Gate für Gate vergleichen und einzelne Regressionen untersuchen – ein ähnlicher Gesamtscore genügt nicht.",
+    "source": {
+      "title": "Validate an AI model migration against acceptance gates",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/5-validate-ai-model-migration"
+    }
+  },
+  {
     "id": "access-control-allow-list",
     "term": "access control allow list",
     "aliases": [
@@ -68,7 +80,6 @@
       "human in the loop",
       "Human in the loop",
       "approval request",
-      "Request for Information",
       "Control connector"
     ],
     "definition": "Vier Aktionskategorien in Agent Flows: Built-in tools (Schleifen, Verzweigungen, Datenoperationen, Datum/Zeit, Child Flows – der Control-Connector), Connectors (Microsoft 365, ServiceNow, Salesforce …), AI capabilities (Text generieren, Prompt ausführen, Dokumente verarbeiten, Antwort an den aufrufenden Agenten) und Human in the loop (Approval, Request for Information – pausieren den Flow bis zur menschlichen Eingabe).",
@@ -125,6 +136,19 @@
     }
   },
   {
+    "id": "activity-trace",
+    "term": "activity trace",
+    "aliases": [
+      "Searched knowledge",
+      "End user preview"
+    ],
+    "definition": "Ansicht im Preview-Tab (Maker-Ansicht, End user preview aus), die zeigt, wie der Agent jede Antwort erzeugt – inklusive der durchsuchten Wissensquellen und Tool-Aufrufe. Damit lässt sich eine schwache Antwort ihrer Ursache zuordnen: Quellenauswahl, veralteter Inhalt, Anweisungen/Darstellung oder Zielgruppenzugriff; je Test nur einen Faktor ändern.",
+    "source": {
+      "title": "Validate grounded answers and refine source selection",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/4-validate-grounded-answers-refine-source-selection"
+    }
+  },
+  {
     "id": "adaptive-cards",
     "term": "Adaptive Card",
     "aliases": [
@@ -173,6 +197,18 @@
     }
   },
   {
+    "id": "agent-boundary",
+    "term": "agent boundary",
+    "aliases": [
+      "boundaries"
+    ],
+    "definition": "Teil der Agent-Anweisungen, der Zuständigkeiten abgrenzt: Eine Grenze nennt sowohl, was der Agent nicht tun darf, als auch, was er stattdessen tun soll – z. B. keine Anspruchsentscheidung treffen, sondern die Kriterien erklären und an HR verweisen. So bekommt der Nutzer eine nützliche Alternative statt nur eines Verbots.",
+    "source": {
+      "title": "Define an agent's purpose and scope",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/2-define-purpose-scope"
+    }
+  },
+  {
     "id": "agent-card",
     "term": "agent card",
     "aliases": [
@@ -201,6 +237,45 @@
     }
   },
   {
+    "id": "agent-harness",
+    "term": "agent harness",
+    "aliases": [
+      "harness",
+      "harnesses"
+    ],
+    "definition": "Koordiniert, wie ein Agent das Modell und seine Features nutzt: wann das Modell aufgerufen wird, welche Anweisungen und Informationen es erhält, wie die Antwort interpretiert wird, welche Wissensquellen und Tools verfügbar sind und was als Nächstes passiert. Copilot Studio bietet Standard-, GitHub-Copilot- und Copilot-Chat-Harness. Die Harness vor dem detaillierten Authoring wählen – Agenten lassen sich nicht zwischen GitHub-Copilot- und Standard-Harness verschieben.",
+    "source": {
+      "title": "Understand agent harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/2-understand-agent-harnesses"
+    }
+  },
+  {
+    "id": "agent-inventory",
+    "term": "agent inventory",
+    "aliases": [
+      "Harness column"
+    ],
+    "definition": "Tenant-weite Liste aller Agenten aus Copilot Studio und Agent Builder im Power Platform admin center (Manage > Inventory bzw. Manage > Copilot Studio), inklusive Entwürfen. Erfasst Besitzer, Umgebung, Publish-Status, Authentifizierung, Kanäle, Sharing und Fähigkeiten – auf Basis der veröffentlichten Version. Die Harness-Spalte filtert nach Standard, GitHub Copilot oder Copilot Chat. Zugriff z. B. als Power Platform administrator oder AI administrator.",
+    "source": {
+      "title": "Monitor and govern agents using Agent 365 and agent inventory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/6-agent-365-inventory-observability"
+    }
+  },
+  {
+    "id": "agent-node",
+    "term": "agent node",
+    "aliases": [
+      "workflow agent node",
+      "inline agent",
+      "Request human assistance when unsure"
+    ],
+    "definition": "Workflow-Schritt, der einen Agenten aufruft, wenn Arbeit durch ein Ereignis in einer Automatisierung statt durch eine Nutzernachricht startet. Wahl zwischen einem bestehenden, veröffentlichten Agenten und einem Inline-Agenten, der im Knoten konfiguriert und auf diesen Workflow beschränkt ist; ein neuer Agent kann bei Unsicherheit menschliche Unterstützung anfordern. Die Agent-Antwort steht späteren Workflow-Schritten zur Verfügung.",
+    "source": {
+      "title": "Call an agent from a workflow agent node",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/5-call-agent-workflow-agent-node"
+    }
+  },
+  {
     "id": "agent-redirect-node",
     "term": "agent redirect node",
     "aliases": [
@@ -213,6 +288,26 @@
     "source": {
       "title": "Test and manage child agents",
       "url": "https://learn.microsoft.com/en-us/training/modules/delegate-agent-tasks-child-agents-copilot-studio/5-test-manage-child-agents"
+    }
+  },
+  {
+    "id": "tool",
+    "term": "agent tool",
+    "aliases": [
+      "Tools page",
+      "Add a tool",
+      "tool picker",
+      "agent-level tool",
+      "agent-level tools",
+      "topic-level tool",
+      "topic-level tools",
+      "tool node",
+      "tool types"
+    ],
+    "definition": "Fähigkeit, mit der ein Agent in externen Systemen handelt: Connectors (vorgefertigt/custom), Agent Flows, Prompts, REST APIs (Preview), MCP-Server, Computer Use (Preview), Bot-Framework-Skills. Auf der Tools-Seite des Agenten hinzugefügt, kann der Orchestrator ein Tool jederzeit automatisch aufrufen; in einem Topic-Knoten läuft es an einem definierten, kontrollierten Punkt. Ein-/Ausgaben werden auf Topic-Variablen gemappt.",
+    "source": {
+      "title": "Call tools from agent topics",
+      "url": "https://learn.microsoft.com/en-us/training/modules/take-action-agent-topics-tools-flows-copilot-studio/2-call-tools-topics"
     }
   },
   {
@@ -245,13 +340,22 @@
     }
   },
   {
+    "id": "allow-ungrounded-responses",
+    "term": "Allow ungrounded responses",
+    "definition": "Einstellung der Standard-Harness (Generative AI > Knowledge, erfordert generative orchestration): Ist sie aus, blockiert der Agent jede Antwort in einem Turn, in dem er weder Wissensquelle noch Tool genutzt hat – streng auch bei Folgefragen, die aus früheren Turns beantwortet würden.",
+    "source": {
+      "title": "Design guardrails and transparency practices",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/5-design-guardrails-transparency-practices"
+    }
+  },
+  {
     "id": "alm",
     "term": "ALM",
     "aliases": [
       "application lifecycle management",
       "lifecycle"
     ],
-    "definition": "Application Lifecycle Management: wie ein Agent gebaut, getestet, veröffentlicht und aktualisiert wird – mit Lösungen, Umgebungsstrategie (Dev/Test/Prod), Environment variables und Connection references, Pipelines, DLP-Richtlinien, rollenbasiertem Zugriff/Sharing und Auditing (Erstellung, Änderung, Freigabe, Löschung im Power Platform admin center). Child Agents teilen den Lebenszyklus des Parents; Connected Agents haben einen eigenen.",
+    "definition": "Application Lifecycle Management: wie ein Agent gebaut, getestet, veröffentlicht und aktualisiert wird – mit Lösungen, Umgebungsstrategie (Dev/Test/Prod), Environment variables und Connection references, Pipelines, DLP-Richtlinien und rollenbasiertem Zugriff/Sharing. Auditing (Erstellung, Änderung, Freigabe, Löschung) erfolgt in Microsoft Purview > Audit. Child Agents teilen den Lebenszyklus des Parents; Connected Agents haben einen eigenen.",
     "source": {
       "title": "Govern agent lifecycle and costs",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/5-govern-agent-lifecycle-costs"
@@ -298,12 +402,16 @@
     "id": "application-insights",
     "term": "Application Insights",
     "aliases": [
-      "Azure Monitor"
+      "Azure Monitor",
+      "span",
+      "spans",
+      "environment-level telemetry",
+      "OpenTelemetry"
     ],
-    "definition": "Azure-Monitoring-Dienst, in den Copilot Studio Telemetrie integriert: Die Aktivität vorgefertigter und benutzerdefinierter Connectors lässt sich darüber im Rahmen der Azure-Monitor-Integration überwachen – Laufzeit-Observability für Agenten außerhalb der Copilot-Studio-Analytics.",
+    "definition": "Azure-Monitoring-Dienst für Agent-Telemetrie. Environment-level telemetry schreibt die Aktivität aller Agenten einer Umgebung als Spans (je ein Vorgang wie Agent-Aufruf oder Tool-Call, OpenTelemetry-orientiert) in eine Application-Insights-Ressource – für Abfragen über Sitzungen hinweg, Fehleranalyse und Alerts, über die Ein-Agent-Sicht des Monitor-Tabs hinaus. Auch Connector-Aktivität lässt sich über die Azure-Monitor-Integration überwachen.",
     "source": {
-      "title": "Compare action integration patterns",
-      "url": "https://learn.microsoft.com/en-us/training/modules/design-enterprise-integration-strategies-agents-copilot-studio/3-compare-action-integration-patterns"
+      "title": "Extend monitoring with Application Insights",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/5-extend-monitoring-application-insights"
     }
   },
   {
@@ -342,16 +450,31 @@
     }
   },
   {
-    "id": "authenticated-user-profile",
-    "term": "authenticated user profile",
-    "aliases": [
-      "user profile",
-      "Manage profile and connections"
-    ],
-    "definition": "Die Identität, mit der eine Evaluation Wissensquellen und Tools aufruft. Sie sollte die Berechtigungen der Zielnutzer widerspiegeln – sonst bleiben Berechtigungsfehler in der Evaluation unsichtbar und tauchen erst bei veröffentlichten Nutzern auf.",
+    "id": "authentication-for-agents",
+    "term": "Authentication for agents",
+    "definition": "Admin-Steuerung (Preview) im Power Platform admin center unter Security > Identity and access, angewendet auf eine Umgebung oder Umgebungsgruppe: Auf der Standard-Harness bestimmt sie, welche Authentifizierungsoptionen Maker wählen können. Zusammen mit Datenrichtlinien hängen die verfügbaren Optionen von Harness und Umgebung ab – vor der Kanalplanung prüfen.",
     "source": {
-      "title": "Plan and run agent evaluations",
-      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations"
+      "title": "Design an identity and authentication strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy"
+    }
+  },
+  {
+    "id": "topic",
+    "term": "authoring canvas",
+    "aliases": [
+      "topic canvas",
+      "custom topic",
+      "custom topics",
+      "system topic",
+      "system topics",
+      "Topic checker",
+      "Topics page",
+      "Topics list"
+    ],
+    "definition": "Diskreter Gesprächspfad eines Agenten, ohne Code auf dem Authoring-Canvas modelliert (Trigger, Fragen, Bedingungen, Nachrichten, Tools, Redirects). Ein Agent startet mit sieben Custom- und neun System-Topics (Kernfunktionen, nicht abschaltbar; z. B. Conversational boosting, On Error, Require user to sign in). Topics sind je Agent isoliert – Migration nur mit dem ganzen Agenten über eine Lösung. Der Topic checker zeigt Fehler auf dem Canvas.",
+    "source": {
+      "title": "Agent topics permissions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-power-virtual-agents/3-bot-topics"
     }
   },
   {
@@ -371,6 +494,19 @@
     }
   },
   {
+    "id": "b2e-exception",
+    "term": "B2E licensing exception",
+    "aliases": [
+      "business-to-employee",
+      "B2E"
+    ],
+    "definition": "Für Standard- und Copilot-Chat-Harness gelten die veröffentlichten Credit-Sätze nicht für lizenzierte Microsoft-365-Copilot-Nutzer in authentifizierten Business-to-Employee-Szenarien in Microsoft-365-Kanälen wie Teams und SharePoint – sie nutzen ihr Abonnement. Für die GitHub-Copilot-Harness gilt diese Ausnahme nicht.",
+    "source": {
+      "title": "Compare billing models across harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/2-compare-billing-models"
+    }
+  },
+  {
     "id": "billed-session",
     "term": "billed session",
     "aliases": [
@@ -383,6 +519,15 @@
     "source": {
       "title": "Administer and manage",
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-power-virtual-agents/6-administer"
+    }
+  },
+  {
+    "id": "bot-transcript-viewer",
+    "term": "Bot Transcript Viewer",
+    "definition": "Sicherheitsrolle, die zum Lesen von Sitzungstranskripten nötig ist und nur Administratoren beim Teilen des Agenten vergeben können. Transkripte bleiben bis zu 28 Tage in Copilot Studio gespeichert und werden dann automatisch gelöscht – Muster rechtzeitig herunterladen.",
+    "source": {
+      "title": "Improve an agent from session transcripts",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/4-improve-agent-session-transcripts"
     }
   },
   {
@@ -439,6 +584,24 @@
     "source": {
       "title": "Understand child agents in Copilot Studio",
       "url": "https://learn.microsoft.com/en-us/training/modules/delegate-agent-tasks-child-agents-copilot-studio/2-understand-child-agents"
+    }
+  },
+  {
+    "id": "child-agent-inputs",
+    "term": "child agent inputs",
+    "aliases": [
+      "child agent input",
+      "child agent outputs",
+      "Should prompt user",
+      "reprompts",
+      "Action if no entity found",
+      "required input",
+      "structured inputs"
+    ],
+    "definition": "Strukturierte Werte, die ein Child Agent braucht (Inputs: Display name, Description, Data type, Required) bzw. zurückgibt (Outputs mit Name, Beschreibung, Typ). Standardmäßig erhält der Child nur die Nutzernachricht als Task; präzise Input-Beschreibungen helfen dem Parent, Werte aus dem Kontext zu liefern. Advanced-Optionen: Should prompt user (Child fragt selbst nach), Condition/Condition not met prompt (Validierung), How many reprompts, Action if no entity found. Bei Redirect landen Outputs automatisch in Topic-Variablen.",
+    "source": {
+      "title": "Configure child agent inputs, outputs, and trigger behavior",
+      "url": "https://learn.microsoft.com/en-us/training/modules/delegate-agent-tasks-child-agents-copilot-studio/4-configure-child-agent-inputs-outputs-triggers"
     }
   },
   {
@@ -553,6 +716,32 @@
     }
   },
   {
+    "id": "connection-reference",
+    "term": "connection reference",
+    "aliases": [
+      "connection references"
+    ],
+    "definition": "Lösungskomponente, über die jede Umgebung das passende Connector-Konto verwendet, wenn ein Agent zwischen Dev, Test und Prod bewegt wird – ergänzend zu Environment variables für unterschiedliche Werte. Früh einrichten; nach dem Release ist das Nachrüsten aufwendig und fehleranfällig.",
+    "source": {
+      "title": "Govern agent lifecycle and costs",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/5-govern-agent-lifecycle-costs"
+    }
+  },
+  {
+    "id": "tool-action",
+    "term": "connector action",
+    "aliases": [
+      "connector actions",
+      "Get item",
+      "Create item"
+    ],
+    "definition": "Die Aktion definiert, was ein Tool tut; die Verbindung ist der authentifizierte Zugang zum Dienst. Aktionen bewusst auswählen: nur die benötigten Lese- und Schreibaktionen freigeben (z. B. Get item für einen Abruf per SharePoint-ID, Get items mit Filter für eine andere Spalte, Create item für neue Einträge) – nicht freigegebene Aktionen kann der Agent nicht aufrufen.",
+    "source": {
+      "title": "Add a tool for an enterprise action",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/3-add-tool-enterprise-action"
+    }
+  },
+  {
     "id": "connection",
     "term": "connector connection",
     "aliases": [
@@ -566,18 +755,6 @@
     "source": {
       "title": "Configure authentication for connector tools",
       "url": "https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/4-configure-connector-authentication"
-    }
-  },
-  {
-    "id": "connection-reference",
-    "term": "connection reference",
-    "aliases": [
-      "connection references"
-    ],
-    "definition": "Lösungskomponente, über die jede Umgebung das passende Connector-Konto verwendet, wenn ein Agent zwischen Dev, Test und Prod bewegt wird – ergänzend zu Environment variables für unterschiedliche Werte. Früh einrichten; nach dem Release ist das Nachrüsten aufwendig und fehleranfällig.",
-    "source": {
-      "title": "Govern agent lifecycle and costs",
-      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/5-govern-agent-lifecycle-costs"
     }
   },
   {
@@ -672,6 +849,15 @@
     }
   },
   {
+    "id": "copilot-chat-harness",
+    "term": "Copilot Chat harness",
+    "definition": "Harness, die Unternehmenswissen mit Microsoft Copilot Chat verbindet: Mitarbeitende nutzen die Lösung in ihrer gewohnten Microsoft-Copilot-Oberfläche. Abrechnung zur Laufzeit; für lizenzierte Microsoft-365-Copilot-Nutzer in authentifizierten B2E-Szenarien gilt die Lizenzausnahme.",
+    "source": {
+      "title": "Compare Copilot Studio agent harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/3-compare-agent-harnesses"
+    }
+  },
+  {
     "id": "copilot-connector",
     "term": "Copilot connector",
     "aliases": [
@@ -696,12 +882,41 @@
       "credit consumption",
       "capacity",
       "Copilot Studio capacity",
-      "billing"
+      "billing",
+      "per-agent monthly limit",
+      "Stop usage",
+      "pay-as-you-go"
     ],
-    "definition": "Abrechnungseinheit für Copilot-Studio-Aktivitäten: Nutzergespräche mit Modellaufruf, Wissensabruf mit semantischer Suche, modellgestützte Tool-/Workflow-Aufrufe, Evaluationsläufe, Agent-Flow-Aktionen, Computer-Use-Schritte (5/15 je Schritt), Prompt-Modelle (Basis-/Standard-/Premiumrate). Reines Authoring verbraucht keine Laufzeit-Credits. Admins überwachen Verbrauch und Kapazität im Power Platform admin center; erschöpfte Kapazität führt zu Kapazitätsfehlern.",
+    "definition": "Einheitliche Verbrauchseinheit aller drei Harnesses – was zählt, unterscheidet sich aber: Die GitHub-Copilot-Harness rechnet als einzige ab Bauzeit ab (LLM-gestütztes Erstellen, Preview und Evaluation verbrauchen Credits vor dem Publish), Standard- und Copilot-Chat-Harness erst zur Laufzeit. Kapazität ist ein gemeinsamer Tenant-Pool (Prepaid oder Pay-as-you-go); Admins verteilen sie im Power Platform admin center auf Umgebungen und setzen je Agent Monatslimits, Benachrichtigungen und „Stop usage“.",
     "source": {
-      "title": "Govern agent lifecycle and costs",
-      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/5-govern-agent-lifecycle-costs"
+      "title": "Compare billing models across harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/2-compare-billing-models"
+    }
+  },
+  {
+    "id": "copilot-credits-estimator",
+    "term": "Copilot Credits estimator",
+    "aliases": [
+      "representative scenarios"
+    ],
+    "definition": "Werkzeug für die GitHub-Copilot-Harness, um den Credit-Verbrauch vor dem Go-live aus repräsentativen Szenarien zu projizieren: erwartete Nachfrage und Komplexität der Aufgaben (genutzte Modelle, Wissen, Tools) modellieren statt eines festen Satzes. Der Verbrauch in Preview und Evaluation ist ein Richtungssignal für die Produktionskosten, keine Abrechnungsgarantie.",
+    "source": {
+      "title": "Identify runtime consumption drivers",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/3-identify-runtime-consumption-drivers"
+    }
+  },
+  {
+    "id": "copilot-studio-workflow",
+    "term": "Copilot Studio workflow",
+    "aliases": [
+      "standalone workflow",
+      "workflow tool",
+      "Save draft"
+    ],
+    "definition": "Definierter, wiederholbarer Prozess auf der GitHub-Copilot-Harness – das deterministische Gegenstück zum Agent Reasoning, z. B. immer dasselbe E-Mail-Format. Ein gespeicherter Workflow bleibt im Status Draft und steht Agenten erst nach dem Publish zur Verfügung (Publishing → Ready, bei Fehler Error). Als Tool angebunden startet er mit „When an agent calls the flow“ und antwortet mit „Respond to the agent“.",
+    "source": {
+      "title": "Build and publish a standalone workflow",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/3-build-publish-standalone-workflow"
     }
   },
   {
@@ -778,6 +993,20 @@
     "source": {
       "title": "Author and configure custom prompts in topics",
       "url": "https://learn.microsoft.com/en-us/training/modules/generate-ai-powered-responses-generative-answers-copilot-studio/5-author-custom-prompts-topics"
+    }
+  },
+  {
+    "id": "delegated-deployment",
+    "term": "delegated deployment",
+    "aliases": [
+      "Is delegated deployment",
+      "stage owner",
+      "OnApprovalStarted"
+    ],
+    "definition": "Pipeline-Stage-Option, bei der das Deployment nach Genehmigung als Service Principal oder Stage Owner läuft statt als anfragender Maker – Maker brauchen keine erhöhten Rechte in Zielumgebungen. Jede Anfrage bleibt bis zur Freigabe pending (Approval-Flow ab OnApprovalStarted). Der Stage Owner ist einfacher, kann aber keine Lösungen mit Connection References für OAuth-Verbindungen deployen.",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals"
     }
   },
   {
@@ -894,6 +1123,18 @@
     }
   },
   {
+    "id": "enhanced-orchestration",
+    "term": "enhanced orchestration model",
+    "aliases": [
+      "enhanced orchestration"
+    ],
+    "definition": "Orchestrierung, die die GitHub-Copilot-Harness für jeden Agenten verwendet: Sie durchdenkt ein mehrstufiges Ziel, plant die Arbeit, nutzt verfügbare Features und passt das Vorgehen anhand der Ergebnisse an. Auf der Standard-Harness wählt man stattdessen classic oder generative orchestration.",
+    "source": {
+      "title": "Understand agent harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/2-understand-agent-harnesses"
+    }
+  },
+  {
     "id": "environment",
     "term": "environment",
     "aliases": [
@@ -907,6 +1148,19 @@
     "source": {
       "title": "Environments in Microsoft Copilot Studio",
       "url": "https://learn.microsoft.com/en-us/training/modules/implement-power-virtual-agents/2-environments"
+    }
+  },
+  {
+    "id": "environment-group",
+    "term": "environment group",
+    "aliases": [
+      "environment routing",
+      "Agent access channels"
+    ],
+    "definition": "Gruppierung von Umgebungen, über deren Regeln Admins Zonen-Richtlinien in großem Maßstab anwenden. In Kombination mit Environment routing landet jede neue persönliche Developer-Umgebung automatisch in einer festgelegten Gruppe mit bereits angewendeten Regeln (z. B. Sharing eingeschränkt – passend zu Zone 1). Über „Agent access channels“ lassen sich Kanäle je Umgebung oder Gruppe erlauben oder sperren.",
+    "source": {
+      "title": "Apply a zoned governance strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/3-zoned-governance-strategy"
     }
   },
   {
@@ -934,6 +1188,21 @@
       "Preview"
     ],
     "definition": "Preview: interaktiver Chat für schnelle, informelle Checks (keine Metriken, nicht wiederholbar). Evaluate (produktionsreife Preview für Agenten mit GitHub-Copilot-Harness): führt ein gespeichertes Testset aus, bewertet die Antworten und speichert jeden Lauf separat – für Qualitäts-Baselines vor dem Release und Regressionsprüfung nach Änderungen an Instructions, Wissen, Tools oder Connected Agents. Jede Testkonversation verbraucht Copilot Credits – zu Meilensteinen ausführen.",
+    "source": {
+      "title": "Plan and run agent evaluations",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations"
+    }
+  },
+  {
+    "id": "authenticated-user-profile",
+    "term": "evaluation user profile",
+    "aliases": [
+      "user profile",
+      "signed-in profile",
+      "test account",
+      "Manage profile and connections"
+    ],
+    "definition": "Die Identität, mit der eine Evaluation Wissensquellen und Tools aufruft: das Profil des aktuell angemeldeten Nutzers – ein anderes lässt sich nicht auswählen. Um mit typischen Nutzerrechten zu evaluieren, abmelden, mit einem passenden Testkonto anmelden und dann evaluieren; sonst bleiben Berechtigungsfehler unsichtbar und tauchen erst bei veröffentlichten Nutzern auf.",
     "source": {
       "title": "Plan and run agent evaluations",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations"
@@ -971,6 +1240,15 @@
     }
   },
   {
+    "id": "fabric-iq",
+    "term": "Fabric IQ",
+    "definition": "Microsoft-IQ-Fähigkeit (Preview), die Kontext zu Geschäftsentitäten und Daten in Microsoft Fabric liefert: Sie verankert den Agenten im Semantic Model der Organisation – einer kuratierten Analyseschicht mit Kennzahlen, Hierarchien und Dimensionen.",
+    "source": {
+      "title": "Choose a Microsoft IQ capability for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/2-choose-iq-capability-agent"
+    }
+  },
+  {
     "id": "flow-checker",
     "term": "Flow checker",
     "aliases": [
@@ -1000,6 +1278,18 @@
     }
   },
   {
+    "id": "foundry-iq",
+    "term": "Foundry IQ",
+    "aliases": [
+      "Foundry IQ knowledge base"
+    ],
+    "definition": "Microsoft-IQ-Fähigkeit für kuratiertes Wissen wie Richtlinien und maßgebliche Dokumente aus Knowledge Bases in Microsoft Foundry. Die Verbindung braucht den Foundry IQ Search Service Endpoint und einen von vier Authentifizierungstypen; eine gute Beschreibung sorgt dafür, dass die Orchestrierung die Knowledge Base auswählt. Liefert sie unerwartete Ergebnisse, mit dem Besitzer in Foundry nachsteuern.",
+    "source": {
+      "title": "Connect an agent to a Foundry IQ knowledge base",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/3-connect-foundry-iq-knowledge-base"
+    }
+  },
+  {
     "id": "from-sample-data",
     "term": "From Sample Data",
     "aliases": [
@@ -1015,6 +1305,15 @@
     }
   },
   {
+    "id": "gated-extension",
+    "term": "gated extension",
+    "definition": "Benutzerdefinierter Schritt in einem Pipeline-Deployment zu einer Stage: Das Deployment wartet, bis eigene Logik den Schritt als abgeschlossen oder abgelehnt markiert; eine Ablehnung stoppt das Deployment. Maker sehen den Status und können bis zum letzten Schritt abbrechen.",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals"
+    }
+  },
+  {
     "id": "general-quality",
     "term": "General quality",
     "aliases": [
@@ -1025,7 +1324,7 @@
       "completeness",
       "unsupported response"
     ],
-    "definition": "Testmethode des Evaluate-Tabs: bewertet jede Antwort gegen objektive Qualitätsstandards wie Relevanz und Vollständigkeit (mit Teildimensionen) – ohne Vergleich mit den erwarteten Antworten. Signale: niedrige Relevanz → Instructions zu breit/eng; niedrige Vollständigkeit → Wissen fehlt/nicht abgerufen; nicht gestützte Antwort → Instructions/Wissen prüfen; falsche Fähigkeit → Tool-Beschreibung; falscher Agent → überlappende Beschreibungen; Delegationsfehler → Agent nicht veröffentlicht/geteilt/andere Umgebung; Capability-Fehler → Verbindung/Berechtigung.",
+    "definition": "Testmethode des Evaluate-Tabs: bewertet jede Antwort gegen objektive Qualitätsstandards – ohne Vergleich mit erwarteten Antworten. Relevanz und Vollständigkeit sind Qualitäten für die Prüfung, keine separaten Teil-Scores. Signale u. a.: unvollständige Antwort → Wissen fehlt/nicht abgerufen; nicht gestützte Antwort → Instructions/Wissen prüfen; falsches Tool → Tool-Beschreibung; falscher Agent → überlappende Beschreibungen; Delegationsfehler → Agent nicht veröffentlicht/geteilt/andere Umgebung.",
     "source": {
       "title": "Plan and run agent evaluations",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations"
@@ -1063,13 +1362,27 @@
     "id": "github-copilot-harness",
     "term": "GitHub Copilot harness",
     "aliases": [
-      "agent harness",
-      "harness"
+      "GitHub Copilot harness agents"
     ],
-    "definition": "Laufzeitumgebung („Harness“), auf der ein Copilot-Studio-Agent aufsetzt; Agenten mit dem GitHub-Copilot-Harness bringen den Preview-/Evaluate-/Monitor-Tab-Workflow mit und ziehen ihre Kosten aus dem Copilot-Credit-Guthaben der Organisation. Der Evaluate-Tab ist für diese Agenten in produktionsreifer Preview und nicht in jeder Umgebung verfügbar.",
+    "definition": "Harness für komplexe, mehrstufige Arbeit: Man beschreibt Ziel, verfügbare Informationen und Tools sowie Grenzen; das Enhanced orchestration model plant, ruft mehrere Tools auf, beobachtet Ergebnisse und passt sich an. Bausteine: Anweisungen, Skills, Tools, Wissen, Workflows und Connected Copilot Studio Agents; Preview-, Evaluate- und Monitor-Tab. Einzige Harness mit Abrechnung ab Bauzeit; die B2E-Ausnahme gilt hier nicht. Ein Agent lässt sich nicht zwischen GitHub-Copilot- und Standard-Harness verschieben.",
     "source": {
-      "title": "Plan and run agent evaluations",
-      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/2-plan-run-agent-evaluations"
+      "title": "Explore the GitHub Copilot harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/4-explore-github-copilot-harness"
+    }
+  },
+  {
+    "id": "governance-zones",
+    "term": "governance zones",
+    "aliases": [
+      "zoned governance",
+      "Zone 1",
+      "Zone 2",
+      "Zone 3"
+    ],
+    "definition": "Gestuftes Governance-Modell: Zone 1 (Citizen Development) – private, schreibgeschützte Agenten aus Inhalten, auf die der Maker ohnehin Zugriff hat; Zone 2 (Partnered Development) – IT-freigegebene Maker bauen mit Coach und IT-Review für andere Teams, mit genehmigten geteilten Datenquellen; Zone 3 (Professional Development) – große, geschäftskritische Agenten von Profi-Entwicklern und IT mit Standard-ALM und stärksten Kontrollen.",
+    "source": {
+      "title": "Apply a zoned governance strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/3-zoned-governance-strategy"
     }
   },
   {
@@ -1103,24 +1416,6 @@
     "source": {
       "title": "Monitor and supervise computer use execution",
       "url": "https://learn.microsoft.com/en-us/training/modules/automate-desktop-web-tasks-computer-use-copilot-studio/5-monitor-computer-use"
-    }
-  },
-  {
-    "id": "child-agent-inputs",
-    "term": "child agent inputs",
-    "aliases": [
-      "child agent input",
-      "child agent outputs",
-      "Should prompt user",
-      "reprompts",
-      "Action if no entity found",
-      "required input",
-      "structured inputs"
-    ],
-    "definition": "Strukturierte Werte, die ein Child Agent braucht (Inputs: Display name, Description, Data type, Required) bzw. zurückgibt (Outputs mit Name, Beschreibung, Typ). Standardmäßig erhält der Child nur die Nutzernachricht als Task; präzise Input-Beschreibungen helfen dem Parent, Werte aus dem Kontext zu liefern. Advanced-Optionen: Should prompt user (Child fragt selbst nach), Condition/Condition not met prompt (Validierung), How many reprompts, Action if no entity found. Bei Redirect landen Outputs automatisch in Topic-Variablen.",
-    "source": {
-      "title": "Configure child agent inputs, outputs, and trigger behavior",
-      "url": "https://learn.microsoft.com/en-us/training/modules/delegate-agent-tasks-child-agents-copilot-studio/4-configure-child-agent-inputs-outputs-triggers"
     }
   },
   {
@@ -1199,6 +1494,18 @@
     "source": {
       "title": "Connect an existing Copilot Studio agent",
       "url": "https://learn.microsoft.com/en-us/training/modules/build-multi-agent-solutions-connected-agents-copilot-studio/3-connect-copilot-studio-agent"
+    }
+  },
+  {
+    "id": "managed-environment",
+    "term": "Managed Environments",
+    "aliases": [
+      "managed environment"
+    ],
+    "definition": "Premium-Funktionspaket, das ein Admin (Power Platform oder Dynamics 365 Administrator) für eine Umgebung aktiviert: u. a. Sharing-Limits, Nutzungs-Insights, Solution Checker und Pipelines. Pipelines bestimmen, welche Zielumgebungen managed sein müssen; eine Einstellung am Pipeline Host kann jede Zielumgebung automatisch zur Managed Environment machen.",
+    "source": {
+      "title": "Plan environments for an agent's lifecycle",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm"
     }
   },
   {
@@ -1308,6 +1615,31 @@
     }
   },
   {
+    "id": "agent-365",
+    "term": "Microsoft Agent 365",
+    "aliases": [
+      "Agent 365"
+    ],
+    "definition": "Organisationsweite Plattform, um Agenten aus Copilot Studio und anderen Plattformen an einem Ort zu beobachten, zu steuern und abzusichern – über die Power-Platform-Sicht des Agent Inventory hinaus. Copilot-Studio-Agenten verbinden sich automatisch, ohne Setup durch den Maker.",
+    "source": {
+      "title": "Monitor and govern agents using Agent 365 and agent inventory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/6-agent-365-inventory-observability"
+    }
+  },
+  {
+    "id": "entra-agent-id",
+    "term": "Microsoft Entra Agent ID",
+    "aliases": [
+      "Entra Agent ID",
+      "agent identity"
+    ],
+    "definition": "Eigene Identität eines Agenten in Microsoft Entra ID (Standard-Harness), die Copilot Studio für jeden neuen Agenten automatisch anlegt; Verwaltung im Microsoft Entra admin center. Ältere Agenten behalten ihre App-Registrierung bis zur Migration. Conditional Access auf die Agent-Identität greift nur in Microsoft Teams, weil nur Teams durchgängig mit dem Agent-Identity-Token authentifiziert.",
+    "source": {
+      "title": "Design an identity and authentication strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy"
+    }
+  },
+  {
     "id": "entra-id-integrated",
     "term": "Microsoft Entra ID Integrated",
     "aliases": [
@@ -1341,6 +1673,15 @@
     }
   },
   {
+    "id": "microsoft-iq",
+    "term": "Microsoft IQ",
+    "definition": "Sammelbegriff für Fähigkeiten, die Agenten Kontext über die Organisation geben: Foundry IQ (kuratiertes Wissen), Fabric IQ (Geschäftsdaten, Preview) und Work IQ (Microsoft-365-Arbeitskontext, Preview). Unterschied zur Wissensquelle: Bei Microsoft IQ nutzt man ein Setup, das jemand anderes auf einer anderen Plattform pflegt – Tuning erfolgt dort mit dem Besitzer.",
+    "source": {
+      "title": "Choose a Microsoft IQ capability for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/2-choose-iq-capability-agent"
+    }
+  },
+  {
     "id": "prompt-model-categories",
     "term": "Mini",
     "aliases": [
@@ -1358,6 +1699,32 @@
     }
   },
   {
+    "id": "model-use-tag",
+    "term": "model use tag",
+    "aliases": [
+      "use tag",
+      "release type",
+      "Cross-geo"
+    ],
+    "definition": "Tags in der Modellliste: Der Use Tag beschreibt die Stärke (Deep – mehrstufiges Reasoning, höchste Latenz/Kosten; Auto – gemischte Workloads mit dynamischem Routing; General – Alltagschat, niedrigste Kosten). Der Release Type zeigt die Produktionsreife: Experimental und Preview nicht in Produktion, Generally available ohne Tag, Default als Fallback, Retired noch bis zu einen Monat nutzbar. Cross-geo: Verarbeitung außerhalb der eigenen Geografie möglich.",
+    "source": {
+      "title": "Evaluate model selection for safety and production readiness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/4-evaluate-model-selection-safety-production-readiness"
+    }
+  },
+  {
+    "id": "moderation-level",
+    "term": "Moderation level",
+    "aliases": [
+      "ContentFiltered"
+    ],
+    "definition": "Einstellung, wie streng Antworten auf unsichere Inhalte gefiltert werden; wirkt nach Speichern und Veröffentlichen. Auf der GitHub-Copilot-Harness agentweit, auf der Standard-Harness lässt sich die Stufe zusätzlich an einzelnen Generative-Answers-Knoten oder Prompt-Tools senken – Ausnahmen so eng wie möglich setzen. Blockierte Antworten erscheinen mit dem Fehlercode ContentFiltered.",
+    "source": {
+      "title": "Configure content moderation for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/3-configure-content-moderation-agent"
+    }
+  },
+  {
     "id": "monitor-tab",
     "term": "Monitor tab",
     "aliases": [
@@ -1370,10 +1737,10 @@
       "reactions",
       "success rate"
     ],
-    "definition": "Nach dem Publish verfügbar (Preview): zeigt Sitzungen, Engagement, Laufdauer, Erfolgsrate, Reaktionen, Tool-Nutzung und abgerechnete Copilot Credits. Probleme nach Typ trennen, bevor man etwas ändert: Quality defect (Instructions/Wissen – auf Preview reproduzieren, Evaluate ergänzen), Runtime failure (Verbindung/Konfiguration/Dienst), Permission failure (Nutzer ohne Ressourcenzugriff – mit typischem Nutzer testen), Capacity failure (Credits/Agentenlimit – Admin). Neue Szenarien als Evaluate-Konversationen aufnehmen.",
+    "definition": "Zusammenfassende Sicht auf einen Agenten der GitHub-Copilot-Harness: Sitzungen, Engagement, Laufdauer, Erfolgsrate, Reaktionen, Tool-Nutzung und abgerechnete Copilot Credits; die Sitzungsliste zeigt nur die letzten 28 Tage, mit Transkript je Sitzung. Probleme nach Typ trennen, bevor man ändert: Quality defect (Instructions/Wissen), Runtime failure (Verbindung/Konfiguration/Dienst), Permission failure (mit typischem Nutzer testen), Capacity failure (Credits/Limit – Admin). Neue Szenarien als Evaluate-Konversationen aufnehmen.",
     "source": {
-      "title": "Monitor and improve an agent",
-      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/3-monitor-improve-agent"
+      "title": "Review production health on the Monitor tab",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/2-review-production-health-monitor-tab"
     }
   },
   {
@@ -1387,9 +1754,9 @@
       "main agent",
       "routing accuracy"
     ],
-    "definition": "Mehrere Agenten koordinieren Aufgaben, die ein einzelner Agent nicht effizient bewältigt – in Copilot Studio als Child Agents (im Hauptagenten) und/oder Connected Agents (separat veröffentlicht). Wichtigstes Signal für den Umstieg: nachlassende Routing-Genauigkeit ab etwa 30–40 Aktionen (Topics, Tools, Agenten); weitere Gründe sind getrennte Team-Ownership, eigene Auth/Modell-/ALM-Anforderungen oder Wiederverwendung als Shared-Service-Agent. Kosten: Orchestrierungs-Hops (Latenz), größere Governance-Oberfläche. Für eine fokussierte FAQ-Lösung bleibt ein einzelner Agent richtig.",
+    "definition": "Mehrere Agenten koordinieren Aufgaben – aber zuerst mit einem Agenten starten und die kleinste Änderung versuchen (Beschreibungen schärfen, Tool oder Wissen ergänzen). Signale für eine Aufteilung: getrennte Ownership, eigener Lebenszyklus, eigene Auth-/Modell-/Governance-Anforderungen, Wiederverwendung; auf der Standard-Harness auch nachlassende Routing-Genauigkeit ab etwa 30–40 Aktionen. Kosten: zusätzliche Orchestrierungs-Hops (Latenz) und größere Test-/Governance-Oberfläche. Child Agents gibt es nur auf der Standard-Harness.",
     "source": {
-      "title": "Understand multi-agent architectures in Copilot Studio",
+      "title": "Decide when to use multiple agents",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures"
     }
   },
@@ -1450,10 +1817,23 @@
       "concurrent workflow",
       "coordination pattern"
     ],
-    "definition": "Zwei Koordinationsmuster für Connected Agents: Beim Orchestrator/Subagent-Muster entscheidet ein Orchestrator zur Laufzeit dynamisch, welcher Spezialist die Anfrage bekommt – für offene, unvorhersehbare Szenarien (Routing, Beratung). Das workflow-orientierte Muster definiert die Reihenfolge vorab in einer Workflow-Engine (Power Automate, Logic Apps, Foundry-Workflows, Topics), seriell (Quality Gates, strikte Reihenfolge) oder parallel (Quorum/Voting) – deterministisch, auditierbar, mit Genehmigungsgates; für Compliance-Prozesse, bei denen kein Schritt übersprungen werden darf.",
+    "definition": "Zwei Koordinationsmuster, gewählt danach, wie viel vom Ablauf vor der Laufzeit feststeht: Beim Orchestrator/Subagent-Muster entscheidet ein Primäragent zur Laufzeit, welcher Spezialist übernimmt – für offene, unvorhersehbare Anfragen. Beim workflow-orientierten Muster ruft eine Workflow-Engine Agenten als Schritte eines vordefinierten Prozesses auf: seriell (Quality Gates, strikte Reihenfolge) oder konkurrierend (Quorum/Voting, Parallelverarbeitung). In beiden Fällen: Least Privilege, nur nötigen Kontext übergeben, menschliche Freigabe für folgenreiche agentübergreifende Aktionen.",
     "source": {
-      "title": "Design multi-agent solutions using connected agents",
+      "title": "Choose a coordination pattern",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern"
+    }
+  },
+  {
+    "id": "pipeline-host",
+    "term": "pipeline host",
+    "aliases": [
+      "custom host",
+      "platform host"
+    ],
+    "definition": "Zusätzliche Umgebung, die die Pipeline-Konfiguration hält und eine Kopie jeder deployten Version speichert. Geteilte Pipelines richten Admins in einem Custom Host ein; persönliche Pipelines im tenant-weiten Platform Host lassen sich weder teilen noch erweitern. Genehmigungs-Flows für Delegated Deployment laufen in der Host-Umgebung.",
+    "source": {
+      "title": "Plan environments for an agent's lifecycle",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm"
     }
   },
   {
@@ -1494,12 +1874,7 @@
     "id": "mcp-catalog",
     "term": "prebuilt Microsoft MCP connectors",
     "aliases": [
-      "MCP catalog",
-      "Work IQ",
-      "Work IQ MCP",
-      "Work IQ Mail",
-      "Work IQ Calendar",
-      "Work IQ Teams"
+      "MCP catalog"
     ],
     "definition": "Katalog fertiger MCP-Connectors für Microsoft-Dienste (Dataverse, Dynamics 365, Outlook, GitHub, Teams …) ohne Server-URL oder eigene Beschreibung – nur auswählen, autorisieren, hinzufügen. Dazu Work IQ MCP (Preview): Microsoft-veröffentlichte Server, die E-Mails, Kalender und Teams-Gespräche als Tools bereitstellen; brauchen eine Microsoft-365-Copilot-Lizenz und Freischaltung durch den Admin im Microsoft 365 admin center.",
     "source": {
@@ -1565,6 +1940,19 @@
     }
   },
   {
+    "id": "request-for-information",
+    "term": "Request for information",
+    "aliases": [
+      "Request for Information action",
+      "Human review"
+    ],
+    "definition": "Human-in-the-loop-Aktion in Copilot-Studio-Workflows (Add a step > Human review): pausiert den Workflow, bis die zugewiesene Person die angeforderte Information liefert; die Antwort steht späteren Schritten zur Verfügung. Anfragen laufen über Outlook nur an Personen im eigenen Tenant. Bei mehreren Zugewiesenen zählt die erste Antwort – daher nur dann mehrere zuweisen, wenn jede davon autoritativ entscheiden darf.",
+    "source": {
+      "title": "Implement a request-for-information pattern",
+      "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/3-implement-request-information-pattern"
+    }
+  },
+  {
     "id": "rest-api-tool",
     "term": "REST API tool",
     "aliases": [
@@ -1615,6 +2003,18 @@
     }
   },
   {
+    "id": "search-all-websites",
+    "term": "Search all websites",
+    "aliases": [
+      "Public websites"
+    ],
+    "definition": "Einstellung der Wissensquelle Public websites: Ist sie an, ergänzt der Agent Antworten mit Inhalten aus dem gesamten Web; ist sie aus, nutzt er nur die explizit konfigurierten Websites. Aus lassen, wenn der Agent nur freigegebene Quellen verwenden soll; zieht eine Antwort ungeprüfte Webinhalte heran, abschalten oder Quellen bzw. Anweisungen eingrenzen.",
+    "source": {
+      "title": "Compare available knowledge sources",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/2-compare-available-knowledge-sources"
+    }
+  },
+  {
     "id": "http-request-node",
     "term": "Send HTTP request",
     "aliases": [
@@ -1645,6 +2045,20 @@
     }
   },
   {
+    "id": "skill",
+    "term": "skill",
+    "aliases": [
+      "SKILL.md",
+      "Upload a skill",
+      "YAML front matter"
+    ],
+    "definition": "Portables Verhaltensmodul der GitHub-Copilot-Harness: Name (kleingeschrieben, mit Bindestrichen, eindeutig im Agenten), modellseitige Beschreibung (das Routing-Signal) und Markdown-Anweisungen, die der Orchestrator aktiviert, wenn eine Anfrage zur Beschreibung passt. Ausgeliefert als einzelne SKILL.md (YAML front matter mit name und description) oder als ZIP mit Zusatzdateien; über Upload in andere Agenten wiederverwendbar.",
+    "source": {
+      "title": "Position skills in the GitHub Copilot component model",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/2-position-skills-github-copilot-component-model"
+    }
+  },
+  {
     "id": "solution",
     "term": "solution",
     "aliases": [
@@ -1661,6 +2075,18 @@
     }
   },
   {
+    "id": "solution-publisher",
+    "term": "solution publisher",
+    "aliases": [
+      "publisher prefix"
+    ],
+    "definition": "Jede Lösung hat einen Publisher; der Publisher der Lösung, in der eine Komponente entsteht, besitzt sie. Sein Prefix wird jedem neuen Komponentennamen vorangestellt. Publisher und Prefix vor dem Anlegen der ersten Komponente einrichten.",
+    "source": {
+      "title": "Package an agent and its dependencies in a solution",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/3-package-agents-solutions"
+    }
+  },
+  {
     "id": "teams-sso-limitation",
     "term": "SSO limitation in Teams",
     "aliases": [
@@ -1673,6 +2099,15 @@
     "source": {
       "title": "Configure authentication for connector tools",
       "url": "https://learn.microsoft.com/en-us/training/modules/take-action-external-systems-connector-rest-api-tools-copilot-studio/4-configure-connector-authentication"
+    }
+  },
+  {
+    "id": "standard-harness",
+    "term": "standard harness",
+    "definition": "Harness für regelbasierte Agenten und Agent Flows mit strukturierten, wiederholbaren Gesprächen und vorhersehbarem Verhalten; Orchestrierung wahlweise classic oder generative. Bausteine u. a. Topics, Child Agents, Agent Flows und alle Connected-Agent-Typen. Bleibt neben der GitHub-Copilot-Harness voll unterstützt; Abrechnung erst zur Laufzeit, mit B2E-Ausnahme für lizenzierte Microsoft-365-Copilot-Nutzer.",
+    "source": {
+      "title": "Compare Copilot Studio agent harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/3-compare-agent-harnesses"
     }
   },
   {
@@ -1725,20 +2160,29 @@
     }
   },
   {
+    "id": "suggested-prompts",
+    "term": "suggested prompts",
+    "aliases": [
+      "suggested prompt"
+    ],
+    "definition": "Startvorschläge im Gesprächserlebnis eines Agenten: Jeder Prompt bildet ein häufiges Nutzerziel ab und zeigt, welcher Detailgrad eine nützliche Antwort liefert. Keine Prompts, die nicht unterstützte Fähigkeiten implizieren (etwa „Enroll me“ bei einem reinen Informationsagenten); bei jeder Scope-Änderung überprüfen.",
+    "source": {
+      "title": "Configure the agent's conversation experience",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/5-configure-conversation-experience"
+    }
+  },
+  {
     "id": "teams-and-copilot-channel",
     "term": "Teams and Microsoft Copilot channel",
     "aliases": [
       "Teams + Microsoft 365",
       "Make agent available in Microsoft Copilot",
-      "installation link",
       "Submit to org catalog",
-      "app setup policy",
-      "preinstallation",
       "Availability options",
       "channel",
       "channels"
     ],
-    "definition": "Kanal, den man nach dem ersten Publish hinzufügt; mit „Make agent available in Microsoft Copilot“ ist der Agent in Teams und Microsoft Copilot verfügbar, ohne nur in Teams. Verteilungswege je Tenant-Richtlinie: Installationslink, Shared-user discovery (Built with Power Platform im App Store), organisationsweite Verfügbarkeit nach Admin-Freigabe (Submit to org catalog) und Preinstallation per Teams-App-Setup-Richtlinie. Nach Inhaltsänderungen erneut veröffentlichen.",
+    "definition": "Kanal, den man im Publish-Dialog konfiguriert, um den Agenten in Teams und Microsoft Copilot bereitzustellen. Veröffentlichen und Verteilen sind getrennte Prüfungen: Nutzer brauchen zusätzlich einen erlaubten Sharing- oder Katalogpfad gemäß Tenant-Richtlinie. Standard-Harness-Steuerungen wie „Availability options“ oder „Built with Power Platform“ sind auf der GitHub-Copilot-Harness nicht vorauszusetzen – Verteilpfad mit dem Admin klären, danach mit einem Standardkonto im Zielkanal validieren.",
     "source": {
       "title": "Publish and validate in channels",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/4-publish-validate-channels"
@@ -1787,45 +2231,6 @@
     }
   },
   {
-    "id": "tool",
-    "term": "agent tool",
-    "aliases": [
-      "Tools page",
-      "Add a tool",
-      "tool picker",
-      "agent-level tool",
-      "agent-level tools",
-      "topic-level tool",
-      "topic-level tools",
-      "tool node",
-      "tool types"
-    ],
-    "definition": "Fähigkeit, mit der ein Agent in externen Systemen handelt: Connectors (vorgefertigt/custom), Agent Flows, Prompts, REST APIs (Preview), MCP-Server, Computer Use (Preview), Bot-Framework-Skills. Auf der Tools-Seite des Agenten hinzugefügt, kann der Orchestrator ein Tool jederzeit automatisch aufrufen; in einem Topic-Knoten läuft es an einem definierten, kontrollierten Punkt. Ein-/Ausgaben werden auf Topic-Variablen gemappt.",
-    "source": {
-      "title": "Call tools from agent topics",
-      "url": "https://learn.microsoft.com/en-us/training/modules/take-action-agent-topics-tools-flows-copilot-studio/2-call-tools-topics"
-    }
-  },
-  {
-    "id": "topic",
-    "term": "authoring canvas",
-    "aliases": [
-      "topic canvas",
-      "custom topic",
-      "custom topics",
-      "system topic",
-      "system topics",
-      "Topic checker",
-      "Topics page",
-      "Topics list"
-    ],
-    "definition": "Diskreter Gesprächspfad eines Agenten, ohne Code auf dem Authoring-Canvas modelliert (Trigger, Fragen, Bedingungen, Nachrichten, Tools, Redirects). Ein Agent startet mit sieben Custom- und neun System-Topics (Kernfunktionen, nicht abschaltbar; z. B. Conversational boosting, On Error, Require user to sign in). Topics sind je Agent isoliert – Migration nur mit dem ganzen Agenten über eine Lösung. Der Topic checker zeigt Fehler auf dem Canvas.",
-    "source": {
-      "title": "Agent topics permissions",
-      "url": "https://learn.microsoft.com/en-us/training/modules/implement-power-virtual-agents/3-bot-topics"
-    }
-  },
-  {
     "id": "topic-variable",
     "term": "topic variable",
     "aliases": [
@@ -1857,20 +2262,6 @@
     }
   },
   {
-    "id": "trust-boundary",
-    "term": "trust boundary",
-    "aliases": [
-      "governance responsibilities",
-      "data flow appropriateness",
-      "responsible AI review"
-    ],
-    "definition": "Das Anbinden eines Agenten erweitert die Vertrauensgrenze der Lösung: Der Maker des Orchestrators bleibt verantwortlich für die Datenflüsse (inkl. Gesprächsverlauf), Qualitäts- und Responsible-AI-Standards des angebundenen Agenten, Berechtigungen/Freigaben durch das Besitzerteam und Observability. Vor Aufrufen mit Schreibzugriff auf ein System of Record: Genehmigungskontrollen, Data-Sharing-Vereinbarungen und Sicherheitsreviews sicherstellen.",
-    "source": {
-      "title": "Design multi-agent solutions using connected agents",
-      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern"
-    }
-  },
-  {
     "id": "unsubmitted-card",
     "term": "unsubmitted card",
     "aliases": [
@@ -1896,6 +2287,15 @@
     "source": {
       "title": "Publish and validate in channels",
       "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/4-publish-validate-channels"
+    }
+  },
+  {
+    "id": "value-driver",
+    "term": "value driver",
+    "definition": "Geschäftlicher Nutzen, auf den jede KPI zurückgeführt wird – Nutzung allein ist kein Wert. Vier Treiber: Efficiency (zurückgewonnene produktive Stunden), Quality (weniger Fehler, Konsistenz, Compliance), Revenue (Umsatzwirkung) und Strategic (Entscheidungstempo, Vertrauen, Resilienz). Die Wertgeschichte auf gemessene Evidenz stützen, nicht auf theoretische Zeitersparnis.",
+    "source": {
+      "title": "Communicate agent value with telemetry",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/6-communicate-agent-value-telemetry"
     }
   },
   {
@@ -1929,6 +2329,21 @@
     "source": {
       "title": "Call agent flows from agent topics",
       "url": "https://learn.microsoft.com/en-us/training/modules/take-action-agent-topics-tools-flows-copilot-studio/3-call-agent-flows-topics"
+    }
+  },
+  {
+    "id": "work-iq",
+    "term": "Work IQ",
+    "aliases": [
+      "Work IQ MCP",
+      "Work IQ Mail",
+      "Work IQ Calendar",
+      "Work IQ Teams"
+    ],
+    "definition": "Microsoft-IQ-Fähigkeit (Preview) mit Kontext dazu, wie Menschen in Microsoft 365 arbeiten – aus Dateien, E-Mails, Besprechungen und Chats. Setzt Tenant-Setup voraus: einmalige Einrichtung durch einen Global Administrator und eine eigene Spending Policy. Der Work-IQ-MCP-Server wird im Microsoft 365 admin center verwaltet und ist schreibgeschützt, bis ein Admin Schreibvorgänge explizit freischaltet.",
+    "source": {
+      "title": "Connect an agent to Work IQ for Microsoft 365 context",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/5-connect-work-iq-microsoft-365-context"
     }
   }
 ]

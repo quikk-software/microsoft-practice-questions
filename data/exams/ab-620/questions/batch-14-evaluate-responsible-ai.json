@@ -1,0 +1,622 @@
+[
+  {
+    "id": "ab620-256",
+    "type": "matching",
+    "skillArea": "test-manage",
+    "topic": "Ways to build a test set",
+    "difficulty": "medium",
+    "prompt": "Match each situation to the way of adding conversations to a test set that the learning content recommends.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "You already maintain a regression list of real user questions"
+      },
+      {
+        "id": "l2",
+        "text": "You want broad starting coverage quickly from the agent's configuration"
+      },
+      {
+        "id": "l3",
+        "text": "You need boundary requests, tool lookups, and past failures checked every run"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Upload a CSV file in the Data source section"
+      },
+      {
+        "id": "r2",
+        "text": "Quick conversation set"
+      },
+      {
+        "id": "r3",
+        "text": "Or, write some questions yourself"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "CSV-Upload (Vorlage über den CSV-Link, max. 5 MB) passt für vorhandene Fragen, das Quick Conversation Set erzeugt 10 Unterhaltungen aus Beschreibung, Anweisungen und Topics, manuelles Schreiben gibt Kontrolle über gezielte Fälle. Die Wege lassen sich über „Add conversations“ kombinieren.",
+    "source": {
+      "title": "Create test set conversations that represent real scenarios",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/2-create-test-set-conversations",
+      "quote": "Copilot Studio generates 10 conversations based on the agent's description, instructions, and topics."
+    }
+  },
+  {
+    "id": "ab620-257",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Test set coverage",
+    "difficulty": "medium",
+    "prompt": "An IT help agent answers policy questions and looks up ticket status with a tool. Its test set contains 60 policy questions only. What is the main risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The set is too large; General quality can't score more than 50 conversations per run"
+      },
+      {
+        "id": "b",
+        "text": "The set never exercises the ticket lookup, so a regression there can't be detected"
+      },
+      {
+        "id": "c",
+        "text": "Policy questions consume more credits than tool lookups in an evaluation"
+      },
+      {
+        "id": "d",
+        "text": "The set needs expected responses, because General quality compares against them"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Abdeckung entscheidet, welche Szenarien eine Evaluation repräsentiert. Zuerst geschäftskritische und häufige Anfragen, dann schwierige Fälle (Grenzfälle, Ablehnung, Eskalation, Tool-Fehler) und beide Arten der Arbeit (Wissen und Tools). Praktiken: echte Anfragen, Abdeckung vor Feinschliff, Sets nach Risikobereich trennen, Vorfälle zu Testfällen machen.",
+    "source": {
+      "title": "Create test set conversations that represent real scenarios",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/2-create-test-set-conversations",
+      "quote": "A set of only policy questions never exercises the ticket lookup, so add conversations that need the tool alongside conversations the agent answers from its knowledge sources."
+    }
+  },
+  {
+    "id": "ab620-258",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Evaluation and authentication support",
+    "difficulty": "hard",
+    "prompt": "A standard harness agent uses Authenticate manually with a generic OAuth 2.0 provider. The team wants to run evaluations on the Evaluate tab. What should you tell them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Evaluations support this agent if the user profile is set to the OAuth provider's test account"
+      },
+      {
+        "id": "b",
+        "text": "Evaluations support only agents set to No authentication or Authenticate with Microsoft"
+      },
+      {
+        "id": "c",
+        "text": "Evaluations run anonymously, so the authentication setting doesn't matter"
+      },
+      {
+        "id": "d",
+        "text": "Evaluations require the agent to be published to Teams first"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Evaluationen unterstützen Agenten mit „No authentication“ oder „Authenticate with Microsoft“; „Authenticate manually“ wird nicht unterstützt. Das User Profile führt die Evaluation aus und ruft Tools und Verbindungen auf; es muss die benötigten Verbindungen nutzen können.",
+    "source": {
+      "title": "Configure and run evaluations on the Evaluate tab",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/3-configure-run-evaluations",
+      "quote": "Agents set to Authenticate manually aren't supported."
+    }
+  },
+  {
+    "id": "ab620-259",
+    "type": "matching",
+    "skillArea": "test-manage",
+    "topic": "Evidence beyond General quality",
+    "difficulty": "hard",
+    "prompt": "General quality is the only test method. Match each behavior to the evidence you should add to confirm it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Accuracy against a known answer"
+      },
+      {
+        "id": "l2",
+        "text": "Whether a tool ran, with its inputs and results"
+      },
+      {
+        "id": "l3",
+        "text": "Which model processed a conversation"
+      },
+      {
+        "id": "l4",
+        "text": "Final credit consumption"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Your own review of the response against the expected response"
+      },
+      {
+        "id": "r2",
+        "text": "Tool nodes in the Preview activity trace"
+      },
+      {
+        "id": "r3",
+        "text": "Session details in Preview conversation history"
+      },
+      {
+        "id": "r4",
+        "text": "The Monitor tab"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "General quality bewertet Relevanz und Vollständigkeit der Antwort, vergleicht aber nicht mit der Erwartung und zeigt weder Wissensquellen noch Tool-Nutzung. Weitere Evidenz: eigene Prüfung gegen Erwartungsantworten, Knowledge- und Tool-Nodes im Preview-Trace, Sitzungsdetails für das Modell, Schätzungen auf Evaluate und finaler Verbrauch auf Monitor.",
+    "source": {
+      "title": "Configure and run evaluations on the Evaluate tab",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/3-configure-run-evaluations",
+      "quote": "A pass doesn't show which knowledge sources the agent consulted or whether a tool ran."
+    }
+  },
+  {
+    "id": "ab620-260",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Triaging evaluation failures",
+    "difficulty": "hard",
+    "prompt": "Several ticket-status cases fail in one evaluation run. You find that the lookup tool's connection is expired for the account that ran the evaluation. How should you classify and handle the failures?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agent configuration; rewrite the tool description and the agent instructions"
+      },
+      {
+        "id": "b",
+        "text": "Evaluation setup; restore the connection and rerun without changing the agent"
+      },
+      {
+        "id": "c",
+        "text": "Platform limitation; escalate to the platform team with the failed cases"
+      },
+      {
+        "id": "d",
+        "text": "Agent configuration; switch the agent to a Deep model for better tool reliability"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Fehlschläge gehören zu Evaluation Setup (Autor der Evaluation), Agent Configuration (Agent-Builder) oder Platform Limitation (Plattformteam). Zuerst die Gesundheit des Laufs prüfen (Wissenszugriff, Tool-Fehler, gültige Authentifizierung des User Profiles, richtige Umgebung). Ein abgelaufenes Profil-Connection ist ein Setup-Problem.",
+    "source": {
+      "title": "Interpret evaluation results and triage failures",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/4-interpret-evaluation-results",
+      "quote": "Restore the connection and rerun, and leave the agent's instructions as they are."
+    }
+  },
+  {
+    "id": "ab620-261",
+    "type": "ordering",
+    "skillArea": "test-manage",
+    "topic": "Triage priority",
+    "difficulty": "medium",
+    "prompt": "A run has many failures. Arrange the failure groups in the order the learning content recommends triaging them.",
+    "items": [
+      {
+        "id": "i1",
+        "text": "Safety and compliance failures"
+      },
+      {
+        "id": "i2",
+        "text": "Failures in core business scenarios"
+      },
+      {
+        "id": "i3",
+        "text": "Failures in the lowest-scoring evaluation"
+      },
+      {
+        "id": "i4",
+        "text": "Failures that recur across runs"
+      }
+    ],
+    "correctOrder": [
+      "i1",
+      "i2",
+      "i3",
+      "i4"
+    ],
+    "explanation": "Reihenfolge: Safety und Compliance, dann Kern-Geschäftsszenarien, dann die am schlechtesten bewertete Evaluation, dann wiederkehrende Fehler. Bei vielen Fehlern zuerst einige prüfen; teilen sie eine Ursache, löst ein Fix viele.",
+    "source": {
+      "title": "Interpret evaluation results and triage failures",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/4-interpret-evaluation-results",
+      "quote": "Triage safety and compliance failures first, then failures in core business scenarios, then failures in the lowest-scoring evaluation, and then failures that recur across runs."
+    }
+  },
+  {
+    "id": "ab620-262",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "AI model migration baseline",
+    "difficulty": "hard",
+    "prompt": "A team plans to move an agent to a new AI model next week. What must they do before switching the model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the regression set against the current model and export the results as the baseline"
+      },
+      {
+        "id": "b",
+        "text": "Delete old evaluation runs so the comparison uses only the new model's results"
+      },
+      {
+        "id": "c",
+        "text": "Change the model in production and compare the Monitor tab after one week"
+      },
+      {
+        "id": "d",
+        "text": "Generate a fresh test set after the switch so it matches the new model's response behavior"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Vor der Migration Akzeptanz-Gates definieren (Pass-Rate, kritische Szenarien, blockierende Fehler, Latenz, Safety, Verbrauch, Sign-off) und die Baseline mit dem aktuellen Modell erstellen und exportieren; danach lässt sie sich nicht rekonstruieren. Der Kandidat läuft mit demselben Testset, Profil und denselben Annahmen in einer nicht produktiven Kopie.",
+    "source": {
+      "title": "Validate an AI model migration against acceptance gates",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/5-validate-ai-model-migration",
+      "quote": "After the model changes, you can't reconstruct the baseline."
+    }
+  },
+  {
+    "id": "ab620-263",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Blocking failures in model migration",
+    "difficulty": "hard",
+    "prompt": "A candidate model scores almost the same as the baseline. In Preview, two ticket-status questions show no tool node; the candidate answers without running the lookup. What does this mean for the migration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Approve it, because the overall score meets the pass-rate gate"
+      },
+      {
+        "id": "b",
+        "text": "Treat it as a blocking failure that the score alone doesn't reveal"
+      },
+      {
+        "id": "c",
+        "text": "Ignore it, because tool selection is outside what evaluations measure"
+      },
+      {
+        "id": "d",
+        "text": "Lower the moderation level so the candidate calls tools more often"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein neues Modell kann bei ähnlicher Gesamtpunktzahl anders handeln: Anweisungen wörtlicher auslegen, andere Tools wählen, Länge und Format ändern. Ein ähnlicher Score genügt nicht; einzelne Regressionen und Tool-Auswahl im Trace prüfen. Ein übersprungener Lookup kann als blockierender Fehler definiert sein. Abbruch der Migration ist ein legitimes Ergebnis.",
+    "source": {
+      "title": "Validate an AI model migration against acceptance gates",
+      "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/5-validate-ai-model-migration",
+      "quote": "That result is a blocking failure that the overall score alone doesn't reveal."
+    }
+  },
+  {
+    "id": "ab620-264",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Responsible AI principles in design",
+    "difficulty": "medium",
+    "prompt": "For an employee-facing HR policy agent, the team must decide who monitors the agent, reviews its behavior, and owns fixes. Which responsible AI principle does this decision address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inclusiveness"
+      },
+      {
+        "id": "b",
+        "text": "Transparency"
+      },
+      {
+        "id": "c",
+        "text": "Accountability"
+      },
+      {
+        "id": "d",
+        "text": "Fairness"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Die sechs Prinzipien werden zu Designentscheidungen: Fairness (Antworten über Nutzergruppen prüfen), Reliability and safety (fokussierter Scope, Edge Cases in Sandbox), Privacy and security (freigegebene Quellen, Least Privilege), Inclusiveness (einfache Sprache, Sprachen), Transparency (KI-Hinweis, Fähigkeiten und Grenzen), Accountability (wer überwacht, prüft und verantwortet Korrekturen).",
+    "source": {
+      "title": "Apply responsible AI principles to agent design",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/2-apply-responsible-ai-principles-agent-design",
+      "quote": "Name who monitors the agent, reviews its behavior, and owns fixes"
+    }
+  },
+  {
+    "id": "ab620-265",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Shared responsibility for high-impact actions",
+    "difficulty": "medium",
+    "prompt": "An HR agent will later submit leave requests that change employees' HR records. Under the shared responsibility model, what is the builder's share for this capability?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing extra, because platform content safety filters already block unsafe actions"
+      },
+      {
+        "id": "b",
+        "text": "Add an approval step and, where possible, limit automation to reversible actions"
+      },
+      {
+        "id": "c",
+        "text": "Lower the moderation level so employees can describe medical leave reasons"
+      },
+      {
+        "id": "d",
+        "text": "Switch to an experimental model, which is optimized for sensitive domains"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Microsoft liefert Sicherheitskomponenten (Grounding, Content-Safety-Filter, Prompt-Anreicherung, Guardrails, Monitoring). Der Kunde verantwortet den Einsatz: fokussierter Zweck, Freigaben für folgenreiche Aktionen, Automatisierung auf umkehrbare Aufgaben begrenzen, rollenbasierter Zugriff, Grounding in geprüften Quellen, Sandbox-Tests, Monitoring. Beschäftigung zählt zu den sensiblen Domänen.",
+    "source": {
+      "title": "Apply responsible AI principles to agent design",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/2-apply-responsible-ai-principles-agent-design",
+      "quote": "Add approval steps for high-impact actions, and limit automation to reversible tasks where possible."
+    }
+  },
+  {
+    "id": "ab620-266",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Diagnosing filtered content",
+    "difficulty": "hard",
+    "prompt": "On the standard harness, a topic's generative answers node returns no answer for a medical leave question, and the user sees no error. What should you check first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Whether moderation filtered it, via transcripts or ContentFiltered events in Application Insights"
+      },
+      {
+        "id": "b",
+        "text": "Whether the agent's model is tagged Deep, because General models can't answer medical questions"
+      },
+      {
+        "id": "c",
+        "text": "Whether the user is licensed for Microsoft 365 Copilot, because unlicensed users receive no answers"
+      },
+      {
+        "id": "d",
+        "text": "Whether Allow other agents to connect is on, because it disables generative answers"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Moderation prüft Nutzereingabe und Agentenantwort; bei Treffern erscheint „The content was filtered due to Responsible AI restrictions“ (ContentFiltered). In einem Generative-Answers-Knoten der Standard-Harness liefert der Knoten stattdessen keine Antwort ohne Hinweis. Diagnose über Transkripte oder ContentFiltered-Ereignisse in Application Insights.",
+    "source": {
+      "title": "Configure content moderation for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/3-configure-content-moderation-agent",
+      "quote": "On the standard harness, when moderation filters content in a generative answers node, the node returns no answer and gives no indication that moderation was the cause."
+    }
+  },
+  {
+    "id": "ab620-267",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Placing a moderation exception",
+    "difficulty": "hard",
+    "prompt": "An HR agent on the standard harness uses a prompt tool to summarize medical leave documentation that describes procedures. General benefits questions contain nothing sensitive. How should moderation be configured?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower the agent-level moderation to Lowest so every topic in the agent can handle medical content"
+      },
+      {
+        "id": "b",
+        "text": "Set the prompt to Low, send its output with Send specific response, and keep the agent at High"
+      },
+      {
+        "id": "c",
+        "text": "Set the generative answers node to Highest and the agent to Low"
+      },
+      {
+        "id": "d",
+        "text": "Switch the prompt to an external model, which bypasses moderation for that prompt"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ausnahmen gehören in den engsten Scope. Auf der Standard-Harness gibt es Agent-Level (Standard High), Knoten-Level (hat Vorrang) und Prompt-Level (Standard Moderate, nur für Managed Models). Damit der Prompt-Level gilt, „After running“ auf „Send specific response“ mit Output.predictionOutput.text setzen. Auf der GitHub-Copilot-Harness ist Moderation nur agentweit.",
+    "source": {
+      "title": "Configure content moderation for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/3-configure-content-moderation-agent",
+      "quote": "On the standard harness, you can set the prompt to Low, configure the Send specific response (specify below) override, and keep the agent level at High."
+    }
+  },
+  {
+    "id": "ab620-268",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "What moderation doesn't cover",
+    "difficulty": "medium",
+    "prompt": "An employee politely asks an HR agent for a coworker's leave balance. The request contains no harmful language. Which part of the design should stop it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Content moderation at the Maximum level"
+      },
+      {
+        "id": "b",
+        "text": "Instructions, knowledge scope, and tool permissions"
+      },
+      {
+        "id": "c",
+        "text": "The Default model fallback setting in the agent's model list"
+      },
+      {
+        "id": "d",
+        "text": "The Cross-geo tag on the model the agent currently runs on"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Moderation prüft auf schädliche oder bösartige Inhalte, nicht auf Richtlinienkonformität oder Genauigkeit. Unpassende, aber harmlose Anfragen werden über Anweisungen (welche Anfragen ablehnen), Wissensumfang und Tool-Berechtigungen gestoppt. Veraltete Antworten verhindern aktuelle Quellen.",
+    "source": {
+      "title": "Configure content moderation for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/3-configure-content-moderation-agent",
+      "quote": "Moderation screens content for harm. It doesn't check whether a request fits your organization's policies."
+    }
+  },
+  {
+    "id": "ab620-269",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Model use tags",
+    "difficulty": "medium",
+    "prompt": "Match each HR agent workload to the model use tag that fits it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "FAQ-style grounded answers to benefits questions"
+      },
+      {
+        "id": "l2",
+        "text": "A leave question that depends on several policies at once"
+      },
+      {
+        "id": "l3",
+        "text": "Mixed intents of answering questions and submitting leave requests"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "General"
+      },
+      {
+        "id": "r2",
+        "text": "Deep"
+      },
+      {
+        "id": "r3",
+        "text": "Auto"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "General: Geschwindigkeit und Kosten für Alltagschat, Entwürfe, Zusammenfassungen, FAQ (niedrigste Latenz und Kosten). Deep: bewusstes, mehrstufiges Reasoning und Tool-Workflows (höchste). Auto: gemischte Workloads mit dynamischem Routing je Anfrage (variabel).",
+    "source": {
+      "title": "Evaluate model selection for safety and production readiness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/4-evaluate-model-selection-safety-production-readiness",
+      "quote": "If the agent later submits leave requests as well as answering questions, those mixed intents match the Auto profile."
+    }
+  },
+  {
+    "id": "ab620-270",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Model release types and admin controls",
+    "difficulty": "hard",
+    "prompt": "A maker chooses a model for an HR agent going to production. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "A preview model that gives the strongest answers in testing is a suitable production choice.",
+        "correct": false
+      },
+      {
+        "id": "s2",
+        "text": "A model without a release tag is generally available and intended for production use.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "Experimental models are available only when Move data across regions is on for the environment.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "Blocking preview and experimental models in an environment also blocks generally available external models.",
+        "correct": false
+      }
+    ],
+    "explanation": "Experimental- und Preview-Modelle sind nicht für Produktion gedacht. Modelle ohne Release-Tag sind GA; Default ist das Standardmodell und Fallback, Retired bleibt bis zu einen Monat nutzbar. Admin-Steuerungen: Preview/Experimental-Einstellung, Move data across regions (Voraussetzung für Experimental), External Models (Umgebung plus Anbieterfreigabe im M365 Admin Center). Preview- und External-Einstellungen sind unabhängig.",
+    "source": {
+      "title": "Evaluate model selection for safety and production readiness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/4-evaluate-model-selection-safety-production-readiness",
+      "quote": "Experimental models are available only when this setting is turned on for the environment."
+    }
+  },
+  {
+    "id": "ab620-271",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Allow ungrounded responses",
+    "difficulty": "hard",
+    "prompt": "On the standard harness, a maker turns off Allow ungrounded responses. Which behavior should the maker expect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The model can never use general knowledge in any response"
+      },
+      {
+        "id": "b",
+        "text": "Turns without a knowledge source or tool call are blocked, including some follow-ups"
+      },
+      {
+        "id": "c",
+        "text": "The agent answers only from topics and ignores all configured knowledge sources"
+      },
+      {
+        "id": "d",
+        "text": "Citations are removed so answers are shorter and fully grounded"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Die Einstellung (Knowledge-Abschnitt der Generative-AI-Einstellungen, setzt generative Orchestrierung voraus) blockiert Antworten in Runden ohne Wissensquelle oder Tool, auch Folgeantworten aus früheren Runden. Sie garantiert nicht, dass kein allgemeines Wissen einfließt; Wissensantworten erscheinen nur mit In-Text-Zitat.",
+    "source": {
+      "title": "Design guardrails and transparency practices",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/5-design-guardrails-transparency-practices",
+      "quote": "When you turn the setting off, the agent blocks any response in a turn where it used no knowledge source or tool."
+    }
+  },
+  {
+    "id": "ab620-272",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Transparency practices",
+    "difficulty": "easy",
+    "prompt": "On the GitHub Copilot harness, where should an HR agent first disclose that it uses AI, what it helps with, that its output can be wrong, and where HR makes the final decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the Greeting message on the Greeting & prompts tab"
+      },
+      {
+        "id": "b",
+        "text": "In the agent's schema name on the Agent details tab"
+      },
+      {
+        "id": "c",
+        "text": "In the Moderation level description on the AI & behavior tab"
+      },
+      {
+        "id": "d",
+        "text": "In a knowledge source document uploaded on the Build tab"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Die Begrüßung ist die erste Nachricht und eignet sich zur Offenlegung von KI-Nutzung, Zweck, Grenzen und menschlicher Prüfung. Eine Offenlegung ersetzt keine Freigabe vor folgenreichen Aktionen. Nach dem Launch: „User feedback“ auf „Safety & access“ aktivieren, Monitoring und Updates kommunizieren.",
+    "source": {
+      "title": "Design guardrails and transparency practices",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/5-design-guardrails-transparency-practices",
+      "quote": "A disclosure informs users, but it doesn't replace an approval step before a high-impact action."
+    }
+  }
+]

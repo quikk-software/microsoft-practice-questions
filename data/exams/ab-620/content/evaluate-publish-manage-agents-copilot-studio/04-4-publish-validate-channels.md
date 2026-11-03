@@ -8,13 +8,13 @@ learningPath: ""
 ---
 # Publish and validate in channels
 
-After the agent passes your tests, publish it so you can add the channels that your users need.
+After the agent passes your tests, publish it and configure the channels that your users need.
 
-Priya publishes the support policy agent and adds the **Teams and Microsoft Copilot** channel. She installs the agent for herself and tests it with the permissions of a typical employee. She then asks an administrator to approve it for wider use.
+Priya configures Microsoft Teams and Microsoft Copilot distribution as part of publishing the support policy agent. She tests the published agent with the permissions of a typical employee and follows her organization's approval process for wider use.
 
 ## Understand channel publishing
 
-Select **Publish** on the **Build** tab before you add the channel. Publish again after content changes so connected channels receive the current agent content.
+Select **Publish** on the **Build** tab to open the **Publish agent** dialog. Review and configure the channels in that dialog before confirming publication. Publishing creates a live version of the saved draft. Later draft edits don't affect users until you publish again.
 
 Before publishing, confirm:
 
@@ -23,22 +23,24 @@ Before publishing, confirm:
 *   You understand what permissions your users need to access the knowledge sources and tools the agent calls.
 *   You know your organization's policies for channel availability and administrator approval.
 
-## Add the Teams and Microsoft Copilot channel
+## Publish to Teams and Microsoft Copilot
 
-After the first publish, open the configuration panel for **Teams and Microsoft Copilot**. To make the agent available in both experiences, keep **Make agent available in Microsoft Copilot** selected, and then select **Add channel**. If you clear this option, the agent is available only in Teams.
+Use the publishing flow for agents powered by the GitHub Copilot harness:
 
-Use **Edit details** to configure the icon, color, descriptions, developer name, website, privacy statement, and terms of use required by your organization. Then select **See agent in Teams** and **Add** to install the agent for your own profile. When Microsoft 365 availability is enabled, this action installs the agent in both Teams and Microsoft Copilot.
+1.  Save the agent changes that you want to release.
+2.  Select **Publish**.
+3.  In the **Publish agent** dialog, review the agent details and select and configure Microsoft Teams and Microsoft Copilot as the intended channels.
+4.  Resolve any readiness issues, such as a missing name, description, or instructions. If a channel is unavailable because of authentication settings or data policies, review the restriction with your administrator.
+5.  Select **Publish** to confirm, and wait for publication to finish.
+6.  Use the confirmation options to share the agent or add it to the organization catalog, following your organization's approval process.
 
-How the agent becomes available to other users depends on organizational policy:
+Publishing and distribution are separate checks. A successful publish creates the live version; users still need access through a configured channel and an allowed sharing or catalog path. Follow the installation or access steps presented for that channel, and verify availability in Teams and Microsoft Copilot separately if both are intended.
 
-*   **Installation link**: Copy a link from **Availability options** for users who already have access to the agent.
-*   **Shared-user discovery**: Show the agent to shared users in the **Built with Power Platform** section of the Teams app store.
-*   **Organization-wide availability**: Submit the agent for administrator approval so it can appear in the organization's Teams app store and Microsoft 365 Agent Store.
-*   **Preinstallation**: A Teams administrator can use an app setup policy to install and pin the approved agent for selected users.
+When you update the agent, select **Publish**, review the **Publish your changes** dialog, and confirm publication. Test the updated live version in its intended channels.
 
 Note
 
-Installation, app-store discovery, organization-wide approval, and preinstallation depend on your organization's Teams and Microsoft 365 governance policies. Contact your administrator to confirm the available distribution path.
+Channel configuration and distribution options can vary by experience and tenant policy. Don't assume that standard-harness controls such as **Availability options** or **Built with Power Platform** discovery are present in this experience. Follow the options shown in your environment and contact your administrator to confirm the distribution path.
 
 ## Validate after publishing
 
@@ -83,3 +85,5 @@ Most post-publish failures fall into one of three categories:
 Important
 
 If your organization's tenant policy prevents you from installing the agent or submitting it to the catalog, do not treat the publish action as confirmation that the agent is available to users. Work with your administrator to understand the approval path. Complete validation only after the agent is accessible in its intended channel under a user account with standard permissions.
+
+For more information, see [Publish an agent](/en-us/microsoft-copilot-studio/agents-experience/publication-publish-agent), [Available channels](/en-us/microsoft-copilot-studio/agents-experience/publication-channels-overview), and [Share agents with other users and makers](/en-us/microsoft-copilot-studio/agents-experience/authoring-share-agent).

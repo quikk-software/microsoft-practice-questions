@@ -1,0 +1,699 @@
+[
+  {
+    "id": "ab620-225",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Environment types for agent ALM",
+    "difficulty": "medium",
+    "prompt": "A team plans environments for an HR agent's lifecycle. Which assignment matches the guidance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build in the default environment, test in a trial environment, and release to a production environment"
+      },
+      {
+        "id": "b",
+        "text": "Build and test in sandbox environments, and release to a production environment other than the default"
+      },
+      {
+        "id": "c",
+        "text": "Build in a production environment, test in the default environment, and release to a sandbox"
+      },
+      {
+        "id": "d",
+        "text": "Build, test, and release in one sandbox environment, separated by solution layers"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Mindestens drei Stufen: Entwicklung und Test in Sandbox-Umgebungen (ein Developer-Environment für einen einzelnen Maker), Produktion in einer Umgebung vom Typ Production. Trial-Umgebungen laufen nach 30 Tagen ab. Die Default-Umgebung ist für Experimente und persönliche Produktivität gedacht und gehört nicht in den Lebenszyklus.",
+    "source": {
+      "title": "Plan environments for an agent's lifecycle",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm",
+      "quote": "Use a production type environment for the production stage, and use sandbox type environments for development and test."
+    }
+  },
+  {
+    "id": "ab620-226",
+    "type": "yes-no",
+    "skillArea": "test-manage",
+    "topic": "Pipeline host and managed environments",
+    "difficulty": "hard",
+    "prompt": "An admin plans Power Platform pipelines for agent deployments. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "The pipeline host should be a production type environment separate from development.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "The test and production stages must be managed environments.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "The pipeline host itself must also be a managed environment.",
+        "correct": false
+      },
+      {
+        "id": "s4",
+        "text": "One environment can be associated with several pipeline hosts at the same time.",
+        "correct": false
+      }
+    ],
+    "explanation": "Der Pipeline-Host ist eine Production-Umgebung, getrennt von der Entwicklung, in derselben Geografie wie die Pipeline-Umgebungen (sonst Cross-Geo Solution Deployments aktivieren). Jede Umgebung gehört zu genau einem Host. Test und Produktion müssen Managed Environments sein; eine Sandbox für Entwicklung ebenfalls, ein Developer-Environment und der Host nicht.",
+    "source": {
+      "title": "Plan environments for an agent's lifecycle",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm",
+      "quote": "Using the same environment as the host and the development environment isn't supported."
+    }
+  },
+  {
+    "id": "ab620-227",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Securing environments with security groups",
+    "difficulty": "hard",
+    "prompt": "An admin associates a Microsoft Entra security group with an existing test environment that already has 40 users. Ten of them are not group members. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All 40 users keep access until the next license review"
+      },
+      {
+        "id": "b",
+        "text": "The ten non-members are disabled in the environment"
+      },
+      {
+        "id": "c",
+        "text": "The ten non-members are added to the group automatically"
+      },
+      {
+        "id": "d",
+        "text": "All users lose access until each receives a security role again"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Nach der Zuordnung steuert die Gruppenmitgliedschaft den Zugriff: Hinzufügen zur Gruppe fügt zur Umgebung hinzu, Entfernen deaktiviert. Beim Zuordnen zu einer Umgebung mit bestehenden Nutzern werden alle Nicht-Mitglieder deaktiviert. Mitglieder brauchen weiterhin eine Sicherheitsrolle; Application Users laufen ohne Mitgliedschaft. Default- und Developer-Umgebungen erlauben keine Gruppenzuordnung.",
+    "source": {
+      "title": "Plan environments for an agent's lifecycle",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm",
+      "quote": "Associating a group with an environment that already has users disables every user who isn't a member."
+    }
+  },
+  {
+    "id": "ab620-228",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Publisher and prefix",
+    "difficulty": "medium",
+    "prompt": "A team creates its first custom solution for an agent and leaves the default publisher with prefix cr8a3. Why does the guidance recommend creating your own publisher first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ownership can't move between publishers, and prefixed component names can't change later"
+      },
+      {
+        "id": "b",
+        "text": "The default publisher blocks managed exports, so pipelines fail until it's replaced"
+      },
+      {
+        "id": "c",
+        "text": "Agents created under the default publisher can't use environment variables"
+      },
+      {
+        "id": "d",
+        "text": "The default publisher's prefix changes on every export, which breaks connection references"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Der Herausgeber der Lösung, in der eine Komponente entsteht, besitzt sie; Ownership kann zwischen Lösungen desselben Herausgebers wandern, nicht zwischen Herausgebern. Das Präfix steht im Namen neuer Komponenten, und Namen lassen sich nach der Erstellung nicht ändern. Darum Herausgeber und Präfix anlegen, bevor Komponenten entstehen.",
+    "source": {
+      "title": "Package an agent and its dependencies in a solution",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/3-package-agents-solutions",
+      "quote": "Ownership of a component can move between solutions from the same publisher, but not between publishers."
+    }
+  },
+  {
+    "id": "ab620-229",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Managed vs. unmanaged solutions",
+    "difficulty": "medium",
+    "prompt": "A maker wants to test the managed version of an agent solution by importing it into the development environment that holds the unmanaged original. What is the outcome?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works, and the managed layer replaces the unmanaged solution in development"
+      },
+      {
+        "id": "b",
+        "text": "It isn't possible; the managed solution must go into a separate environment"
+      },
+      {
+        "id": "c",
+        "text": "It works only if the maker exports the managed solution again as unmanaged first"
+      },
+      {
+        "id": "d",
+        "text": "It isn't needed, because managed and unmanaged solutions behave the same in test"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Unmanaged gehört in die Entwicklung, Managed in Test, Produktion und alle anderen Umgebungen. Ein Unmanaged-Export als Managed ist möglich, ein Managed-Export nicht. Eine Managed-Lösung lässt sich nicht in die Umgebung mit der zugehörigen Unmanaged-Lösung importieren; der Test erfolgt in einer separaten Umgebung.",
+    "source": {
+      "title": "Package an agent and its dependencies in a solution",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/3-package-agents-solutions",
+      "quote": "To test the managed version, you import it into a separate environment."
+    }
+  },
+  {
+    "id": "ab620-230",
+    "type": "multiple-choice",
+    "skillArea": "test-manage",
+    "topic": "Preventing solution export and import failures",
+    "difficulty": "hard",
+    "prompt": "A standard harness agent solution keeps failing on import in test. Which two practices does the learning content recommend to prevent export and import failures? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run Add required objects before every export"
+      },
+      {
+        "id": "b",
+        "text": "Avoid topic names that contain a period"
+      },
+      {
+        "id": "c",
+        "text": "Edit topics directly in the solution explorer"
+      },
+      {
+        "id": "d",
+        "text": "Remove the agent's components while keeping the agent"
+      },
+      {
+        "id": "e",
+        "text": "Export the managed solution again from test"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Fehlende erforderliche Komponenten sind die häufigste Ursache gescheiterter Importe; vor jedem Export „Add required objects“ ausführen. Topics nur über das normale Authoring ändern, Komponenten nur zusammen mit dem Agenten entfernen, kein Punkt in Topic-Namen. Bei Fehlern liefert „Download log file“ eine XML-Datei mit der Ursache.",
+    "source": {
+      "title": "Package an agent and its dependencies in a solution",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/3-package-agents-solutions",
+      "quote": "A solution that's missing required components is the most common cause of a failed import."
+    }
+  },
+  {
+    "id": "ab620-231",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Connection references and environment variables",
+    "difficulty": "hard",
+    "prompt": "A leave-balance flow reads a SharePoint list, and test and production each use their own site and list. How should the environment-specific settings be stored?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A connection reference, plus data source environment variables for the site and list"
+      },
+      {
+        "id": "b",
+        "text": "A connection reference alone, because the SharePoint connection already stores the site and list"
+      },
+      {
+        "id": "c",
+        "text": "Text environment variables for the connection credentials, plus a hard-coded site in the flow"
+      },
+      {
+        "id": "d",
+        "text": "A secret environment variable holding the site, list, and credentials as one JSON value"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Eine Verbindung übernimmt nur die Authentifizierung und speichert nicht, welche Site oder Liste eine Aktion nutzt. Darum liefert eine Connection Reference die Verbindung je Umgebung, Data-Source-Umgebungsvariablen die Site und Liste. Enthält eine Verbindung bereits Server und Datenbank (z. B. SQL mit Basic Auth), braucht es dafür keine Variablen.",
+    "source": {
+      "title": "Configure environment variables and connection references",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/4-configure-environment-variables-connection-references",
+      "quote": "A connection handles only authentication."
+    }
+  },
+  {
+    "id": "ab620-232",
+    "type": "yes-no",
+    "skillArea": "test-manage",
+    "topic": "Environment variable values",
+    "difficulty": "hard",
+    "prompt": "A maker prepares environment variables for an agent solution that will be deployed to test and production. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "The guidance recommends removing the current value from the solution and supplying values per environment during deployment.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "A solution update that changes the default value overwrites the current value set in the target environment.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "A standard harness agent must be republished after an admin changes a non-secret environment variable value.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "A changed secret environment variable also requires republishing before the agent uses it.",
+        "correct": false
+      }
+    ],
+    "explanation": "Die Definition reist in der Lösung, der aktuelle Wert bleibt draußen und wird je Zielumgebung bei der Bereitstellung gesetzt; dort ist er ein unmanaged Datensatz, den Lösungsupdates nicht überschreiben. Veröffentlichte Standard-Harness-Agenten enthalten die Werte zum Veröffentlichungszeitpunkt und müssen nach Änderungen neu veröffentlicht werden. Secrets aus Azure Key Vault werden zur Laufzeit abgerufen.",
+    "source": {
+      "title": "Configure environment variables and connection references",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/4-configure-environment-variables-connection-references",
+      "quote": "The agent retrieves secrets at runtime, so a changed secret doesn't require republishing."
+    }
+  },
+  {
+    "id": "ab620-233",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Pipeline artifacts",
+    "difficulty": "medium",
+    "prompt": "A maker deploys version 1.0.0.2 of an agent solution to test through a pipeline, then changes the solution in development without incrementing the version, and deploys to production. What does production receive?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The changed solution from development, because pipelines export again for every stage"
+      },
+      {
+        "id": "b",
+        "text": "The same managed artifact that test received, because the host stores and locks it"
+      },
+      {
+        "id": "c",
+        "text": "Nothing, because the pipeline rejects deployments without a new version number"
+      },
+      {
+        "id": "d",
+        "text": "An unmanaged copy, because production deployments skip the managed export"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Die Pipeline exportiert eine Lösungsversion bei der ersten Bereitstellungsanfrage; der Host speichert das Artefakt und sperrt Änderungen. Dasselbe Managed-Artefakt durchläuft die Stufen in Reihenfolge. Pipelines stellen nur Managed-Lösungen bereit, eine Lösung je Anfrage, ohne Dataverse-Tabellendaten.",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals",
+      "quote": "Production receives the package that test received, even if someone changed the solution in development without incrementing the version."
+    }
+  },
+  {
+    "id": "ab620-234",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Delegated deployment with a service principal",
+    "difficulty": "hard",
+    "prompt": "Makers should request production deployments without having any access to the production environment, and the solution contains connection references for OAuth connections. Which configuration fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Delegated deployment as the stage owner, because user accounts handle OAuth connections best"
+      },
+      {
+        "id": "b",
+        "text": "Delegated deployment as a service principal, approved by a flow calling UpdateApprovalStatus"
+      },
+      {
+        "id": "c",
+        "text": "Non-delegated deployment, granting each maker System Administrator in production"
+      },
+      {
+        "id": "d",
+        "text": "A pre-export step on the production stage that grants makers temporary access"
+      }
+    ],
+    "correct": "b",
+    "explanation": "„Is delegated deployment“ führt die Stufe als Service Principal oder Stage Owner aus, nach Freigabe durch eine berechtigte Identität. Ein Stage Owner kann keine Lösungen mit Connection References für OAuth-Verbindungen bereitstellen. Der Service Principal braucht Deployment Pipeline Administrator im Host und System Administrator in jeder Zielumgebung; die Freigabe erfolgt per Cloud Flow mit OnApprovalStarted und UpdateApprovalStatus (20 = genehmigt, 30 = abgelehnt).",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals",
+      "quote": "A stage owner is simpler to configure, but it can't deploy solutions that contain connection references for OAuth connections."
+    }
+  },
+  {
+    "id": "ab620-235",
+    "type": "multiple-choice",
+    "skillArea": "test-manage",
+    "topic": "Settings not deployed by pipelines",
+    "difficulty": "medium",
+    "prompt": "After a pipeline deploys an agent to production, which two settings must still be configured in the target environment because they aren't solution-aware? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Azure Application Insights settings"
+      },
+      {
+        "id": "b",
+        "text": "Direct Line and web channel security settings"
+      },
+      {
+        "id": "c",
+        "text": "The agent's topics and instructions"
+      },
+      {
+        "id": "d",
+        "text": "Environment variable definitions"
+      },
+      {
+        "id": "e",
+        "text": "Connection references"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Nach der Bereitstellung in jeder Zielumgebung konfigurieren: Application-Insights-Einstellungen, manuelle Authentifizierung, Direct-Line- und Web-Channel-Sicherheit, bereitgestellte Kanäle sowie Freigaben an Maker und Nutzer. Auf der GitHub-Copilot-Harness liegen Authentifizierung und Web-Channel-Sicherheit auf dem Tab „Safety & access“.",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals",
+      "quote": "Configure these settings in each target environment after deployment:"
+    }
+  },
+  {
+    "id": "ab620-236",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Choosing a deployment tool",
+    "difficulty": "medium",
+    "prompt": "A company must deploy an agent solution from its development tenant into a customer's separate tenant. Which tool should it use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Power Platform pipelines with Cross-Geo Solution Deployments enabled"
+      },
+      {
+        "id": "b",
+        "text": "Azure DevOps or GitHub Actions for Power Platform"
+      },
+      {
+        "id": "c",
+        "text": "A personal pipeline in the tenant-wide platform host"
+      },
+      {
+        "id": "d",
+        "text": "A delegated deployment stage owned by the customer's admin"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Power-Platform-Pipelines können nicht in einen anderen Tenant bereitstellen. Für Cross-Tenant-Szenarien eignen sich Azure DevOps (volle ALM-Kontrolle, hoher Aufwand) oder GitHub Actions for Power Platform (moderater Aufwand). Pipelines lassen sich erweitern, um mit anderen CI/CD-Tools zusammenzuarbeiten.",
+    "source": {
+      "title": "Deploy agents with pipelines and service principals",
+      "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals",
+      "quote": "Pipelines can't deploy to another tenant, so use Azure DevOps or GitHub Actions for Power Platform for cross-tenant deployments."
+    }
+  },
+  {
+    "id": "ab620-237",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Credits on the Monitor tab",
+    "difficulty": "medium",
+    "prompt": "The Total estimated credits used card shows a 40 percent increase while sessions are flat. The team recently ran several evaluation rounds. What should you check before treating this as a production signal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The credit breakdown by experience, since testing and evaluation runs add to the total"
+      },
+      {
+        "id": "b",
+        "text": "The Preview tab estimate, because it is the source-of-truth number used for monthly billing"
+      },
+      {
+        "id": "c",
+        "text": "The Reactions card, because negative reactions consume additional credits"
+      },
+      {
+        "id": "d",
+        "text": "Nothing, because the Monitor tab counts production sessions only"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Der Monitor-Wert ist die maßgebliche Abrechnungszahl, wird aber nur einige Male täglich aktualisiert. Preview und Evaluate zeigen nahezu Echtzeit-Schätzungen. Die Aufschlüsselung nach Erlebnis zeigt, ob ein Anstieg aus Produktion, Preview-Tests oder Evaluationen stammt.",
+    "source": {
+      "title": "Review production health on the Monitor tab",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/2-review-production-health-monitor-tab",
+      "quote": "Check the breakdown before you treat a credit increase as a production signal, because testing and evaluation runs also add to the total."
+    }
+  },
+  {
+    "id": "ab620-238",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Session list retention",
+    "difficulty": "medium",
+    "prompt": "A maker notices a drop in success rate and plans to investigate the affected sessions after a five-week vacation. What does the learning content warn about?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The list shows only the past 28 days, so follow up while sessions are still listed"
+      },
+      {
+        "id": "b",
+        "text": "Session data takes up to a week to appear, so waiting is the recommended approach"
+      },
+      {
+        "id": "c",
+        "text": "The success rate resets each month, so the drop will no longer be visible"
+      },
+      {
+        "id": "d",
+        "text": "Sessions older than seven days lose their tool invocation details"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Die Sitzungsliste zeigt nur die letzten 28 Tage; Transkriptdaten bleiben bis zu 28 Tage im Copilot-Studio-Speicher und werden dann automatisch gelöscht. Nach Sitzungsende kann es bis zu einer Stunde dauern, bis Daten erscheinen. Für längere Analysen Sitzungsdaten rechtzeitig herunterladen.",
+    "source": {
+      "title": "Review production health on the Monitor tab",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/2-review-production-health-monitor-tab",
+      "quote": "Because the list covers only the past 28 days, follow up on a signal while its sessions are still in the list."
+    }
+  },
+  {
+    "id": "ab620-239",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Quality defect vs. runtime failure",
+    "difficulty": "hard",
+    "prompt": "Users rate a status-lookup tool's answers poorly. The reproduced request completes without an Error node, and the Tool node shows the agent passed a customer name where the tool expects an order number. What kind of problem is this and where is the fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A runtime failure; update expired credentials in Tool details"
+      },
+      {
+        "id": "b",
+        "text": "A quality defect; fix the values passed in the Inputs panel of Tool details"
+      },
+      {
+        "id": "c",
+        "text": "A runtime failure; raise the Moderation level in AI & behavior"
+      },
+      {
+        "id": "d",
+        "text": "A quality defect; replace the knowledge source on the agent's Build tab instead"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Qualitätsdefekt bedeutet, dass der Agent lief, aber falsch oder unvollständig antwortete: keine Error-Node, falsche Quelle, falsches Tool oder falsche Eingaben. Ein Laufzeitfehler zeigt Status Failed oder eine Error-Node (Authentifizierung, Quellzugriff, Timeout, Moderation). Falsche Eingaben werden im Inputs-Panel der Tool-Details behoben.",
+    "source": {
+      "title": "Diagnose issues from session evidence",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/3-diagnose-issues-session-evidence",
+      "quote": "If the Tool node shows that the agent passed a customer name where the tool expects an order number, the cause is a quality defect in the tool's inputs."
+    }
+  },
+  {
+    "id": "ab620-240",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Transcript access",
+    "difficulty": "hard",
+    "prompt": "An agent owner can't view or download session transcripts on the Monitor tab. Which two administrator-controlled requirements should be checked?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bot Transcript Viewer, plus the environment setting that shows transcripts to owners and editors"
+      },
+      {
+        "id": "b",
+        "text": "The Environment Maker role and a Copilot Studio per-user license assigned to the agent's owner"
+      },
+      {
+        "id": "c",
+        "text": "The System Customizer role and Managed Environments turned on for the agent's environment"
+      },
+      {
+        "id": "d",
+        "text": "The Deployment Pipeline User role and the Application Insights export package"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Transkripte ansehen und herunterladen setzt die Sicherheitsrolle Bot Transcript Viewer (nur Admins vergeben sie beim Teilen) und die Umgebungseinstellung voraus, die Ownern und Bearbeitern Transkripte zeigt. Transkripte können sensible Daten enthalten; Downloads unterliegen den Datenvorgaben der Organisation.",
+    "source": {
+      "title": "Improve an agent from session transcripts",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/4-improve-agent-session-transcripts",
+      "quote": "Security role: The Bot Transcript Viewer security role, which only administrators can grant when they share the agent."
+    }
+  },
+  {
+    "id": "ab620-241",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Evaluating a fix for a recurring pattern",
+    "difficulty": "medium",
+    "prompt": "After changing a tool description to fix a recurring pattern, the pattern's evaluation conversations improve, but a request that worked before now scores lower. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Publish, because the pattern improved and one lower score is expected noise"
+      },
+      {
+        "id": "b",
+        "text": "Treat it as a regression; undo or adjust the change, then rerun the evaluation"
+      },
+      {
+        "id": "c",
+        "text": "Delete the conversation that scores lower so the set reflects the new behavior"
+      },
+      {
+        "id": "d",
+        "text": "Switch the test method from General quality to Exact match for the regression case"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Vor der Änderung eine Baseline evaluieren, dann eine gezielte Änderung. Verbessern sich die Muster-Fälle und bleiben andere stabil, veröffentlichen und in Produktion bestätigen. Bleiben sie flach, die Diagnose überprüfen. Fällt ein vorher funktionierender Fall ab, ist das eine Regression. Kleine Unterschiede mit Vorsicht deuten; General quality ist der einzige Testmodus.",
+    "source": {
+      "title": "Improve an agent from session transcripts",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/4-improve-agent-session-transcripts",
+      "quote": "Undo or adjust the change, and then rerun"
+    }
+  },
+  {
+    "id": "ab620-242",
+    "type": "yes-no",
+    "skillArea": "integrate-extend",
+    "topic": "Environment-level telemetry in Application Insights",
+    "difficulty": "hard",
+    "prompt": "A platform team plans to send telemetry for GitHub Copilot harness agents to Application Insights. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "Agent-level telemetry works for agents on the GitHub Copilot harness.",
+        "correct": false
+      },
+      {
+        "id": "s2",
+        "text": "Environment-level telemetry is available only for managed environments.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "The Application Insights resource should receive data from this environment only.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "Declarative agents and unauthenticated agents are included in the exported spans.",
+        "correct": false
+      }
+    ],
+    "explanation": "Agent-Level-Telemetrie gibt es nur auf der Standard-Harness; Environment-Level-Telemetrie (Preview) für beide Harnesses. Voraussetzungen: Managed Environment, Public Cloud, in Copilot Studio gebaute Agenten (keine deklarativen), keine unauthentifizierten oder Multi-Tenant-Konfigurationen, eigene Application-Insights-Ressource je Umgebung mit aktivierter Local authentication.",
+    "source": {
+      "title": "Extend monitoring with Application Insights",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/5-extend-monitoring-application-insights",
+      "quote": "This option doesn't apply to agents powered by the GitHub Copilot harness."
+    }
+  },
+  {
+    "id": "ab620-243",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Telemetry spans in Application Insights",
+    "difficulty": "hard",
+    "prompt": "Environment-level telemetry writes spans to the dependencies table. Match each event type to what it carries.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "InvokeAgent"
+      },
+      {
+        "id": "l2",
+        "text": "ExecuteTool"
+      },
+      {
+        "id": "l3",
+        "text": "OutputMessages"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "The agent invocation for one turn, with the user prompt; root of the trace"
+      },
+      {
+        "id": "r2",
+        "text": "One tool call, with tool name, type, arguments, and result"
+      },
+      {
+        "id": "r3",
+        "text": "The agent's reply in gen_ai.output.messages"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "Alle Spans einer Runde teilen eine operation_Id; InvokeAgent ist die Wurzel, ExecuteTool und OutputMessages verweisen über operation_ParentId darauf. gen_ai.*-Schlüssel stehen in customDimensions, das Ergebnis in success, duration und resultCode. Eine Unterhaltung über mehrere Runden wird über gen_ai.conversation.id zusammengeführt. Neue Konfigurationen können bis zu 24 Stunden brauchen.",
+    "source": {
+      "title": "Extend monitoring with Application Insights",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/5-extend-monitoring-application-insights",
+      "quote": "Each turn of a conversation is its own trace, and all spans in that turn share an operation_Id."
+    }
+  },
+  {
+    "id": "ab620-244",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Agent value story",
+    "difficulty": "medium",
+    "prompt": "A sponsor asks you to prove an HR policy agent's business value. You have session counts and success rates. What is missing for a defensible value story?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Theoretical time savings per question, multiplied by the number of sessions each month"
+      },
+      {
+        "id": "b",
+        "text": "A pre-launch baseline such as time per task, error rate, or cost per interaction"
+      },
+      {
+        "id": "c",
+        "text": "The credit breakdown by experience for the last evaluation run"
+      },
+      {
+        "id": "d",
+        "text": "The number of tools and knowledge sources configured on the agent"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Eine belastbare Wertgeschichte verbindet Adoption, operative KPIs und Geschäftsergebnisse. Ergebnisse brauchen eine Baseline vor dem Go-live (Zeit je Aufgabe, Fehlerrate, Kosten je Interaktion) aus den eigenen Geschäftsdaten. Rein theoretische Zeitersparnis untergräbt die Glaubwürdigkeit. Je Wert-Treiber (Efficiency, Quality, Revenue, Strategic) mindestens ein Leading- und ein Lagging-Indikator.",
+    "source": {
+      "title": "Communicate agent value with telemetry",
+      "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/6-communicate-agent-value-telemetry",
+      "quote": "Three numbers captured before launch carry the measurement story: time per task, error rate, and cost per interaction."
+    }
+  }
+]

@@ -66,8 +66,10 @@ export function drawExam(config: ExamConfig, pool: Question[]): Question[] {
     DIFFICULTY_ORDER.forEach((d, di) => {
       areaPicked.push(...byDiff[d].splice(0, targets[di]));
     });
+    // Gerundete Sollwerte können die Quote überschreiten: Überhang zurücklegen
+    const overflow = areaPicked.splice(quota);
     // Auffüllen, falls eine Stufe zu dünn besetzt war
-    const rest = shuffle([...byDiff.easy, ...byDiff.medium, ...byDiff.hard]);
+    const rest = shuffle([...overflow, ...byDiff.easy, ...byDiff.medium, ...byDiff.hard]);
     while (areaPicked.length < quota && rest.length > 0) {
       areaPicked.push(rest.shift()!);
     }

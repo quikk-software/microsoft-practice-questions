@@ -8,7 +8,7 @@ learningPath: ""
 ---
 # Monitor and improve an agent
 
-The Evaluate tab tests whether an agent handles the scenarios and expected responses you define, while the Monitor tab reveals performance trends from conversations with real users after publication. Together, these tabs help you connect production issues to specific test scenarios, identify their likely cause, and verify that your changes improve the agent without affecting other behavior.
+The Evaluate tab runs saved test conversations and uses AI to assess response quality; it doesn't compare responses against expected answers. You manually review whether the agent meets your expected behaviors. The Monitor tab reveals performance trends from conversations with real users after publication. Together, these tabs help you connect production issues to specific test scenarios, identify their likely cause, and verify that your changes improve the agent without affecting other behavior.
 
 After Priya publishes the support policy agent, some employees report incomplete answers. She opens the Monitor tab to look for patterns before she changes the agent.
 
@@ -16,15 +16,17 @@ After Priya publishes the support policy agent, some employees report incomplete
 
 Important
 
-The **Monitor** tab for agents powered by the GitHub Copilot harness is in preview. The Monitor tab becomes available after you publish the agent.
+You can open the **Monitor** tab before you publish the agent. Production usage and feedback appear after you publish the agent and people start using it.
 
 Select the **Monitor** tab in the agent editor. The overview shows recent activity and results, including:
 
-*   **Conversation sessions** and user engagement.
-*   **Average run duration**, total runs, and success rate.
-*   **Total reactions** and response quality.
-*   **Tool use**, including how often tools start and complete successfully.
-*   **Billed Copilot Credits** for the selected period.
+*   **Total sessions**, users, and autonomous runs.
+*   **Average duration**, success rate, and fail rate.
+*   **Reactions**, including thumbs-up and thumbs-down feedback.
+*   **Tool use**, showing which tools the agent invoked.
+*   **Total estimated credits used** for the selected period.
+
+Although the credit card is labeled **Total estimated credits used**, Monitor's processed consumption is the source-of-truth number used for billing. Preview and Evaluate show near-real-time estimates. When a breakdown is available, Monitor shows consumption across production usage, preview testing, evaluations, and other supported surfaces.
 
 Use these measures to find patterns. A falling success rate can point to a technical problem. Repeated negative reactions can point to an answer-quality problem. A low success rate for one tool can point to a problem with that tool. Recent data can take time to appear.
 
@@ -89,8 +91,10 @@ After identifying issues on the Monitor tab, prioritize them by frequency and im
 
 ## Run evaluation after making changes
 
-After you address an issue found on the Monitor tab, run your evaluation set again to confirm the fix works and doesn't introduce regressions elsewhere. Then review new activity on the Monitor tab to confirm the improvement holds in production.
+After you address an issue found on the Monitor tab, run your evaluation set again and manually check the responses to confirm the fix works and doesn't introduce regressions elsewhere. Publish the tested changes, and then review new activity on the Monitor tab to confirm the improvement holds in production.
 
 Tip
 
 Use findings from the Monitor tab to expand your evaluation set. When the Monitor tab reveals a scenario you didn't anticipate, add it as a new conversation on the Evaluate tab. Over time, your evaluation set reflects actual agent use, not just the scenarios you originally planned for.
+
+For more information, see [Monitor agent performance](/en-us/microsoft-copilot-studio/agents-experience/analytics-overview).

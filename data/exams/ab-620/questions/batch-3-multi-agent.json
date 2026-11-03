@@ -5,7 +5,7 @@
     "skillArea": "integrate-extend",
     "topic": "Child vs connected agents",
     "difficulty": "medium",
-    "prompt": "One team owns a customer-service agent covering returns, shipping, and loyalty inquiries. Nothing needs to be published separately, but the agent now has more than 35 tools and routing accuracy is dropping. Which approach best addresses this?",
+    "prompt": "On the standard harness, one team owns a customer-service agent covering returns, shipping, and loyalty inquiries. Nothing needs to be published separately, but the agent now has more than 35 tools and routing accuracy is dropping. Which approach best addresses this?",
     "options": [
       {
         "id": "a",
@@ -356,33 +356,33 @@
     "id": "ab620-044",
     "type": "single-choice",
     "skillArea": "integrate-extend",
-    "topic": "Multi-agent architecture signals",
+    "topic": "Before splitting an agent",
     "difficulty": "medium",
-    "prompt": "A support agent maintained by three different teams (billing, technical, account management) has passed 40 actions. Billing queries now sometimes trigger technical workflows, and one team's changes affect another team's behavior. Which characteristic most justifies moving to a multi-agent architecture?",
+    "prompt": "A standard harness support agent owned by one team now has more than 40 tools, topics, and agents, several with similar descriptions, and some requests reach the wrong capability. Nothing needs separate ownership or publishing. What should the maker do first?",
     "options": [
       {
         "id": "a",
-        "text": "Independent team ownership across distinct domains with separate release needs"
+        "text": "Sharpen the descriptions and test against the team's evaluations before splitting"
       },
       {
         "id": "b",
-        "text": "The need for a larger language model to interpret the growing number of tool descriptions reliably"
+        "text": "Split the agent into three connected agents, because 40 choices always require separate agents"
       },
       {
         "id": "c",
-        "text": "The requirement to publish the agent to more channels than a single agent supports"
+        "text": "Move the agent to the GitHub Copilot harness, which has no limit on routing choices"
       },
       {
         "id": "d",
-        "text": "The number of knowledge sources exceeding the limit a single agent can index"
+        "text": "Replace generative orchestration with classic orchestration so trigger phrases route requests"
       }
     ],
     "correct": "a",
-    "explanation": "Neben nachlassender Routing-Genauigkeit (Faustregel 30–40 Aktionen) ist getrennte Team-Ownership ein klarer struktureller Grund: Jedes Domänenteam pflegt seinen Spezialagenten unabhängig, während ein Orchestrator die Anfragen verteilt. Schon eine klare organisatorische Grenze rechtfertigt die Trennung.",
+    "explanation": "Mit einem Agenten starten und vor einer Aufteilung die kleinste Änderung versuchen: Beschreibungen und Anweisungen unterscheidbarer machen, ggf. ein Tool oder eine Wissensquelle ergänzen. Auf der Standard-Harness kann die Routing-Präzision ab etwa 30–40 Aktionen nachlassen, früher bei ähnlichen Beschreibungen; vor dem Aufteilen Beschreibungen prüfen und gegen eigene Evaluationen testen. Ein Wechsel der Harness ist nach der Erstellung ohnehin nicht möglich.",
     "source": {
-      "title": "Understand multi-agent architectures in Copilot Studio",
+      "title": "Decide when to use multiple agents",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
-      "quote": "Even one clear organizational boundary (like independent team ownership across three business domains) can be a valid reason to separate agents."
+      "quote": "Review your descriptions and test the agent against your own evaluations before you split."
     }
   },
   {
@@ -411,87 +411,87 @@
       }
     ],
     "correct": "a",
-    "explanation": "Jeder Connected Agent bedeutet zusätzliche Round-Trips: Der Hauptagent bestimmt den Zielagenten, dessen eigene Orchestrierungsschicht verarbeitet die Anfrage, und das Ergebnis wird eingebaut. Child Agents haben diese Latenz nicht, weil sie im selben Deployment und Kontext laufen.",
+    "explanation": "Jeder Agent, an den delegiert wird, fügt einen Orchestrierungs-Hop hinzu: Die Orchestrierung des Primäragenten bestimmt den passenden Agenten, dann läuft dessen eigene Orchestrierung. Das kann die Latenz erhöhen und je nach Anwendungsfall das Nutzererlebnis beeinträchtigen. Zudem wächst die Test-, Management- und Governance-Oberfläche.",
     "source": {
-      "title": "Understand multi-agent architectures in Copilot Studio",
+      "title": "Decide when to use multiple agents",
       "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
-      "quote": "Every connected agent you add introduces orchestration hops: extra round-trips where the main agent identifies the right connected agent, and that connected agent's own orchestration layer processes the request. These extra hops add latency to the end-user experience."
+      "quote": "These extra hops can increase latency, and depending on the use case, that delay can affect the user experience."
     }
   },
   {
     "id": "ab620-046",
     "type": "single-choice",
     "skillArea": "integrate-extend",
-    "topic": "Orchestration patterns",
+    "topic": "Serial vs. concurrent workflows",
     "difficulty": "medium",
-    "prompt": "Vendor contracts must pass three compliance checks in a fixed order and then go to a legal reviewer before sign-off. No step may be skipped or reordered, and a complete audit trail is required. Which coordination pattern fits?",
+    "prompt": "A claims process must reach a decision by majority vote of three specialist agents that assess the same claim independently. The overall path is fixed. Which workflow form fits?",
     "options": [
       {
         "id": "a",
-        "text": "Workflow-oriented, with the sequence defined by a workflow engine and an approval gate"
+        "text": "A concurrent workflow, where the agents run in parallel and the workflow combines their outputs"
       },
       {
         "id": "b",
-        "text": "Orchestrator/subagent, with the orchestrator deciding at runtime which compliance agent to call next"
+        "text": "A serial workflow, where each agent must finish and pass a quality gate before the next one starts"
       },
       {
         "id": "c",
-        "text": "Concurrent compliance checks followed by dynamic routing to whichever legal reviewer is available first"
+        "text": "The orchestrator/subagent pattern, where the primary agent picks one specialist at runtime"
       },
       {
         "id": "d",
-        "text": "Description-based routing among three child agents, each holding one compliance check"
+        "text": "A single agent with three skills, because voting can't be modeled across separate agents"
       }
     ],
     "correct": "a",
-    "explanation": "Das workflow-orientierte Muster ist deterministisch: gleiche Eingaben, gleiche Schritte in gleicher Reihenfolge, jeder Schritt explizit und auditierbar, Human-in-the-loop über Genehmigungsgates. Beim Orchestrator/Subagent-Muster könnte der Orchestrator Schritte überspringen oder umsortieren.",
+    "explanation": "Im workflow-orientierten Muster ruft eine Workflow-Engine Agenten als Schritte eines vordefinierten Prozesses auf. Serielle Workflows passen zu Quality Gates und strikter Reihenfolge, konkurrierende (parallele) Workflows zu Quorum- oder Abstimmungsentscheidungen und paralleler Verarbeitung.",
     "source": {
-      "title": "Design multi-agent solutions using connected agents",
-      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern",
-      "quote": "Use the workflow-oriented pattern when your process has well-defined steps with strong dependencies, requires a complete audit trail, or involves compliance workloads where consistent outcomes aren't optional."
+      "title": "Choose a coordination pattern",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-select-multi-agent-orchestration-pattern",
+      "quote": "This form suits quorum or voting decisions and processes that benefit from parallel processing."
     }
   },
   {
     "id": "ab620-047",
     "type": "matching",
     "skillArea": "integrate-extend",
-    "topic": "Connection options",
+    "topic": "Matching a capability to a building block",
     "difficulty": "medium",
-    "prompt": "Match each connected-agent option to the scenario it is intended for.",
+    "prompt": "Match each capability to the building block the learning content recommends.",
     "left": [
       {
         "id": "l1",
-        "text": "Existing Copilot Studio agent"
+        "text": "Owned by the same team, used only by the primary agent, no separate lifecycle, on the standard harness"
       },
       {
         "id": "l2",
-        "text": "Microsoft Foundry agent"
+        "text": "Owned by the same team, used only by the primary agent, no separate lifecycle, on the GitHub Copilot harness"
       },
       {
         "id": "l3",
-        "text": "Microsoft Fabric Data agent"
+        "text": "Owned by another team or reused by other agents"
       },
       {
         "id": "l4",
-        "text": "A2A protocol agent"
+        "text": "Built on another platform"
       }
     ],
     "right": [
       {
         "id": "r1",
-        "text": "An agent another team already publishes in the same environment with its own lifecycle"
+        "text": "A child agent inside the primary agent"
       },
       {
         "id": "r2",
-        "text": "A capability that needs specialized model or reasoning configuration beyond Copilot Studio"
+        "text": "Instructions, a skill, or a tool in the primary agent"
       },
       {
         "id": "r3",
-        "text": "Conversational queries over OneLake data built by a data engineering team"
+        "text": "A connected Copilot Studio agent"
       },
       {
         "id": "r4",
-        "text": "A partner agent on a non-Microsoft platform that manages its own reasoning"
+        "text": "The matching connection type, currently on the standard harness"
       }
     ],
     "correct": {
@@ -500,44 +500,44 @@
       "l3": "r3",
       "l4": "r4"
     },
-    "explanation": "Die Verbindungsoption folgt daraus, wo der Agent gebaut wurde: Copilot-Studio-Agent derselben Umgebung, Foundry für spezielle Modelle/Reasoning, Fabric Data Agent für OneLake-Daten, A2A für plattformfremde Partneragenten. Foundry, Fabric und Agents SDK sind Preview und nicht für Produktion gedacht.",
+    "explanation": "Dieselbe Logik gilt auf beiden Harnesses: Gleiche Ownership ohne eigenen Lebenszyklus bleibt im Primäragenten (Standard-Harness: Child Agent; GitHub-Copilot-Harness: Anweisungen, Skill oder Tool). Fremde Ownership, Wiederverwendung oder bereits veröffentlichte Agenten werden als Connected Copilot Studio Agent angebunden. Agenten anderer Plattformen (Foundry, Fabric, Agents SDK, A2A) über den passenden Verbindungstyp, derzeit auf der Standard-Harness.",
     "source": {
-      "title": "Design multi-agent solutions using connected agents",
-      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern",
-      "quote": "Connecting to partner or cross-platform agents that manage their own reasoning and aren't hosted on Microsoft infrastructure"
+      "title": "Identify implementation options by harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-design-agent-organization",
+      "quote": "Built on another platform: Use the matching connection type, currently available on the standard harness."
     }
   },
   {
     "id": "ab620-048",
     "type": "single-choice",
     "skillArea": "integrate-extend",
-    "topic": "Connected agent governance",
-    "difficulty": "hard",
-    "prompt": "An orchestrator will delegate to a connected agent owned by another team that can modify records in a system of record. What must the orchestrator's maker verify before routing user traffic to it?",
+    "topic": "Calling an agent from automation (standard harness)",
+    "difficulty": "medium",
+    "prompt": "On the standard harness, a nightly Power Automate cloud flow must call a published agent and wait for its answer before continuing. Which building block fits?",
     "options": [
       {
         "id": "a",
-        "text": "That approval controls, data-sharing agreements, and security reviews are in place"
+        "text": "The Microsoft Copilot Studio connector with the Execute Agent and wait action"
       },
       {
         "id": "b",
-        "text": "That the connected agent is converted to a child agent under the parent"
+        "text": "A topic Redirect node, which can be triggered directly from a cloud flow"
       },
       {
         "id": "c",
-        "text": "That conversation history forwarding is enabled for identity checks"
+        "text": "A workflow agent node, which is the only way to call any agent from automation"
       },
       {
         "id": "d",
-        "text": "That the connected agent shares the orchestrator's transcript store so no separate monitoring is needed"
+        "text": "A connected agent added on the cloud flow's Build tab"
       }
     ],
     "correct": "a",
-    "explanation": "Das Anbinden eines Agenten erweitert die Vertrauensgrenze der Lösung. Ein Connected Agent kann Zugriff auf Ressourcen haben, die der Orchestrator nicht hat; vor Aufrufen mit Schreibzugriff müssen explizite Genehmigungskontrollen existieren. Die Verantwortung für die Datenflüsse bleibt beim Maker des Orchestrators.",
+    "explanation": "Auf der Standard-Harness gibt es drei Bausteine, um einen Agenten als definierten Schritt aufzurufen: den Redirect-Knoten im Topic, die Aktion „Run an agent“ in einem Agent Flow und einen Power-Automate-Cloud-Flow über den Microsoft-Copilot-Studio-Connector (z. B. „Execute Agent and wait“). Auf der GitHub-Copilot-Harness ruft ein Copilot-Studio-Workflow den Agenten über den Agent-Knoten auf; der Connector unterstützt diese Agenten nicht.",
     "source": {
-      "title": "Design multi-agent solutions using connected agents",
-      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern",
-      "quote": "Before your orchestrator calls a connected agent with write access to any system of record, verify that approval controls, data-sharing agreements, and security reviews are in place."
+      "title": "Identify implementation options by harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-design-agent-organization",
+      "quote": "A Power Automate cloud flow calls a published agent through the Microsoft Copilot Studio connector, for example with the Execute Agent and wait action."
     }
   },
   {

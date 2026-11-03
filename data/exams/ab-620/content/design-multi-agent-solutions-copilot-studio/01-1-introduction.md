@@ -4,24 +4,22 @@ url: "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solu
 uid: "learn.wwl.design-multi-agent-solutions-copilot-studio.introduction"
 module: "design-multi-agent-solutions-copilot-studio"
 moduleTitle: "Design multi-agent solutions in Microsoft Copilot Studio"
-learningPath: "learn.wwl.design-build-multi-agent-solutions-copilot-studio"
+learningPath: "learn.wwl.design-build-connected-agent-solutions-github-copilot-copilot-studio"
 ---
 # Introduction
 
-As AI adoption grows across organizations, individual agents that handle a broad range of tasks can become difficult to maintain and prone to routing errors. Multi-agent architectures offer a way to address this by distributing responsibilities across specialized agents that collaborate to handle complex, cross-domain workloads.
+As a Copilot Studio solution takes on more work, how you divide that work between agents affects how reliably requests reach the right capability, how independently teams can maintain their parts, and how much testing and governance the solution needs. Before you build, you need to decide whether the solution warrants more than one agent and how those agents work together.
 
-## Scenario
+Consider Fabrikam, Inc., where the enterprise support team built one Copilot Studio agent to handle support requests. The agent covers billing, technical support, and account management, and a different team owns each area. As each team updates its part of the agent, the changes collide, and some requests reach the wrong capability. Fabrikam needs to decide whether to split the agent and, if it does, how the new agents coordinate. This module uses the fictional Fabrikam scenario to illustrate the design decisions.
 
-Consider a scenario at Fabrikam, Inc., where the enterprise support team built a single Copilot Studio agent to handle all customer interactions. Over time, the agent grew to include more than 40 actions spanning billing, technical support, and account management, each owned by a different team. As the action count climbed, routing accuracy degraded and updates from one team risked breaking functionality owned by another. The team now needs to rethink the architecture before moving forward.
+In this module, you explore:
 
-## What you'll learn
-
-This module uses the fictional Fabrikam, Inc. scenario to illustrate the concepts and decisions involved in designing a multi-agent solution. You'll explore what multi-agent architectures are, why they're useful, and when they make sense compared to a single-agent approach. You'll compare orchestration patterns, examine the distinction between child agents and connected agents, and learn how to connect your agent to agents built on various platforms.
+*   When to use multiple agents instead of one, and the tradeoffs that come with them
+*   How to choose a coordination pattern
+*   How to identify implementation options by harness
 
 Note
 
-Microsoft Copilot Studio has introduced a new experience with updated features, capabilities, and navigation. This module is based on the **classic experience**. For more information, see [Classic vs. new agent experience](/en-us/microsoft-copilot-studio/agents-experience/classic-vs-new).
+This module applies to agents powered by the standard harness and the GitHub Copilot harness. The module compares implementation options where they differ. For more information, see [Harnesses in Copilot Studio](/en-us/microsoft-copilot-studio/harnesses-overview).
 
-## Goal
-
-By the end of this module, you'll be able to design and build a multi-agent solution in Copilot Studio.
+By the end of this module, you'll be able to decide whether a solution needs multiple agents, choose how those agents coordinate, and identify the implementation options your agent's harness supports.

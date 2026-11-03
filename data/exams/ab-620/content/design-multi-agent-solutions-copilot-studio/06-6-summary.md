@@ -4,23 +4,28 @@ url: "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solu
 uid: "learn.wwl.design-multi-agent-solutions-copilot-studio.summary"
 module: "design-multi-agent-solutions-copilot-studio"
 moduleTitle: "Design multi-agent solutions in Microsoft Copilot Studio"
-learningPath: "learn.wwl.design-build-multi-agent-solutions-copilot-studio"
+learningPath: "learn.wwl.design-build-connected-agent-solutions-github-copilot-copilot-studio"
 ---
 # Summary
 
-You can now evaluate whether a multi-agent architecture is right for your scenario, determine when child agents are the appropriate approach and how to scope them, and design solutions using connected agents with the right connection option and coordination pattern.
+You now have a repeatable way to decide whether and how to split a Copilot Studio solution across multiple agents before you build anything. You learned to shape a solution that several teams share into a design that each team can own and that you can govern, on either the standard harness or the GitHub Copilot harness.
 
 ## What you learned
 
-*   **Multi-agent architectures** distribute workloads across specialized agents to address routing accuracy degradation, team ownership boundaries, and governance requirements — and they come with tradeoffs in latency and governance complexity that single-agent solutions don't carry.
-*   **Child agents** are the right approach when your team owns the full solution and components don't need independent publishing or reuse. They add internal modularity without orchestration latency overhead, and their lifecycle is coupled to the parent agent.
-*   **Connected agents** are needed when another team owns the capability, it already exists as a published agent, or it needs to be reusable across multiple orchestrators. The connection option you select — existing Copilot Studio agent, Foundry agent, Fabric Data agent, Microsoft 365 Agents SDK agent, or A2A — reflects where the agent was built and how it communicates.
-*   **Coordination patterns** shape how connected agents collaborate: the orchestrator/subagent pattern supports dynamic, intent-driven routing for open-ended scenarios, while the workflow-oriented pattern enforces a deterministic step sequence for compliance-sensitive processes.
+In this module, you learned how to:
+
+*   Recognize the structural boundaries, such as team ownership or reuse, that justify a separate agent, and weigh the latency and governance costs.
+*   Choose between the orchestrator/subagent and workflow-oriented patterns based on how much of the process path you know before runtime.
+*   Match each capability to a building block your harness supports, such as a connected Copilot Studio agent, which both harnesses offer.
 
 ## Learn more
 
-*   [Add agents to your agent](/en-us/microsoft-copilot-studio/authoring-add-other-agents)
-*   [Orchestrator and subagent multi-agent patterns](/en-us/microsoft-copilot-studio/guidance/architecture/multi-agent-orchestrator-sub-agent)
-*   [Workflow-oriented multi-agent patterns](/en-us/microsoft-copilot-studio/guidance/architecture/multi-agent-workflow-oriented)
-*   [Multi-agent patterns (architecture guidance)](/en-us/microsoft-copilot-studio/guidance/architecture/multi-agent-patterns)
-*   [How Microsoft redesigned its web assistant using multi-agent orchestration](https://www.microsoft.com/en/customers/story/26166-microsoft-microsoft-copilot-studio/)
+*   [Harnesses in Copilot Studio](/en-us/microsoft-copilot-studio/harnesses-overview)
+*   [Add other agents overview](/en-us/microsoft-copilot-studio/authoring-add-other-agents) (standard harness)
+*   [Add a child agent](/en-us/microsoft-copilot-studio/add-agent-child-agent) (standard harness)
+*   [Connected agents overview](/en-us/microsoft-copilot-studio/agents-experience/authoring-add-other-agents) (GitHub Copilot harness)
+*   [Add an agent node to a workflow](/en-us/microsoft-copilot-studio/workflows-experience/agent-node-workflow) (GitHub Copilot harness)
+*   [Call Microsoft Copilot Studio agents from Power Automate](/en-us/power-automate/call-copilot-studio-agent)
+*   [Orchestrator and subagent multi-agent patterns](/en-us/agents/architecture/multi-agent-orchestrator-sub-agent)
+*   [Workflow-oriented multi-agent patterns](/en-us/agents/architecture/multi-agent-workflow-oriented)
+*   [Multi-agent orchestration patterns and best practices](/en-us/microsoft-copilot-studio/guidance/multi-agent-patterns)

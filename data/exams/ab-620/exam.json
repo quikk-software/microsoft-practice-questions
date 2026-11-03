@@ -2,12 +2,12 @@
   "slug": "ab-620",
   "code": "AB-620",
   "title": "Microsoft Certified: AI Agent Builder Associate",
-  "description": "Design and build integrated AI agent solutions in Copilot Studio. Umfasst die Planung von Agentenlösungen (Integration, Identität, Kanäle, Responsible AI, Governance), Agent Flows und Topics mit Tools, Adaptive Cards und generativen Antworten, die Anbindung von Unternehmenswissen und -systemen über Copilot-Connectors, Azure AI Search, MCP, Custom Connectors und REST-APIs, Multi-Agent-Lösungen mit Child Agents, Connected Agents, Foundry, Fabric und A2A sowie Test, Monitoring und ALM von Agenten.",
+  "description": "Design and build integrated AI agent solutions in Copilot Studio. Umfasst die Wahl der Agent-Harness (Standard, GitHub Copilot, Copilot Chat), die Planung von Agentenlösungen (Integration, Identität, Kanäle, Responsible AI, Governance, Kosten), Anweisungen, Skills und Workflows mit Human in the Loop, Agent Flows und Topics mit Tools, Adaptive Cards und generativen Antworten, die Anbindung von Unternehmenswissen und -systemen über Copilot-Connectors, Azure AI Search, MCP, Microsoft IQ, Custom Connectors und REST-APIs, Multi-Agent-Lösungen mit Child Agents, Connected Agents, Foundry, Fabric und A2A sowie Evaluation, Monitoring, Governance und ALM von Agenten.",
   "seo": {
     "intro": [
-      "Die AB-620 ist Microsofts Associate-Zertifizierung für Entwicklerinnen und Entwickler sowie fortgeschrittene Maker, die Agenten in Microsoft Copilot Studio bauen, erweitern und in Unternehmenssysteme integrieren. Geprüft werden drei Bereiche: die Planung und Konfiguration von Agentenlösungen (Integrationsstrategie, Identität, Kanäle, Responsible AI, Agent Flows, Topics, Adaptive Cards, generative Antworten), die Integration und Erweiterung von Agenten (Wissensquellen, Copilot- und Power-Platform-Connectors, Azure AI Search, MCP-Tools, Custom Connectors, REST-APIs, Computer Use, Multi-Agent-Lösungen mit Child Agents, Connected Agents, Foundry-Agenten, Fabric Data Agents und dem A2A-Protokoll) sowie Test und Betrieb (Evaluationen, Monitoring, ALM mit Lösungen, Umgebungsvariablen und Pipelines).",
+      "Die AB-620 ist Microsofts Associate-Zertifizierung für Entwicklerinnen und Entwickler sowie fortgeschrittene Maker, die Agenten in Microsoft Copilot Studio bauen, erweitern und in Unternehmenssysteme integrieren. Geprüft werden drei Bereiche: die Planung und Konfiguration von Agentenlösungen (Harness-Wahl, Integrationsstrategie, Identität, Kanäle, Responsible AI, Kosten, Anweisungen, Skills, Workflows, Agent Flows, Topics, Adaptive Cards, generative Antworten), die Integration und Erweiterung von Agenten (Wissensquellen, Microsoft IQ, Copilot- und Power-Platform-Connectors, Azure AI Search, MCP-Tools, Custom Connectors, REST-APIs, Computer Use, Multi-Agent-Lösungen mit Child Agents, Connected Agents, Foundry-Agenten, Fabric Data Agents und dem A2A-Protokoll) sowie Test und Betrieb (Evaluationen, Monitoring mit Application Insights, Governance, ALM mit Lösungen, Umgebungsvariablen und Pipelines).",
       "Die Prüfung dauert 120 Minuten und setzt Erfahrung mit Copilot Studio voraus: Wissensquellen, Anweisungen, Tools und Topics sollten vertraut sein, ebenso Power Fx, Dataverse, Umgebungen, Microsoft 365 Copilot, Microsoft Foundry und Adaptive Cards. Erwartet wird ein mittleres Verständnis generativer KI — Modelle, Orchestrierung, RAG, MCP, A2A — sowie Erfahrung mit Prompt Engineering, REST-APIs und Integrationsmustern.",
-      "Unser Fragen-Pool stammt vollständig aus den offiziellen Microsoft-Learn-Lernpfaden des Kurses AB-620T00 und ergänzenden Copilot-Studio-Modulen zu Evaluation und Verwaltung. Die Fragen sind als Szenarien aufgebaut — Anforderung, Randbedingung, Entscheidung — wie in der echten Prüfung. Nach jeder Antwort siehst du sofort, ob sie richtig war, bekommst eine Erklärung auf Deutsch, ein Glossar der Fachbegriffe und den wörtlichen Textausschnitt aus dem Lernmaterial, der die Antwort belegt."
+      "Unser Fragen-Pool stammt vollständig aus den offiziellen Microsoft-Learn-Lernpfaden des Kurses AB-620T00 – den fünf Lernpfaden für Agenten auf der GitHub-Copilot-Harness und den Lernpfaden zur Standard-Harness – sowie ergänzenden Copilot-Studio-Modulen zu Evaluation und Verwaltung. Die Fragen sind als Szenarien aufgebaut — Anforderung, Randbedingung, Entscheidung — wie in der echten Prüfung. Nach jeder Antwort siehst du sofort, ob sie richtig war, bekommst eine Erklärung auf Deutsch, ein Glossar der Fachbegriffe und den wörtlichen Textausschnitt aus dem Lernmaterial, der die Antwort belegt."
     ],
     "faq": [
       {
@@ -24,7 +24,7 @@
       },
       {
         "question": "Welche Themen werden geprüft?",
-        "answer": "Drei Bereiche: Agentenlösungen planen und konfigurieren — Integration, Identität, Kanäle, Responsible AI, Agent Flows, Topics, Adaptive Cards, generative Antworten (30–35 %); Agenten in Copilot Studio integrieren und erweitern — Wissensquellen, Connectors, Azure AI Search, MCP, REST-APIs, Computer Use, Multi-Agent-Lösungen mit Foundry, Fabric und A2A (40–45 %); Agenten testen und verwalten — Evaluationen, Monitoring, ALM mit Lösungen, Umgebungsvariablen und Pipelines (20–25 %)."
+        "answer": "Drei Bereiche: Agentenlösungen planen und konfigurieren — Harness-Wahl, Integration, Identität, Kanäle, Responsible AI, Kosten, Anweisungen, Skills, Workflows, Agent Flows, Topics, Adaptive Cards, generative Antworten (30–35 %); Agenten in Copilot Studio integrieren und erweitern — Wissensquellen, Microsoft IQ, Connectors, Azure AI Search, MCP, REST-APIs, Computer Use, Multi-Agent-Lösungen mit Connected Agents, Foundry, Fabric und A2A (40–45 %); Agenten testen und verwalten — Evaluationen, Monitoring, Governance, ALM mit Lösungen, Umgebungsvariablen und Pipelines (20–25 %)."
       },
       {
         "question": "Welche Vorkenntnisse brauche ich für die AB-620?",
@@ -32,7 +32,7 @@
       },
       {
         "question": "Auf welchen Lernpfaden basieren die Fragen?",
-        "answer": "Auf den drei Lernpfaden des offiziellen Kurses AB-620T00 — „Design agent conversations and responses using topics“, „Design and build multi-agent solutions“ und „Integrate agents with enterprise systems in Microsoft Copilot Studio“ — sowie auf dem Lernpfad „Automate tasks and workflows in Microsoft Copilot Studio“ (Agent Flows, Computer Use) und zwei ergänzenden Modulen zu Evaluation, Veröffentlichung und Verwaltung von Agenten."
+        "answer": "Auf den fünf Lernpfaden des offiziellen Kurses AB-620T00 für die GitHub-Copilot-Harness — „Design and configure agents“, „Automate business processes with workflows and agents“, „Integrate agents with enterprise systems“, „Design and build connected agent solutions“ und „Evaluate, publish, and manage agents in Microsoft Copilot Studio (GitHub Copilot)“ — sowie auf den Lernpfaden zur Standard-Harness („Design agent conversations and responses using topics“, „Design and build multi-agent solutions“, „Integrate agents with enterprise systems in Microsoft Copilot Studio“, „Automate tasks and workflows in Microsoft Copilot Studio“) und zwei ergänzenden Modulen zu Evaluation, Veröffentlichung und Verwaltung von Agenten."
       },
       {
         "question": "Kostet dieses Test-Examen etwas?",
@@ -45,9 +45,25 @@
   "passScore": 700,
   "maxScore": 1000,
   "skillAreas": [
-    { "id": "plan-configure", "name": "Plan and configure agent solutions", "weight": 0.33 },
-    { "id": "integrate-extend", "name": "Integrate and extend agents in Copilot Studio", "weight": 0.42 },
-    { "id": "test-manage", "name": "Test and manage agents", "weight": 0.25 }
+    {
+      "id": "plan-configure",
+      "name": "Plan and configure agent solutions",
+      "weight": 0.33
+    },
+    {
+      "id": "integrate-extend",
+      "name": "Integrate and extend agents in Copilot Studio",
+      "weight": 0.42
+    },
+    {
+      "id": "test-manage",
+      "name": "Test and manage agents",
+      "weight": 0.25
+    }
   ],
-  "difficultyCurve": { "easy": 0.2, "medium": 0.45, "hard": 0.35 }
+  "difficultyCurve": {
+    "easy": 0.2,
+    "medium": 0.45,
+    "hard": 0.35
+  }
 }

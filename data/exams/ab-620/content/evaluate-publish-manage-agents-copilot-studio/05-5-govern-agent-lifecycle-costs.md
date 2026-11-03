@@ -51,7 +51,7 @@ Data Loss Prevention (DLP) policies control which connectors agents can use and 
 
 **Role-based access control** determines who can view, edit, share, and interact with agents. Makers control sharing at the agent level through Copilot Studio's sharing settings. Administrators enforce broader access policies through environment roles and security groups.
 
-**Auditing** in Power Platform records creation, modification, sharing, and deletion events for agents and their components. Audit logs are available to administrators through the Power Platform admin center.
+**Auditing** records supported Copilot Studio activities, including creation, modification, sharing, and deletion events. Administrators with the required permissions search these activity logs in **Microsoft Purview** > **Audit**. Use the Power Platform admin center for environment, capacity, and consumption administration, not as the destination for searching these audit events. For details, see [Audit Copilot Studio activities in Microsoft Purview](/en-us/microsoft-copilot-studio/admin-logging-copilot-studio).
 
 Before sharing an agent broadly, confirm:
 
@@ -61,22 +61,24 @@ Before sharing an agent broadly, confirm:
 
 ## Understand Copilot Credits
 
-Copilot Credits are the billing unit for certain Copilot Studio activities. Agents powered by the GitHub Copilot harness draw from a Copilot Credit balance that your organization purchases. An administrator monitors this balance and the rate at which it's consumed.
+Copilot Credits measure consumption in Copilot Studio. For agents powered by the GitHub Copilot harness, charges cover language model tokens, tools (including knowledge and MCP tools), and the harness itself. Billing can begin during building, before publication. An administrator manages prepaid capacity, pay-as-you-go billing, and consumption controls for the environment.
 
 ### What consumes Copilot Credits
 
-Runtime activities consume Copilot Credits. These include:
+Activities that can consume Copilot Credits include:
 
+*   Creating an agent or workflow through natural-language building.
+*   Testing the agent on the Preview tab.
 *   A user conversation where the agent calls its language model to generate a response.
-*   A knowledge retrieval step that uses semantic search or a model-powered lookup.
-*   A tool or workflow invocation that involves model-assisted input interpretation or output generation.
-*   An evaluation run on the Evaluate tab, because each test conversation invokes the language model.
+*   Knowledge retrieval and tool use, including MCP tools and workflow execution.
+*   Generating evaluation conversations.
+*   Running an evaluation, including generating agent responses and scoring them.
 
-The amount consumed depends on the type of activity, the model being used, and the complexity of the operation. Microsoft publishes current consumption rates in the official licensing documentation. Avoid relying on rates documented in training materials because they change as pricing evolves.
+Tool charges aren't limited to model-assisted input interpretation or output generation. The amount consumed depends on the activity, model, token usage, and complexity of the operation. Microsoft publishes current consumption information in [Overview of usage-based billing](/en-us/microsoft-copilot-studio/agents-experience/billing-credit-overview). Avoid relying on rates documented in training materials because pricing can change.
 
-### What doesn't consume runtime credits in the same way
+### Distinguish manual edits from billable building and testing
 
-Basic authoring activities—typing instructions, configuring tool inputs, saving changes on the Build page—don't typically consume the same type of runtime Copilot Credits as user conversations. However, testing on the Preview tab or running an evaluation does involve model invocations and may consume credits.
+Typing instructions or saving configuration isn't, by itself, a request to run the agent's model. However, don't treat all authoring as free or assume an unpublished agent can't consume credits. Natural-language building, Preview testing, and evaluation generation and execution can consume credits before you publish.
 
 Note
 
@@ -86,4 +88,8 @@ Plan evaluation frequency with credit consumption in mind. Run evaluations at ke
 
 Administrators monitor Copilot Credit consumption and available capacity in the **Power Platform admin center**. If your organization's credit balance runs low, agents may fail to respond or return capacity-related errors. If you see unexpected failures on the Monitor tab that don't trace to a specific tool or connection error, contact your administrator to check whether the issue is capacity-related.
 
+Consumption can be monitored per agent as well as across environments and the tenant. Administrators can configure an agent-level monthly limit, notifications, and a **Stop usage** option. Environment-level allocations and pay-as-you-go settings determine the other capacity sources available. Deleting an agent doesn't refund or erase credits already consumed.
+
 To limit unnecessary credit use, keep each test set focused on common scenarios. Run evaluations before release and after important changes. Use the Preview tab for quick checks while you build.
+
+For more information, see [Manage costs for agents powered by the GitHub Copilot harness](/en-us/power-platform/admin/manage-usage-github-copilot-harness).

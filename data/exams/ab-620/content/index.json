@@ -1,5 +1,1175 @@
 [
   {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/1-introduction",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/01-1-introduction.md",
+    "chars": 1343
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.compare-billing-models",
+    "title": "Compare billing models across harnesses",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/2-compare-billing-models",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/02-2-compare-billing-models.md",
+    "chars": 5482
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.identify-runtime-consumption-drivers",
+    "title": "Identify runtime consumption drivers",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/3-identify-runtime-consumption-drivers",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/03-3-identify-runtime-consumption-drivers.md",
+    "chars": 4415
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.plan-build-time-consumption",
+    "title": "Plan for build-time consumption",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/4-plan-build-time-consumption",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/04-4-plan-build-time-consumption.md",
+    "chars": 3125
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.understand-admin-cost-governance",
+    "title": "Understand admin cost governance",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/5-understand-admin-cost-governance",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/05-5-understand-admin-cost-governance.md",
+    "chars": 5582
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/6-knowledge-check",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/06-6-knowledge-check.md",
+    "chars": 2168
+  },
+  {
+    "uid": "learn.wwl.manage-usage-cost-agents-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/7-summary",
+    "module": "manage-usage-cost-agents-copilot-studio",
+    "moduleTitle": "Manage usage and cost for agents in Microsoft Copilot Studio",
+    "file": "content/manage-usage-cost-agents-copilot-studio/07-7-summary.md",
+    "chars": 1828
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/1-introduction",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/01-1-introduction.md",
+    "chars": 1469
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.define-purpose-scope",
+    "title": "Define an agent's purpose and scope",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/2-define-purpose-scope",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/02-2-define-purpose-scope.md",
+    "chars": 2908
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.write-effective-instructions",
+    "title": "Write effective agent instructions",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/3-write-effective-instructions",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/03-3-write-effective-instructions.md",
+    "chars": 3065
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.add-basic-knowledge",
+    "title": "Add file and website knowledge",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/4-add-basic-knowledge",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/04-4-add-basic-knowledge.md",
+    "chars": 3747
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.configure-conversation-experience",
+    "title": "Configure the agent's conversation experience",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/5-configure-conversation-experience",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/05-5-configure-conversation-experience.md",
+    "chars": 2213
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.preview-refine-agent",
+    "title": "Preview and refine an agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/6-preview-refine-agent",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/06-6-preview-refine-agent.md",
+    "chars": 4684
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.exercise-create-benefits-agent",
+    "title": "Exercise - Create a benefits information agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/7-exercise-create-benefits-agent",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/07-7-exercise-create-benefits-agent.md",
+    "chars": 506
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/8-knowledge-check",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/08-8-knowledge-check.md",
+    "chars": 1304
+  },
+  {
+    "uid": "learn.wwl.create-instruction-driven-agents-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/9-summary",
+    "module": "create-instruction-driven-agents-copilot-studio",
+    "moduleTitle": "Create instruction-driven agents in Microsoft Copilot Studio",
+    "file": "content/create-instruction-driven-agents-copilot-studio/09-9-summary.md",
+    "chars": 1368
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/1-introduction",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/01-1-introduction.md",
+    "chars": 1893
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.understand-agent-harnesses",
+    "title": "Understand agent harnesses",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/2-understand-agent-harnesses",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/02-2-understand-agent-harnesses.md",
+    "chars": 3765
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.compare-agent-harnesses",
+    "title": "Compare Copilot Studio agent harnesses",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/3-compare-agent-harnesses",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/03-3-compare-agent-harnesses.md",
+    "chars": 4813
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.explore-github-copilot-harness",
+    "title": "Explore the GitHub Copilot harness",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/4-explore-github-copilot-harness",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/04-4-explore-github-copilot-harness.md",
+    "chars": 3278
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.understand-agent-lifecycle",
+    "title": "Understand the agent lifecycle and authoring surface",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/5-understand-agent-lifecycle",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/05-5-understand-agent-lifecycle.md",
+    "chars": 1822
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.exercise-select-harness",
+    "title": "Exercise - Select a harness for a business scenario",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/6-exercise-select-harness",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/06-6-exercise-select-harness.md",
+    "chars": 2336
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/7-knowledge-check",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/07-7-knowledge-check.md",
+    "chars": 1513
+  },
+  {
+    "uid": "learn.wwl.explore-copilot-studio-agent-harnesses.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/8-summary",
+    "module": "explore-copilot-studio-agent-harnesses",
+    "moduleTitle": "Explore Microsoft Copilot Studio and agent harnesses",
+    "file": "content/explore-copilot-studio-agent-harnesses/08-8-summary.md",
+    "chars": 1338
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/1-introduction",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/01-1-introduction.md",
+    "chars": 900
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.position-skills-github-copilot-component-model",
+    "title": "Position skills in the GitHub Copilot component model",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/2-position-skills-github-copilot-component-model",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/02-2-position-skills-github-copilot-component-model.md",
+    "chars": 5624
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.author-skills-from-prebuilt-to-scratch",
+    "title": "Add skills to your agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/3-author-skills-from-prebuilt-to-scratch",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/03-3-author-skills-from-prebuilt-to-scratch.md",
+    "chars": 5984
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.compose-package-skill-for-reuse",
+    "title": "Compose and package a skill for reuse",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/4-compose-package-skill-for-reuse",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/04-4-compose-package-skill-for-reuse.md",
+    "chars": 6075
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.reference-authored-skills-plan-reuse",
+    "title": "Reference authored skills and plan reuse",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/5-reference-authored-skills-plan-reuse",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/05-5-reference-authored-skills-plan-reuse.md",
+    "chars": 6156
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/6-knowledge-check",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/06-6-knowledge-check.md",
+    "chars": 2459
+  },
+  {
+    "uid": "learn.wwl.design-reusable-behavior-skills-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/7-summary",
+    "module": "design-reusable-behavior-skills-copilot-studio",
+    "moduleTitle": "Design reusable behavior with skills in Microsoft Copilot Studio",
+    "file": "content/design-reusable-behavior-skills-copilot-studio/07-7-summary.md",
+    "chars": 1576
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/1-introduction",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/01-1-introduction.md",
+    "chars": 1436
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.decide-when-workflow-step-needs-human-decision",
+    "title": "Decide when a workflow step needs a human decision",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/2-decide-when-workflow-step-needs-human-decision",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/02-2-decide-when-workflow-step-needs-human-decision.md",
+    "chars": 7482
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.implement-request-information-pattern",
+    "title": "Implement a request-for-information pattern",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/3-implement-request-information-pattern",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/03-3-implement-request-information-pattern.md",
+    "chars": 6417
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.branch-workflow-human-decision",
+    "title": "Branch a workflow on a human decision",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/4-branch-workflow-human-decision",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/04-4-branch-workflow-human-decision.md",
+    "chars": 5213
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/5-knowledge-check",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/05-5-knowledge-check.md",
+    "chars": 2499
+  },
+  {
+    "uid": "learn.wwl.add-human-loop-workflows-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/6-summary",
+    "module": "add-human-loop-workflows-copilot-studio",
+    "moduleTitle": "Add human-in-the-loop steps to workflows in Microsoft Copilot Studio",
+    "file": "content/add-human-loop-workflows-copilot-studio/06-6-summary.md",
+    "chars": 1234
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/1-introduction",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/01-1-introduction.md",
+    "chars": 2123
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.plan-workflow-automation",
+    "title": "Plan workflow automation",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/2-plan-workflow-automation",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/02-2-plan-workflow-automation.md",
+    "chars": 7762
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.build-publish-standalone-workflow",
+    "title": "Build and publish a standalone workflow",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/3-build-publish-standalone-workflow",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/03-3-build-publish-standalone-workflow.md",
+    "chars": 7493
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.add-configure-workflow-tool",
+    "title": "Add and configure a workflow tool for an agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/4-add-configure-workflow-tool",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/04-4-add-configure-workflow-tool.md",
+    "chars": 5429
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.test-troubleshoot-workflow",
+    "title": "Test and troubleshoot workflow behavior",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/5-test-troubleshoot-workflow",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/05-5-test-troubleshoot-workflow.md",
+    "chars": 8515
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.exercise-create-task-notification-agent",
+    "title": "Exercise - Create a task notification agent and workflow",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/6-exercise-create-task-notification-agent",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/06-6-exercise-create-task-notification-agent.md",
+    "chars": 485
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/7-knowledge-check",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/07-7-knowledge-check.md",
+    "chars": 1850
+  },
+  {
+    "uid": "learn.wwl.automate-agent-tasks-workflows-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/8-summary",
+    "module": "automate-agent-tasks-workflows-copilot-studio",
+    "moduleTitle": "Automate agent tasks with workflows in Microsoft Copilot Studio",
+    "file": "content/automate-agent-tasks-workflows-copilot-studio/08-8-summary.md",
+    "chars": 2806
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/1-introduction",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/01-1-introduction.md",
+    "chars": 1528
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.identify-capability-business-need",
+    "title": "Identify the capability each business need calls for",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/2-identify-capability-business-need",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/02-2-identify-capability-business-need.md",
+    "chars": 5728
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.compare-agent-tools",
+    "title": "Compare agent tools",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/3-compare-agent-tools",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/03-3-compare-agent-tools.md",
+    "chars": 6573
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.confirm-identity-access",
+    "title": "Confirm identity and access for each approach",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/4-confirm-identity-access",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/04-4-confirm-identity-access.md",
+    "chars": 5222
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.write-capability-descriptions",
+    "title": "Write descriptions that help the agent choose",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/5-write-capability-descriptions",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/05-5-write-capability-descriptions.md",
+    "chars": 6277
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/6-knowledge-check",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/06-6-knowledge-check.md",
+    "chars": 1766
+  },
+  {
+    "uid": "learn.wwl.design-integration-strategies-agents-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/7-summary",
+    "module": "design-integration-strategies-agents-github-copilot",
+    "moduleTitle": "Design integration strategies for agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/design-integration-strategies-agents-github-copilot/07-7-summary.md",
+    "chars": 2731
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/1-introduction",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/01-1-introduction.md",
+    "chars": 1567
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.choose-tool-enterprise-action",
+    "title": "Choose a tool for an enterprise action",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/2-choose-tool-enterprise-action",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/02-2-choose-tool-enterprise-action.md",
+    "chars": 7042
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.add-tool-enterprise-action",
+    "title": "Add a tool for an enterprise action",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/3-add-tool-enterprise-action",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/03-3-add-tool-enterprise-action.md",
+    "chars": 7553
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.refine-tool-selection-descriptions",
+    "title": "Refine tool selection with descriptions",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/4-refine-tool-selection-descriptions",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/04-4-refine-tool-selection-descriptions.md",
+    "chars": 8409
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.test-tool-use-plan-evaluations",
+    "title": "Test tool use and plan evaluations",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/5-test-tool-use-plan-evaluations",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/05-5-test-tool-use-plan-evaluations.md",
+    "chars": 8341
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/6-knowledge-check",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/06-6-knowledge-check.md",
+    "chars": 2591
+  },
+  {
+    "uid": "learn.wwl.extend-agents-tools-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/7-summary",
+    "module": "extend-agents-tools-github-copilot",
+    "moduleTitle": "Extend agents with tools in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/extend-agents-tools-github-copilot/07-7-summary.md",
+    "chars": 1546
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/1-introduction",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/01-1-introduction.md",
+    "chars": 1507
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.compare-available-knowledge-sources",
+    "title": "Compare available knowledge sources",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/2-compare-available-knowledge-sources",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/02-2-compare-available-knowledge-sources.md",
+    "chars": 7446
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.add-knowledge-source",
+    "title": "Add a knowledge source",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/3-add-knowledge-source",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/03-3-add-knowledge-source.md",
+    "chars": 4654
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.validate-grounded-answers-refine-source-selection",
+    "title": "Validate grounded answers and refine source selection",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/4-validate-grounded-answers-refine-source-selection",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/04-4-validate-grounded-answers-refine-source-selection.md",
+    "chars": 8679
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.plan-evaluations-grounded-answers",
+    "title": "Plan evaluations for grounded answers",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/5-plan-evaluations-grounded-answers",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/05-5-plan-evaluations-grounded-answers.md",
+    "chars": 4506
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/6-knowledge-check",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/06-6-knowledge-check.md",
+    "chars": 2357
+  },
+  {
+    "uid": "learn.wwl.ground-agents-enterprise-knowledge-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/7-summary",
+    "module": "ground-agents-enterprise-knowledge-github-copilot",
+    "moduleTitle": "Ground agents in enterprise knowledge in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/ground-agents-enterprise-knowledge-github-copilot/07-7-summary.md",
+    "chars": 1762
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/1-introduction",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/01-1-introduction.md",
+    "chars": 1726
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.decide-when-use-mcp-server",
+    "title": "Decide when to use an MCP server",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/2-decide-when-use-mcp-server",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/02-2-decide-when-use-mcp-server.md",
+    "chars": 5141
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.add-mcp-server-configure-authentication",
+    "title": "Add an MCP server and configure authentication",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/3-add-mcp-server-configure-authentication",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/03-3-add-mcp-server-configure-authentication.md",
+    "chars": 5068
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.choose-mcp-tools-agent-uses",
+    "title": "Choose which MCP tools the agent uses",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/4-choose-mcp-tools-agent-uses",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/04-4-choose-mcp-tools-agent-uses.md",
+    "chars": 4707
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.test-troubleshoot-mcp-tool-calls",
+    "title": "Test and troubleshoot MCP tool calls",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/5-test-troubleshoot-mcp-tool-calls",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/05-5-test-troubleshoot-mcp-tool-calls.md",
+    "chars": 6824
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/6-knowledge-check",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/06-6-knowledge-check.md",
+    "chars": 2310
+  },
+  {
+    "uid": "learn.wwl.connect-agents-mcp-servers-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/7-summary",
+    "module": "connect-agents-mcp-servers-github-copilot",
+    "moduleTitle": "Connect agents to MCP servers in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-mcp-servers-github-copilot/07-7-summary.md",
+    "chars": 1901
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/1-introduction",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/01-1-introduction.md",
+    "chars": 1842
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.choose-iq-capability-agent",
+    "title": "Choose a Microsoft IQ capability for an agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/2-choose-iq-capability-agent",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/02-2-choose-iq-capability-agent.md",
+    "chars": 6819
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.connect-foundry-iq-knowledge-base",
+    "title": "Connect an agent to a Foundry IQ knowledge base",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/3-connect-foundry-iq-knowledge-base",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/03-3-connect-foundry-iq-knowledge-base.md",
+    "chars": 6428
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.connect-fabric-iq-business-data",
+    "title": "Connect an agent to Fabric IQ business data",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/4-connect-fabric-iq-business-data",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/04-4-connect-fabric-iq-business-data.md",
+    "chars": 5623
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.connect-work-iq-microsoft-365-context",
+    "title": "Connect an agent to Work IQ for Microsoft 365 context",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/5-connect-work-iq-microsoft-365-context",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/05-5-connect-work-iq-microsoft-365-context.md",
+    "chars": 6440
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/6-knowledge-check",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/06-6-knowledge-check.md",
+    "chars": 2347
+  },
+  {
+    "uid": "learn.wwl.connect-agents-microsoft-iq-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/7-summary",
+    "module": "connect-agents-microsoft-iq-github-copilot",
+    "moduleTitle": "Connect agents to Microsoft IQ in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/connect-agents-microsoft-iq-github-copilot/07-7-summary.md",
+    "chars": 1798
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/1-introduction",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/01-1-introduction.md",
+    "chars": 1598
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.understand-multi-agent-architectures",
+    "title": "Decide when to use multiple agents",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/02-2-understand-multi-agent-architectures.md",
+    "chars": 5241
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.select-multi-agent-orchestration-pattern",
+    "title": "Choose a coordination pattern",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/03-4-select-multi-agent-orchestration-pattern.md",
+    "chars": 6274
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.design-agent-organization",
+    "title": "Identify implementation options by harness",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-design-agent-organization",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/04-3-design-agent-organization.md",
+    "chars": 3647
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/5-knowledge-check",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/05-5-knowledge-check.md",
+    "chars": 2957
+  },
+  {
+    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/6-summary",
+    "module": "design-multi-agent-solutions-copilot-studio",
+    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
+    "file": "content/design-multi-agent-solutions-copilot-studio/06-6-summary.md",
+    "chars": 1855
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/1-introduction",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/01-1-introduction.md",
+    "chars": 1471
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.prepare-agent-connection",
+    "title": "Prepare an agent for other agents to connect",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/2-prepare-agent-connection",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/02-2-prepare-agent-connection.md",
+    "chars": 3869
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.add-connected-agent-routing-description",
+    "title": "Add a connected agent with a routing description",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/3-add-connected-agent-routing-description",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/03-3-add-connected-agent-routing-description.md",
+    "chars": 3570
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.test-troubleshoot-delegation",
+    "title": "Test and troubleshoot delegation",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/4-test-troubleshoot-delegation",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/04-4-test-troubleshoot-delegation.md",
+    "chars": 3787
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.call-agent-workflow-agent-node",
+    "title": "Call an agent from a workflow agent node",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/5-call-agent-workflow-agent-node",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/05-5-call-agent-workflow-agent-node.md",
+    "chars": 4958
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/6-knowledge-check",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/06-6-knowledge-check.md",
+    "chars": 2834
+  },
+  {
+    "uid": "learn.wwl.build-connected-agent-solutions-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/7-summary",
+    "module": "build-connected-agent-solutions-github-copilot",
+    "moduleTitle": "Build connected agent solutions in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/build-connected-agent-solutions-github-copilot/07-7-summary.md",
+    "chars": 1558
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/1-introduction",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/01-1-introduction.md",
+    "chars": 1424
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.plan-environments-agent-alm",
+    "title": "Plan environments for an agent's lifecycle",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/2-plan-environments-agent-alm",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/02-2-plan-environments-agent-alm.md",
+    "chars": 6830
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.package-agents-solutions",
+    "title": "Package an agent and its dependencies in a solution",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/3-package-agents-solutions",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/03-3-package-agents-solutions.md",
+    "chars": 8084
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.configure-environment-variables-connection-references",
+    "title": "Configure environment variables and connection references",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/4-configure-environment-variables-connection-references",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/04-4-configure-environment-variables-connection-references.md",
+    "chars": 8249
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.deploy-agents-pipelines-service-principals",
+    "title": "Deploy agents with pipelines and service principals",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/5-deploy-agents-pipelines-service-principals",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/05-5-deploy-agents-pipelines-service-principals.md",
+    "chars": 8654
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/6-knowledge-check",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/06-6-knowledge-check.md",
+    "chars": 3166
+  },
+  {
+    "uid": "learn.wwl.implement-alm-agents-power-platform.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/implement-alm-agents-power-platform/7-summary",
+    "module": "implement-alm-agents-power-platform",
+    "moduleTitle": "Implement application lifecycle management for agents in Microsoft Copilot Studio with Power Platform",
+    "file": "content/implement-alm-agents-power-platform/07-7-summary.md",
+    "chars": 1822
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/1-introduction",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/01-1-introduction.md",
+    "chars": 1477
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.review-production-health-monitor-tab",
+    "title": "Review production health on the Monitor tab",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/2-review-production-health-monitor-tab",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/02-2-review-production-health-monitor-tab.md",
+    "chars": 7555
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.diagnose-issues-session-evidence",
+    "title": "Diagnose issues from session evidence",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/3-diagnose-issues-session-evidence",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/03-3-diagnose-issues-session-evidence.md",
+    "chars": 7766
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.improve-agent-session-transcripts",
+    "title": "Improve an agent from session transcripts",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/4-improve-agent-session-transcripts",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/04-4-improve-agent-session-transcripts.md",
+    "chars": 8490
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.extend-monitoring-application-insights",
+    "title": "Extend monitoring with Application Insights",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/5-extend-monitoring-application-insights",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/05-5-extend-monitoring-application-insights.md",
+    "chars": 8657
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.communicate-agent-value-telemetry",
+    "title": "Communicate agent value with telemetry",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/6-communicate-agent-value-telemetry",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/06-6-communicate-agent-value-telemetry.md",
+    "chars": 7257
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/7-knowledge-check",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/07-7-knowledge-check.md",
+    "chars": 2685
+  },
+  {
+    "uid": "learn.wwl.monitor-agents-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/monitor-agents-github-copilot/8-summary",
+    "module": "monitor-agents-github-copilot",
+    "moduleTitle": "Monitor and improve agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/monitor-agents-github-copilot/08-8-summary.md",
+    "chars": 2289
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/1-introduction",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/01-1-introduction.md",
+    "chars": 1576
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.governance-model",
+    "title": "Understand the Copilot Studio governance model",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/2-governance-model",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/02-2-governance-model.md",
+    "chars": 5887
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.zoned-governance-strategy",
+    "title": "Apply a zoned governance strategy",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/3-zoned-governance-strategy",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/03-3-zoned-governance-strategy.md",
+    "chars": 8032
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.identity-authentication-strategy",
+    "title": "Design an identity and authentication strategy",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/04-4-identity-authentication-strategy.md",
+    "chars": 9616
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.channel-deployment-readiness",
+    "title": "Evaluate channel options and pre-deployment readiness",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/5-channel-deployment-readiness",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/05-5-channel-deployment-readiness.md",
+    "chars": 8457
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.agent-365-inventory-observability",
+    "title": "Monitor and govern agents using Agent 365 and agent inventory",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/6-agent-365-inventory-observability",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/06-6-agent-365-inventory-observability.md",
+    "chars": 8762
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/7-knowledge-check",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/07-7-knowledge-check.md",
+    "chars": 3068
+  },
+  {
+    "uid": "learn.wwl.design-governance-security-strategy-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/8-summary",
+    "module": "design-governance-security-strategy-copilot-studio",
+    "moduleTitle": "Design a governance and security strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-governance-security-strategy-copilot-studio/08-8-summary.md",
+    "chars": 1992
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/1-introduction",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/01-1-introduction.md",
+    "chars": 1803
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.create-test-set-conversations",
+    "title": "Create test set conversations that represent real scenarios",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/2-create-test-set-conversations",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/02-2-create-test-set-conversations.md",
+    "chars": 8242
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.configure-run-evaluations",
+    "title": "Configure and run evaluations on the Evaluate tab",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/3-configure-run-evaluations",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/03-3-configure-run-evaluations.md",
+    "chars": 7176
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.interpret-evaluation-results",
+    "title": "Interpret evaluation results and triage failures",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/4-interpret-evaluation-results",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/04-4-interpret-evaluation-results.md",
+    "chars": 8264
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.validate-ai-model-migration",
+    "title": "Validate an AI model migration against acceptance gates",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/5-validate-ai-model-migration",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/05-5-validate-ai-model-migration.md",
+    "chars": 8998
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/6-knowledge-check",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/06-6-knowledge-check.md",
+    "chars": 2530
+  },
+  {
+    "uid": "learn.wwl.evaluate-agents-github-copilot.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-agents-github-copilot/7-summary",
+    "module": "evaluate-agents-github-copilot",
+    "moduleTitle": "Evaluate agents in Microsoft Copilot Studio (GitHub Copilot)",
+    "file": "content/evaluate-agents-github-copilot/07-7-summary.md",
+    "chars": 2137
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.introduction",
+    "title": "Introduction",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/1-introduction",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/01-1-introduction.md",
+    "chars": 1422
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.apply-responsible-ai-principles-agent-design",
+    "title": "Apply responsible AI principles to agent design",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/2-apply-responsible-ai-principles-agent-design",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/02-2-apply-responsible-ai-principles-agent-design.md",
+    "chars": 8355
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.configure-content-moderation-agent",
+    "title": "Configure content moderation for an agent",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/3-configure-content-moderation-agent",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/03-3-configure-content-moderation-agent.md",
+    "chars": 7786
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.evaluate-model-selection-safety-production-readiness",
+    "title": "Evaluate model selection for safety and production readiness",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/4-evaluate-model-selection-safety-production-readiness",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/04-4-evaluate-model-selection-safety-production-readiness.md",
+    "chars": 6284
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.design-guardrails-transparency-practices",
+    "title": "Design guardrails and transparency practices",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/5-design-guardrails-transparency-practices",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/05-5-design-guardrails-transparency-practices.md",
+    "chars": 7324
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.knowledge-check",
+    "title": "Module assessment",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/6-knowledge-check",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/06-6-knowledge-check.md",
+    "chars": 2535
+  },
+  {
+    "uid": "learn.wwl.design-responsible-ai-strategy-copilot-studio.summary",
+    "title": "Summary",
+    "url": "https://learn.microsoft.com/en-us/training/modules/design-responsible-ai-strategy-copilot-studio/7-summary",
+    "module": "design-responsible-ai-strategy-copilot-studio",
+    "moduleTitle": "Design a responsible AI strategy for agents in Microsoft Copilot Studio",
+    "file": "content/design-responsible-ai-strategy-copilot-studio/07-7-summary.md",
+    "chars": 1880
+  },
+  {
     "uid": "learn.wwl.generate-ai-powered-responses-generative-answers-copilot-studio.introduction",
     "title": "Introduction",
     "url": "https://learn.microsoft.com/en-us/training/modules/generate-ai-powered-responses-generative-answers-copilot-studio/1-introduction",
@@ -241,60 +1411,6 @@
     "moduleTitle": "Delegate agent tasks using child agents in Copilot Studio",
     "file": "content/delegate-agent-tasks-child-agents-copilot-studio/07-7-summary.md",
     "chars": 1692
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.introduction",
-    "title": "Introduction",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/1-introduction",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/01-1-introduction.md",
-    "chars": 1745
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.understand-multi-agent-architectures",
-    "title": "Understand multi-agent architectures in Copilot Studio",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/02-2-understand-multi-agent-architectures.md",
-    "chars": 6072
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.design-agent-organization",
-    "title": "Design multi-agent solutions using child agents",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-design-agent-organization",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/03-3-design-agent-organization.md",
-    "chars": 4504
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.select-multi-agent-orchestration-pattern",
-    "title": "Design multi-agent solutions using connected agents",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/4-select-multi-agent-orchestration-pattern",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/04-4-select-multi-agent-orchestration-pattern.md",
-    "chars": 11369
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.knowledge-check",
-    "title": "Module assessment",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/5-knowledge-check",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/05-5-knowledge-check.md",
-    "chars": 3265
-  },
-  {
-    "uid": "learn.wwl.design-multi-agent-solutions-copilot-studio.summary",
-    "title": "Summary",
-    "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/6-summary",
-    "module": "design-multi-agent-solutions-copilot-studio",
-    "moduleTitle": "Design multi-agent solutions in Microsoft Copilot Studio",
-    "file": "content/design-multi-agent-solutions-copilot-studio/06-6-summary.md",
-    "chars": 2178
   },
   {
     "uid": "learn.wwl.build-multi-agent-solutions-connected-agents-copilot-studio.introduction",
@@ -933,7 +2049,7 @@
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/02-2-plan-run-agent-evaluations.md",
-    "chars": 6356
+    "chars": 7094
   },
   {
     "uid": "learn.wwl.evaluate-publish-manage-agents-copilot-studio.monitor-improve-agent",
@@ -942,7 +2058,7 @@
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/03-3-monitor-improve-agent.md",
-    "chars": 4397
+    "chars": 5050
   },
   {
     "uid": "learn.wwl.evaluate-publish-manage-agents-copilot-studio.publish-validate-channels",
@@ -951,7 +2067,7 @@
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/04-4-publish-validate-channels.md",
-    "chars": 4572
+    "chars": 5111
   },
   {
     "uid": "learn.wwl.evaluate-publish-manage-agents-copilot-studio.govern-agent-lifecycle-costs",
@@ -960,16 +2076,16 @@
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/05-5-govern-agent-lifecycle-costs.md",
-    "chars": 5719
+    "chars": 6833
   },
   {
     "uid": "learn.wwl.evaluate-publish-manage-agents-copilot-studio.exercise-evaluate-publish-support-agent",
-    "title": "Exercise - Evaluate and publish the Contoso support policy agent",
+    "title": "Exercise - Evaluate and publish the Contoso Policy Agent",
     "url": "https://learn.microsoft.com/en-us/training/modules/evaluate-publish-manage-agents-copilot-studio/6-exercise-evaluate-publish-support-agent",
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/06-6-exercise-evaluate-publish-support-agent.md",
-    "chars": 19564
+    "chars": 620
   },
   {
     "uid": "learn.wwl.evaluate-publish-manage-agents-copilot-studio.knowledge-check",
@@ -987,6 +2103,6 @@
     "module": "evaluate-publish-manage-agents-copilot-studio",
     "moduleTitle": "Evaluate, publish, and manage agents in Microsoft Copilot Studio",
     "file": "content/evaluate-publish-manage-agents-copilot-studio/08-8-summary.md",
-    "chars": 2641
+    "chars": 3190
   }
 ]

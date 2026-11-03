@@ -1,12 +1,75 @@
 # AB-620 Nachschlagewerk — AI Agent Builder Associate
 
-Dieses Nachschlagewerk fasst die Lerninhalte zur AB-620 zu einem zusammenhängenden Text zusammen: die drei Lernpfade des Kurses AB-620T00 (Topics und Antworten, Multi-Agent-Lösungen, Integration mit Unternehmenssystemen) sowie die ergänzenden Module zu Agent Flows, Computer Use, Evaluation, Veröffentlichung und Verwaltung. Der rote Faden folgt der Architektur eines Agenten: erst das Grundgerüst (Orchestrierung, Topics, Tools, Wissen, Agenten), dann die Konversationsschicht (Topics, generative Antworten, Prompts, Adaptive Cards), dann die Integrationsschicht (Connectors, REST, MCP, Agent Flows, Computer Use), das Wissen (Copilot Connectors, Real-time Connectors, Azure AI Search), die Multi-Agent-Architektur (Child Agents, Connected Agents, Foundry, Fabric, A2A) und zuletzt Betrieb und Lebenszyklus (Evaluation, Monitoring, Publishing, ALM, Sicherheit, Kosten). Am Ende stehen Entscheidungstabellen für die typischen „Welches Muster passt?“-Fragen.
+Dieses Nachschlagewerk fasst die Lerninhalte zur AB-620 zu einem zusammenhängenden Text zusammen. Der Kurs AB-620T00 umfasst seit Herbst 2026 fünf Lernpfade für Agenten auf der **GitHub-Copilot-Harness** (Agenten entwerfen und konfigurieren, Workflows automatisieren, Unternehmenssysteme integrieren, Connected-Agent-Lösungen bauen, evaluieren/veröffentlichen/verwalten); dazu kommen die bisherigen Lernpfade zur **Standard-Harness** (Topics und Antworten, Multi-Agent-Lösungen, Integration mit Unternehmenssystemen) und die ergänzenden Module zu Agent Flows, Computer Use und klassischer Verwaltung. Der rote Faden: zuerst die Grundsatzentscheidung für eine Harness, dann der Aufbau eines Agenten auf der GitHub-Copilot-Harness (Anweisungen, Skills, Workflows, Tools, MCP, Wissen, Microsoft IQ), dann die Standard-Harness mit Topics, generativen Antworten, Adaptive Cards und ihrer Integrationsschicht (Connectors, REST, MCP, Agent Flows, Computer Use), das Wissen (Copilot Connectors, Real-time Connectors, Azure AI Search), die Multi-Agent-Architektur auf beiden Harnesses und zuletzt Betrieb und Lebenszyklus (Evaluation, Monitoring, Publishing, ALM, Governance, Responsible AI, Kosten). Am Ende stehen Entscheidungstabellen für die typischen „Welches Muster passt?“-Fragen.
 
 Produktbegriffe bleiben englisch, Erklärungen sind deutsch. Alles stammt aus den Microsoft-Learn-Inhalten; wo etwas Preview ist, steht es dabei – das fragt die Prüfung gern.
 
-## Die Architektur: Wie ein Copilot-Studio-Agent aufgebaut ist
+## Harnesses: Die Grundsatzentscheidung
 
-Ein Agent in Microsoft Copilot Studio besteht aus wenigen Bausteinen, die immer wieder auftauchen. Wer ihre Rollen sauber trennt, kann fast jede Prüfungsfrage einordnen.
+Drei Teile bestimmen, wie ein Copilot-Studio-Agent arbeitet: Der **Agent** definiert den Job (Zweck, Anweisungen, Wissen, Tools, Grenzen), das **Modell** erzeugt Sprache und Entscheidungen, die **Harness** koordiniert – wann das Modell aufgerufen wird, welche Anweisungen und Informationen es bekommt, wie die Antwort interpretiert wird, welche Features verfügbar sind und was als Nächstes passiert. Deshalb verhalten sich Agenten mit ähnlichen Modellen auf verschiedenen Harnesses unterschiedlich.
+
+| | Standard harness | GitHub Copilot harness | Copilot Chat harness |
+|---|---|---|---|
+| Passt für | regelbasierte Agenten und Agent Flows, strukturierte, wiederholbare Gespräche mit vorhersehbarem Verhalten | komplexe, mehrstufige Arbeit: Ziel interpretieren, planen, mehrere Tools aufrufen, Ergebnisse beobachten, anpassen; dateiintensive Arbeit | Unternehmenswissen in Microsoft Copilot Chat – Mitarbeitende bleiben in ihrer gewohnten Oberfläche |
+| Orchestrierung | classic oder generative | immer **Enhanced orchestration model** | – |
+| Bausteine | Topics, Child Agents, Agent Flows, alle Connected-Agent-Typen | Anweisungen, Skills, Tools (Connectors, MCP, Workflows), Wissen, Microsoft IQ, Connected Copilot Studio Agents | Wissen |
+| Abrechnung | pro Ereignis zur Laufzeit; B2E-Ausnahme | nutzungsbasiert (Tokens, Tools inkl. Knowledge/MCP, Harness-Runtime) – **ab Build-Zeit** | verbrauchsbasiert oder über die M365-Copilot-Lizenz; B2E-Ausnahme |
+
+**Die Harness vor dem detaillierten Authoring wählen** – ein Agent lässt sich nicht zwischen GitHub-Copilot- und Standard-Harness verschieben. Kriterien: die Art der Arbeit, der nötige Kontrollgrad, wo Menschen den Agenten nutzen (Kanäle) und die Abrechnung. Die Standard-Harness bleibt neben der GitHub-Copilot-Harness voll unterstützt.
+
+**Lebenszyklus auf der GitHub-Copilot-Harness:** Create → Build (Komponenten konfigurieren) → Test (**Preview** für ein einzelnes Beispiel, **Evaluate** für Qualität über definierte Testfälle) → Publish → Monitor (tatsächliche Aktivität). Den Agenten beschreibt man über Ziel, verfügbare Informationen und Tools sowie Grenzen; das Modell plant und passt seine Arbeit an.
+
+**Kontrollmodell für Aktionen:** **Proceed** (risikoarm und reversibel, z. B. freigegebene Informationen abrufen), **Confirm** (Nachricht senden, Anfrage erstellen, Datensatz ändern) und **Escalate** (menschliches Urteil, formale Freigabe oder privilegierter Zugriff nötig). Anweisungen ersetzen keine Plattformsicherheit – Zugriff wird über Authentifizierung, Berechtigungen, Datenrichtlinien und Connector-Kontrollen durchgesetzt.
+
+## Agenten auf der GitHub-Copilot-Harness bauen
+
+### Zweck, Anweisungen und Gesprächserlebnis
+
+- **Name zuerst richtig wählen:** Der Name beim ersten Speichern bestimmt den Schemanamen, der danach schreibgeschützt ist; wer Lösungen nutzt, wählt auch die Lösung vor dem ersten Speichern.
+- **Zweck und Scope** klar abgrenzen. **Boundaries** nennen, was der Agent nicht tut *und* was er stattdessen tut („Don't determine an employee's eligibility. Explain the available criteria and direct the employee to Human Resources for a decision.“). Subjektive Vorgaben wie „be helpful“ sind nicht testbar.
+- **Wissen:** Dateien und öffentliche Websites. Es gibt keinen Schalter für allgemeines Wissen; das Abschalten von **Search all websites** deaktiviert das Trainingswissen nicht – Anweisungen verlangen Antworten aus freigegebenen Quellen, und das wird getestet. Hochgeladene Dateien sind Kopien und übernehmen die ursprünglichen Berechtigungen nicht.
+- **Gesprächserlebnis:** Begrüßung (auch Ort für KI-Offenlegung, Zweck und Grenzen) und **Suggested prompts**, die häufige Nutzerziele abbilden und keine nicht unterstützten Fähigkeiten implizieren; bei Scope-Änderungen überprüfen.
+- **Preview-Baseline:** In-Scope, Paraphrase, mehrdeutige Anfrage (nachfragen), fehlende Informationen (nichts erfinden), Out-of-Scope, Eskalation – je Prompt eine neue Unterhaltung; das erwartete Ergebnis beschreibt Verhalten, nicht Wortlaut. Ein laufender Turn nutzt noch die alte Konfiguration, der nächste übernimmt Änderungen; sonst **New chat**.
+
+### Skills
+
+Ein **Skill** ist ein portables Verhaltensmodul: **Name** (Kleinbuchstaben, Ziffern, Bindestriche, eindeutig im Agenten), **Beschreibung** (modellseitig – das Routing-Signal) und **Markdown-Anweisungen**, die der Orchestrator aktiviert, wenn eine Anfrage zur Beschreibung passt. Ein Skill passt, wenn ähnliche Anleitungen in mehreren Agenten stehen und eine kanonische Version gewünscht ist; eine einzelne externe Aktion ist ein Tool, eine feste Sequenz ein Workflow, eine separat verantwortete Fähigkeit ein Connected Agent.
+
+- **Format:** einzelne `SKILL.md` (YAML front matter mit `name` und `description`, dann Anweisungen) oder **ZIP** mit `SKILL.md` im Stammverzeichnis plus Skripten, Vorlagen oder Referenzdokumenten. Upload auf dem Build-Tab unter Skills; häufigste Upload-Fehler: ungültiges Front Matter, fehlender `name` oder `description`.
+- **Verfeinern:** falsche oder ausbleibende Aktivierung → Beschreibung; richtige Aktivierung, falsche Antwort → Anweisungen. Vorgefertigte Skills in der Quelldatei ändern und per **Replace** hochladen.
+- **Wiederverwendung:** Jeder Agent hält eine eigene Kopie; Updates per Download und Replace. Tools nach ihrer **Rolle** statt nach internem Namen referenzieren und Abhängigkeiten früh nennen. Für das Unternehmen eine Source of Truth (Skill-Bibliothek mit Ownern).
+
+### Workflows und Human in the Loop
+
+Agent Reasoning passt für kontextabhängige Fragen, Zusammenfassungen und die Wahl zwischen Tools; ein **Copilot Studio workflow** passt, wenn Felder, Format oder Reihenfolge fest sind, Nachrichten gesendet oder Datensätze geändert werden, Bestätigung oder Audit verlangt ist. Die meisten Agenten kombinieren beides.
+
+- **Agent-aufrufbar:** Trigger **When an agent calls the flow**, Abschluss **Respond to the agent** mit **Asynchronous response = Off** und Antwort innerhalb von **100 Sekunden**; veröffentlicht mit Status **Ready** (Draft → Publishing → Ready, bei Fehler Error – ein Entwurf steht Agenten nicht zur Verfügung).
+- **Vertrag:** wenige Eingaben mit präzisen Beschreibungen (Zweck, Format, „Do not guess or infer this value“); feste Vorlagen gehören in die Connector-Aktion. Für folgenreiche Aktionen **Ask the end user before running** = Yes.
+- **Testen:** Node-Test führt nur die gewählte Aktion aus und veröffentlicht nichts; ein Whole-Workflow-Test kann vorher speichern und veröffentlichen – beide nutzen Live-Connectoren.
+- **Request for information** (Add a step > Human review): pausiert den Workflow, bis die zugewiesene Person antwortet (Title, Message, Assigned to; Eingabetyp nach Bedeutung des Werts). Nur Personen im eigenen Tenant via Outlook; bei mehreren Zugewiesenen zählt die erste Antwort. Ohne Antwort erreicht der Lauf keinen Zweig. End-user confirmation klärt, *ob ein Tool läuft*, die In-Workflow-Entscheidung, *ob die Aktion ausgeführt werden darf* – sie gehört an den Entscheidungspunkt. Dauert eine Prüfung Stunden, darf sie nicht vor *Respond to the agent* stehen.
+
+### Tools, MCP und Wissen
+
+- **Kleinste passende Komponente:** Wissen beantwortet Fragen aus Inhalten, Tools lesen aktuelle Daten oder ändern Systeme, ein Connected Agent übernimmt Arbeit, die ein anderer verantwortet. Lesen und Schreiben getrennt planen. Eigene Tools auf dieser Harness sind derzeit MCP-Tools und Workflows.
+- **Connector-Aktionen:** Die Aktion definiert, was das Tool tut, die Verbindung ist der authentifizierte Zugang. Nur benötigte Aktionen freigeben (z. B. *Get item* per SharePoint-ID, *Create item*). Durch Richtlinien gesperrte Tools erscheinen deaktiviert – das Kreuzsymbol nennt die Einschränkung; Admin fragen.
+- **Beschreibungen steuern die Auswahl, nicht den Zugriff.** Fehlersuche schichtweise: Routing → Inputs → Results → Connection.
+- **Anmeldedaten:** End-User-Credentials bei individuellen Berechtigungen und Protokollierung unter der Person; Maker-Credentials für Systeme ohne eigenen Nutzerzugriff – Rechte minimal halten.
+- **MCP:** passt, wenn kein Connector existiert und ein Server die Fähigkeiten bereitstellt. Tool-Namen und -Beschreibungen schreibt der Server-Owner; der Maker steuert Server-Name/-Beschreibung, Tool-Schalter und Anweisungen. Die Zahl gleichzeitig laufender Server je Unterhaltung ist begrenzt – überzählige werden im Turn übersprungen. Bei geänderten Tools den Server-Eintrag bearbeiten (liest die Tool-Liste neu ein).
+- **Wissen:** SharePoint-Änderungen kommen automatisch an, Uploads sind Kopien; der Dokumenttitel ist ein Auswahlsignal (Titel in der Sprache der Fragen). Synced Copilot Connectors indexieren in Graph, Federated Connectors holen live. Diagnose im **Activity trace** (Preview, Maker-Ansicht): Quellenauswahl, Inhalt, Anweisungen, Zielgruppenzugriff – je Test nur einen Faktor ändern.
+
+### Microsoft IQ
+
+| Fähigkeit | Kontext | Wichtig |
+|---|---|---|
+| **Foundry IQ** | kuratiertes Wissen aus Knowledge Bases in Microsoft Foundry | Search-Service-Endpunkt + einer von vier Auth-Typen (API key, Client certificate, Service principal, Entra ID Integrated); eine Verbindung je Agent; Tuning im Foundry mit dem Owner |
+| **Fabric IQ** (Preview) | Geschäftsentitäten und Daten in Fabric über das Semantic Model | Beschreibungen gegen Foundry IQ abgrenzen („Don't use for questions about pricing …“) |
+| **Work IQ** (Preview) | Arbeitskontext aus Dateien, Mails, Meetings, Chats | einmaliges Setup durch Global Administrator, eigene Spending Policy; standardmäßig schreibgeschützt, Schreiben schaltet ein Admin im M365 admin center frei |
+
+Wissensquelle oder IQ? Bei einer Wissensquelle wählt der Maker die Inhalte in Copilot Studio; bei Microsoft IQ nutzt der Agent ein Setup, das ein anderes Team auf einer anderen Plattform pflegt.
+
+## Die Architektur der Standard-Harness: Wie ein Copilot-Studio-Agent aufgebaut ist
+
+Ein Agent auf der Standard-Harness besteht aus wenigen Bausteinen, die immer wieder auftauchen. Wer ihre Rollen sauber trennt, kann fast jede Prüfungsfrage einordnen.
 
 ```
         Nutzer (Teams, Microsoft Copilot, Web, Custom Website, Konversation oder autonom)
@@ -40,9 +103,9 @@ Die Zusammenhänge, die man verinnerlicht haben sollte:
 - **Beschreibungen sind das Routing-Signal.** Bei generativer Orchestrierung entscheidet der Orchestrator anhand von Name und Beschreibung, wann er ein Tool, eine Wissensquelle oder einen Agenten aufruft. Die häufigste Ursache für ausbleibende oder falsche Aufrufe ist eine vage Beschreibung. Gute Beschreibungen sind spezifisch (Domäne, Anfragetypen), abgrenzend (keine Begriffe angrenzender Domänen) und in der Sprache der Nutzer formuliert.
 - **Agentenebene vs. Topic-Ebene.** Tools auf der Tools-Seite des Agenten kann der Orchestrator jederzeit automatisch aufrufen; Tools in einem Topic-Knoten laufen an einem definierten, kontrollierten Punkt. Dasselbe gilt für Agenten: automatisch per Beschreibung oder explizit per Redirect-Knoten.
 - **Generativ vs. klassisch.** Generative Orchestrierung ist Standard und Voraussetzung für MCP. Der klassische Modus reagiert auf Trigger-Phrasen und ruft Aktionen nur aus Topics.
-- **Governance ist eine Designentscheidung.** DLP-Richtlinien bestimmen je Umgebung, welche Connectors erlaubt sind; der Anmeldemodus (Nutzer- oder Maker-Anmeldedaten) bestimmt, auf welche Kanäle veröffentlicht werden kann; das Anbinden eines fremden Agenten erweitert die Vertrauensgrenze. All das gehört an den Anfang, nicht ans Ende eines Projekts.
+- **Governance ist eine Designentscheidung.** DLP-Richtlinien bestimmen je Umgebung, welche Connectors erlaubt sind; der Anmeldemodus (Nutzer- oder Maker-Anmeldedaten) bestimmt, auf welche Kanäle veröffentlicht werden kann; beim Anbinden weiterer Agenten gelten Least Privilege, minimaler Kontext und menschliche Freigabe für folgenreiche Aktionen. All das gehört an den Anfang, nicht ans Ende eines Projekts.
 - **Lebenszyklus.** Agenten, Agent Flows und Prompts leben in Lösungen und wandern per Export/Import oder Pipelines zwischen Umgebungen; Environment variables und Connection references halten umgebungsspezifische Werte heraus. Child Agents teilen den Lebenszyklus ihres Parents, Connected Agents haben einen eigenen.
-- **Kosten.** Copilot Credits sind die Abrechnungseinheit für Laufzeitaktivitäten – Gespräche, Wissensabruf, Agent-Flow-Aktionen, Prompt-Modelle, Computer-Use-Schritte, Evaluationsläufe. Modellwahl und Testfrequenz sind deshalb auch Kostenentscheidungen.
+- **Kosten.** Copilot Credits sind die Abrechnungseinheit – auf der Standard-Harness für Laufzeitaktivitäten wie Gespräche, Wissensabruf, Agent-Flow-Aktionen, Prompt-Modelle, Computer-Use-Schritte, Evaluationsläufe. Modellwahl und Testfrequenz sind deshalb auch Kostenentscheidungen.
 
 ## Konversation: Topics, Antworten und Karten
 
@@ -204,7 +267,20 @@ Für Dokumentsammlungen, die im eigenen Index bleiben müssen (z. B. Compliance-
 
 ### Wann mehrere Agenten?
 
-Das zuverlässigste Signal ist nachlassende **Routing-Genauigkeit**: ab etwa **30–40 Aktionen** (Topics, Tools, Agenten) beginnt der Orchestrator zu straucheln. Weitere strukturelle Gründe: mehrere Teams pflegen Teile unabhängig; getrennte Authentifizierung, Sicherheit oder Modellkonfiguration; unterschiedliche ALM-Prozesse; Wiederverwendung als Shared-Service-Agent; separate Veröffentlichung auf eigenen Kanälen. Schon eine klare organisatorische Grenze reicht. Ein fokussierter FAQ-Agent bleibt dagegen ein einzelner Agent – Multi-Agent bringt **Orchestrierungs-Hops** (Latenz) und eine größere Governance-Oberfläche (eigene Transkripte, Richtlinien, Korrelation beim Debugging). Praxis: mit einem Agenten starten und erst bei einer strukturellen Grenze aufteilen.
+Die Designfragen sind auf beiden Harnesses gleich: Braucht eine Fähigkeit einen eigenen Agenten, und wie koordinieren die Agenten? **Mit einem Agenten starten** und vor einer Aufteilung die kleinste Änderung versuchen – Beschreibungen und Anweisungen schärfen, ein Tool oder eine Wissensquelle ergänzen. Strukturelle Signale für eine Aufteilung (ein einzelnes kann genügen): getrennte **Team-Ownership**, große getrennte Domänen mit eigenem Wissen und eigenen Tools, abweichende Zugriffs- oder Governance-Anforderungen, **Wiederverwendung** durch mehrere Primäragenten. Auf der Standard-Harness kommen eigene Konfiguration, eigener Lebenszyklus und nachlassende **Routing-Genauigkeit** hinzu – Faustregel ab etwa **30–40 Aktionen** (Topics, Tools, Agenten), früher bei ähnlichen Beschreibungen; vor dem Aufteilen Beschreibungen prüfen und gegen eigene Evaluationen testen. Kosten jeder Delegation: ein zusätzlicher **Orchestrierungs-Hop** (Latenz, die je nach Anwendungsfall das Nutzererlebnis beeinträchtigt) und mehr Test-, Management- und Governance-Aufwand.
+
+### Umsetzung je Harness
+
+| Situation | Standard harness | GitHub Copilot harness |
+|---|---|---|
+| gleiches Team, nur vom Primäragenten genutzt, kein eigener Lebenszyklus | **Child agent** | **Anweisungen, Skill oder Tool** im Primäragenten |
+| anderes Team, Wiederverwendung, bereits veröffentlicht | **Connected Copilot Studio agent** | **Connected Copilot Studio agent** (derzeit die einzige Verbindungsart) |
+| auf anderer Plattform gebaut | passender Verbindungstyp: Foundry, Fabric, Agents SDK (Preview), A2A | – (derzeit nur Standard-Harness) |
+| Agent als definierter Schritt einer Automatisierung | Redirect-Knoten im Topic, *Run an agent* im Agent Flow, Cloud Flow über den Copilot-Studio-Connector (*Execute Agent and wait*) | **Agent node** in einem Copilot-Studio-Workflow; der Connector unterstützt diese Agenten nicht |
+
+**Connected Agents auf der GitHub-Copilot-Harness:** Primär- und Zielagent auf dieser Harness, in derselben Umgebung; Zielagent veröffentlicht mit **Allow other agents to connect** (wirksam nach Speichern und Veröffentlichen) und im Besitz des Makers oder mit ihm geteilt. Teilen setzt *Authenticate with Microsoft*, eine Lizenz für die Empfänger und Publish in *Teams + Microsoft 365* voraus; Geteilte können ansehen und testen, nicht bearbeiten. Delegation hängt an Name und Beschreibung des Connected Agents, Nachricht und Kontext sowie den Anweisungen des Primäragenten – mit Nachrichten innerhalb, außerhalb und an der Grenze testen.
+
+**Agent node:** *An existing agent* (veröffentlicht, wiederverwendet oder fremd verantwortet) oder *New agent for this workflow* (inline, auf den Workflow beschränkt; Agent-Node-Evaluationen nur hier). Ein Inline-Agent kann **Request human assistance when unsure** nutzen – er eskaliert per E-Mail an den Connection Owner und wartet; verlangt eine Richtlinie eine bestimmte Person, ist *Request for information* die bessere Wahl. Die Antwort steht späteren Workflow-Schritten zur Verfügung.
 
 ### Child Agents vs. Connected Agents
 
@@ -229,7 +305,9 @@ Beide lassen sich kombinieren: Connected Agents pro Fachbereich, die intern Chil
 - **After running**: *Don't respond* (Standard – Outputs fließen weiter), *Write the response with generative AI*, *Send specific response*, *Send an adaptive card* (tabellarische Outputs).
 - **Testen:** *Show activity map when testing* zeigt Plan, gewählten Agenten, Inputs und Outputs; Fehlleitung = Beschreibungen anpassen, testen, wiederholen. **Agent redirect node** (Add node > Add an agent) ruft einen Child unbedingt auf, übergibt Inputs aus dem Topic; das Topic setzt danach fort (Hybrid: Topic sammelt/verifiziert, Child verarbeitet). **Enabled**-Schalter für Wartungsfenster und gestaffelte Rollouts (Konfiguration bleibt); **Delete** ist endgültig – Redirect-Knoten vorher prüfen.
 
-### Koordinationsmuster für Connected Agents
+### Koordinationsmuster
+
+Entscheidend ist, **wie viel vom Prozesspfad vor der Laufzeit feststeht**.
 
 | Faktor | Orchestrator/Subagent | Workflow-oriented |
 |---|---|---|
@@ -239,11 +317,11 @@ Beide lassen sich kombinieren: Connected Agents pro Fachbereich, die intern Chil
 | Auditierbarkeit | moderat | stark – jeder Schritt explizit |
 | Typisch | Routing, Beratung, Sales-Copilot | Genehmigungen, Compliance-Audits, Vertragsprüfung in fester Reihenfolge |
 | Human-in-the-loop | optional | über Genehmigungsgates |
-| Formen | – | seriell (Quality Gates) oder parallel (Quorum/Voting) |
+| Formen | – | seriell (Quality Gates, strikte Reihenfolge) oder konkurrierend (Agenten laufen parallel, der Workflow kombiniert die Ergebnisse – Quorum/Voting) |
 
-Orchestrator/Subagent ist falsch, wenn jeder Schritt vor dem nächsten gelingen muss (der Orchestrator könnte Schritte überspringen oder umsortieren) oder Subagenten lange Antwortfenster brauchen (Timeouts).
+Orchestrator/Subagent ist falsch bei strikter Reihenfolge, starken Abhängigkeiten zwischen Schritten oder wenn eine konstante Erfolgsrate gefordert ist. Unabhängig vom Muster ist das Hinzufügen von Agenten eine **Governance-Entscheidung**: Least Privilege für jeden Agenten und Tool-Aufruf, nur den nötigen Kontext übergeben, menschliche Freigabe für folgenreiche agentenübergreifende Aktionen, Auditierbarkeit und End-to-End-Nachverfolgbarkeit.
 
-### Verbindungsoptionen
+### Verbindungsoptionen (Standard-Harness)
 
 | Option | Wann | Voraussetzungen / Besonderheiten |
 |---|---|---|
@@ -253,7 +331,7 @@ Orchestrator/Subagent ist falsch, wenn jeder Schritt vor dem nächsten gelingen 
 | **Microsoft 365 Agents SDK agent** (Preview) | codebasierte Agenten | Anbindung über Messaging-Endpunkt |
 | **A2A protocol agent** | Partner-/Fremdplattform-Agent mit eigenem Reasoning | Endpoint-URL; Agent Card wird automatisch geladen |
 
-**Governance beim Verbinden:** Der Maker des Orchestrators verantwortet die Datenflüsse (inkl. Gesprächsverlauf), Qualitäts-/Responsible-AI-Standards, Berechtigungen und Freigaben des Besitzerteams sowie Observability (eigene Transkripte je Agent – Korrelation früh planen). Vor Aufrufen eines Agenten mit **Schreibzugriff** auf ein System of Record: Genehmigungskontrollen, Data-Sharing-Vereinbarungen, Sicherheitsreviews. Routing-Diagnose: Activity Map zeigt Fehlleitung → Beschreibungsproblem, kein Verbindungsproblem; überlappende Wörter („compliance“) durch spezifische, nicht überlappende Formulierungen ersetzen; bei hartnäckiger Mehrdeutigkeit ergänzend Routing-Hinweise in den Orchestrator-Instructions (Agenten namentlich nennen). **Enabled** für Wartung (Konfiguration bleibt), **Disconnect agent** endgültig (Reconnect = komplett neu anlegen; der Zielagent selbst bleibt unberührt).
+**Betrieb verbundener Agenten:** Jeder Agent hat eigene Transkripte – Korrelation beim Debugging früh planen; der Gesprächsverlauf geht standardmäßig mit (je Verbindung abschaltbar). Routing-Diagnose: Activity Map zeigt Fehlleitung → Beschreibungsproblem, kein Verbindungsproblem; überlappende Wörter („compliance“) durch spezifische, nicht überlappende Formulierungen ersetzen; bei hartnäckiger Mehrdeutigkeit ergänzend Routing-Hinweise in den Orchestrator-Instructions (Agenten namentlich nennen). **Enabled** für Wartung (Konfiguration bleibt), **Disconnect agent** endgültig (Reconnect = komplett neu anlegen; der Zielagent selbst bleibt unberührt).
 
 ### A2A: Agent-zu-Agent über Plattformgrenzen
 
@@ -275,18 +353,20 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 | Tab | Zweck | Merkmale |
 |---|---|---|
 | **Preview** | schnelle, informelle Checks beim Bauen | interaktiver Chat; keine Metriken, nicht wiederholbar |
-| **Evaluate** (produktionsreife Preview, GitHub-Copilot-Harness) | Qualitäts-Baseline vor dem Release, Regressionen nach Änderungen | gespeichertes **Test set** aus **Conversations**, Testmethode **General quality**, **Authenticated user profile**; jeder Lauf wird separat gespeichert und verglichen |
-| **Monitor** (Preview, nach Publish) | Trends aus echten Gesprächen | Sitzungen, Engagement, Laufdauer, Erfolgsrate, Reaktionen, Tool-Nutzung, abgerechnete Credits |
+| **Evaluate** (produktionsreife Preview, GitHub-Copilot-Harness) | Qualitäts-Baseline vor dem Release, Regressionen nach Änderungen | gespeichertes **Test set** aus **Conversations**, Testmethode **General quality**, läuft unter dem **Profil des angemeldeten Nutzers**; jeder Lauf wird separat gespeichert und verglichen |
+| **Monitor** | Trends aus echten Gesprächen | schon vor dem Publish zu öffnen, Produktionsdaten nach dem Publish; Sitzungen (letzte 28 Tage), Engagement, Laufdauer, Erfolgsrate, Reaktionen, Tool-Nutzung, Credits |
 
-**Testset-Design:** je Interaktionstyp mindestens eine Konversation – In-scope-Antwort, Mehrdeutigkeit/Klärung, Out-of-scope-Grenze, Eskalation, **Delegation an einen Connected Agent** und **Delegationsgrenze** (ähnliche Anfrage, die der Hauptagent selbst behandelt) – also positive *und* negative Routing-Tests. Erwartete Antworten sind nur Referenz für die manuelle Prüfung: **General quality vergleicht nicht mit ihnen**, sondern bewertet Relevanz, Vollständigkeit usw. Das **Authenticated user profile** muss die Rechte der Zielnutzer widerspiegeln, sonst bleiben Berechtigungsfehler unsichtbar.
+Der Preview-Tab unterstützt interaktives Testen, führt aber kein gespeichertes, bewertetes Testset aus wie der Evaluate-Tab.
 
-**Ergebnisse lesen:** Muster statt Einzelfälle suchen; Antwort, Zitate, gewähltes Tool, Tool-Ergebnis und Fehler prüfen (kein Einblick in das private Reasoning).
+**Testset-Design:** je Interaktionstyp mindestens eine Konversation – In-scope-Antwort, Mehrdeutigkeit/Klärung, Out-of-scope-Grenze, Eskalation, **Delegation an einen Connected Agent** und **Delegationsgrenze** (ähnliche Anfrage, die der Hauptagent selbst behandelt) – also positive *und* negative Routing-Tests. Zuerst geschäftskritische und häufige Anfragen, dann schwierige Fälle; Vorfälle zu Testfällen machen. Wege: **CSV-Upload** (Vorlage, max. 5 MB), **Quick conversation set** (10 Unterhaltungen aus Beschreibung, Anweisungen und Topics) oder manuell – über *Add conversations* kombinierbar. Erwartete Antworten sind nur Referenz für die manuelle Prüfung: **General quality vergleicht nicht mit ihnen** und zeigt weder Quellen noch Tool-Nutzung (dafür den Activity trace in Preview). **User profile:** Das Profil des aktuell angemeldeten Nutzers führt die Evaluation aus und ruft Tools und Verbindungen auf – ein anderes lässt sich nicht auswählen. Für typische Nutzerrechte abmelden und mit einem passenden Testkonto anmelden, sonst bleiben Berechtigungsfehler unsichtbar. Unterstützt werden *No authentication* und *Authenticate with Microsoft*, nicht *Authenticate manually*.
+
+**Ergebnisse lesen:** Muster statt Einzelfälle suchen; Antwort, Zitate, gewähltes Tool, Tool-Ergebnis und Fehler prüfen (kein Einblick in das private Reasoning). Relevanz und Vollständigkeit sind Qualitäten für die Prüfung, keine separaten Teil-Scores.
 
 | Signal | Prüfen |
 |---|---|
-| geringe Relevanz | Instructions zu breit/eng oder ohne Kontext |
-| geringe Vollständigkeit | Wissen fehlt oder wurde nicht abgerufen |
-| nicht gestützte Antwort | Instructions und Wissen |
+| Irrelevant response | Instructions zu breit/eng oder ohne Kontext |
+| Incomplete response | Wissen fehlt oder wurde nicht abgerufen |
+| Unsupported response | Instructions und Wissen |
 | falsche Fähigkeit | Tool-Name/Beschreibung passt nicht |
 | falscher Agent | überlappende Beschreibungen, Konflikt mit Instructions |
 | Delegationsfehler | Connected Agent nicht veröffentlicht, nicht geteilt, nicht verfügbar, andere Umgebung |
@@ -294,11 +374,42 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 
 **Monitor-Probleme nach Typ trennen, bevor man etwas ändert:** **Quality defect** (Instructions/Wissen – auf Preview reproduzieren, in Evaluate aufnehmen), **Runtime failure** (Verbindung, Konfiguration, externer Dienst), **Permission failure** (Nutzer ohne Zugriff – mit typischem Nutzer testen), **Capacity failure** (Credits/Agentenlimit – Admin im Power Platform admin center). „Instructions bearbeiten behebt keine fehlenden Berechtigungen, und eine Verbindung zu ändern ergänzt kein fehlendes Wissen.“ Nach jeder Korrektur das Testset erneut ausführen; unerwartete Szenarien aus Monitor als neue Konversationen aufnehmen. Evaluationen verbrauchen Credits – zu Meilensteinen ausführen, Preview für Zwischenchecks.
 
+**Triage von Evaluationsfehlern:** zuerst die Gesundheit des Laufs prüfen (Wissenszugriff, Tool-Fehler, gültige Authentifizierung des Profils, richtige Umgebung). Dann zuordnen: **Evaluation setup** (Autor der Evaluation – z. B. abgelaufene Verbindung des Profils), **Agent configuration** (Agent-Builder), **Platform limitation** (Plattformteam). Reihenfolge: Safety und Compliance → Kern-Geschäftsszenarien → schlechteste Evaluation → wiederkehrende Fehler.
+
+**Modellmigration:** vorher **Acceptance gates** festlegen (Pass-Rate, kritische Szenarien, blockierende Fehler, Latenz, Safety, Verbrauch, Sign-off), ein **Regression set** wählen und die Baseline mit dem aktuellen Modell ausführen und exportieren – nach dem Wechsel lässt sie sich nicht rekonstruieren. Kandidat mit demselben Set, Profil und denselben Annahmen in einer nicht produktiven Kopie testen. Ein ähnlicher Gesamtscore genügt nicht: Neue Modelle legen Anweisungen wörtlicher aus, wählen andere Tools, ändern Länge und Format – einzelne Regressionen lesen; ein Abbruch der Migration ist ein legitimes Ergebnis.
+
+### Monitoring und Telemetrie
+
+- **Credits auf dem Monitor-Tab** sind die maßgebliche Abrechnungszahl (wenige Aktualisierungen täglich); Preview und Evaluate zeigen Schätzungen nahezu in Echtzeit. Die Aufschlüsselung nach Erlebnis zeigt, ob ein Anstieg aus Produktion, Preview-Tests oder Evaluationen stammt.
+- **Sitzungen und Transkripte:** nur die letzten 28 Tage; Transkripte werden nach bis zu 28 Tagen gelöscht – rechtzeitig herunterladen. Zugriff braucht die Rolle **Bot Transcript Viewer** (nur Admins vergeben sie beim Teilen) und die Umgebungseinstellung, die Ownern und Bearbeitern Transkripte zeigt.
+- **Diagnose aus Sitzungsevidenz:** Quality defect (lief, aber falsch – falsche Quelle, falsches Tool, falsche Eingaben im Inputs-Panel) vs. Runtime failure (Status Failed oder Error-Node: Authentifizierung, Quellzugriff, Timeout, Moderation). Verbesserungen: Baseline evaluieren, eine gezielte Änderung, erneut evaluieren, veröffentlichen und in Produktion bestätigen.
+- **Application Insights:** Agent-level-Telemetrie nur auf der Standard-Harness; **Environment-level telemetry** (Preview) für beide Harnesses – Voraussetzungen u. a. Managed Environment, Public Cloud, keine unauthentifizierten oder Multi-Tenant-Konfigurationen, eigene Ressource je Umgebung. Spans: **InvokeAgent** als Wurzel, **ExecuteTool** und **OutputMessages** darunter (gemeinsame `operation_Id`); Unterhaltungen über `gen_ai.conversation.id`.
+- **Wert kommunizieren:** jede KPI einem **Value driver** zuordnen – Efficiency, Quality, Revenue, Strategic; Baseline vor dem Go-live aus eigenen Geschäftsdaten, keine rein theoretische Zeitersparnis.
+
 ### Veröffentlichen und validieren
 
-**Publish** auf dem Build-Tab, dann Kanal hinzufügen; nach Inhaltsänderungen erneut veröffentlichen. Vorher: Evaluation abgeschlossen, Wissen/Tools/Workflows konfiguriert, Nutzerrechte auf die Ressourcen bekannt, Organisationsrichtlinien für Kanäle/Admin-Freigabe bekannt. **Teams and Microsoft Copilot**: mit *Make agent available in Microsoft Copilot* in beiden verfügbar, ohne nur in Teams; *Edit details* (Icon, Beschreibungen, Datenschutz, Nutzungsbedingungen). Verteilung je Tenant-Richtlinie: **Installationslink**, **Shared-user discovery** (Built with Power Platform im App Store), **organisationsweite Verfügbarkeit** nach Admin-Freigabe (Submit to org catalog; Teams App Store und Microsoft 365 Agent Store), **Preinstallation** per Teams-App-Setup-Richtlinie (installiert und gepinnt).
+**Publish** auf dem Build-Tab, dann Kanal hinzufügen; nach Inhaltsänderungen erneut veröffentlichen. Vorher: Evaluation abgeschlossen, Wissen/Tools/Workflows konfiguriert, Nutzerrechte auf die Ressourcen bekannt, Organisationsrichtlinien für Kanäle/Admin-Freigabe bekannt. **Teams and Microsoft Copilot** im Publish-Dialog konfigurieren. **Veröffentlichen und Verteilen sind getrennte Prüfungen:** Nutzer brauchen zusätzlich einen erlaubten Sharing- oder Katalogpfad. Standard-Harness-Steuerungen wie *Availability options* oder *Built with Power Platform* sind auf der GitHub-Copilot-Harness nicht vorauszusetzen – die angezeigten Optionen nutzen und den Verteilpfad mit dem Admin klären.
 
-**Validieren als veröffentlichter Nutzer** – nicht als Autor oder Admin: Authentifizierung, Wissensabruf, Zitate (Links erreichbar), Tool-/Workflow-Ausführung, Scope-Grenzen, Eskalation. Fehlerklassen: **Permission failures** (SharePoint/Dataverse nicht zugänglich), **Connection failures** (Connector braucht Re-Authentifizierung für andere Identität), **Configuration gaps** (andere Umgebung, Datenregion, Lizenzstufe). Verhindert die Tenant-Richtlinie Installation/Katalog, gilt Publish nicht als Verfügbarkeit.
+**Validieren als veröffentlichter Nutzer** – nicht als Autor oder Admin: Authentifizierung, Wissensabruf, Zitate (Links erreichbar), Tool-/Workflow-Ausführung, Scope-Grenzen, Eskalation. Fehlerklassen: **Permission failures** (SharePoint/Dataverse nicht zugänglich), **Connection failures** (Connector braucht Re-Authentifizierung für andere Identität), **Configuration gaps** (andere Umgebung, Datenregion, Lizenzstufe). Verhindert die Tenant-Richtlinie Installation oder Katalog, gilt Publish nicht als Verfügbarkeit.
+
+**Kanäle je Harness:** Die GitHub-Copilot-Harness bietet Microsoft 365 Copilot und Teams, die Demo-Website und Web-Apps per iframe; SharePoint, Mobile- und native Apps über Direct Line, Messaging-Plattformen und Dynamics 365 Customer Service nur die Standard-Harness. Hängt ein Plan an solchen Kanälen, ist die Harness Teil der Readiness-Entscheidung.
+
+### Governance und Sicherheit
+
+- **Ebenen:** Tenant-Admins setzen Datenrichtlinien (nicht authentifizierte Nutzung, Kanäle, Wissensquellen, Connectors), Umgebungs- und Agent-Einstellungen wirken nur innerhalb dieser Grenzen – fehlt *No authentication*, hat eine Richtlinie die Option entfernt.
+- **Governance zones:** Zone 1 (Citizen Development – private, schreibgeschützte Agenten aus eigenen Inhalten), Zone 2 (Partnered Development – IT-freigegebene Maker mit Coach für andere Teams, genehmigte geteilte Datenquellen), Zone 3 (Professional Development – große, geschäftskritische Agenten, Standard-ALM, stärkste Kontrollen). Die Zone folgt Zweck und Risiko, nicht der Abteilung.
+- **Environment groups** tragen Zonen-Regeln auf viele Umgebungen; veröffentlichte Regeln werden lokal schreibgeschützt; jede Umgebung gehört zu genau einer Gruppe. Mit **Environment routing** landen neue Developer-Umgebungen automatisch in einer Gruppe. Ein blockiertes Publish nicht durch Umzug in eine laxere Umgebung umgehen – Agent anpassen oder Admin mit Begründung kontaktieren.
+- **Authentifizierung:** Standard-Harness mit drei Optionen (inkl. *Authenticate manually* für Entra ID V2 oder andere OAuth-2.0-Anbieter) und *Require secured access*; die GitHub-Copilot-Harness mit zwei Optionen (kein anderer Identitätsanbieter) und Web-Channel-Sicherheit mit zwei Secrets auf dem Tab *Safety & access*. Teams + Microsoft 365 unterstützt nur *Authenticate with Microsoft*. **Authentication for agents** (Preview, PPAC > Security > Identity and access) schränkt die Optionen je Umgebung oder Gruppe ein.
+- **Microsoft Entra Agent ID:** automatisch für neue Standard-Harness-Agenten; Connector-Berechtigungen, Sign-in-Logs, Conditional Access – erzwungen nur in Teams.
+- **Agent inventory** (PPAC: Manage > Inventory bzw. Manage > Copilot Studio): Entwürfe und veröffentlichte Agenten mit Owner, Umgebung, Publish-Status, Authentifizierung, Kanälen, Sharing, Fähigkeiten; Harness-Spalte nur in der Admin-Center-Ansicht. **Microsoft Agent 365** registriert Copilot-Studio-Agenten automatisch und deckt auch andere Plattformen ab. **Blockieren** ist reversibel (Maker können weiter öffnen und testen, niemand nutzt ihn in Kanälen); Purview protokolliert Governance-Aktionen.
+
+### Responsible AI
+
+- **Prinzipien als Designentscheidungen:** Fairness, Reliability and safety, Privacy and security, Inclusiveness, Transparency, Accountability (wer überwacht, prüft, korrigiert). Microsoft liefert Sicherheitskomponenten (Grounding, Content-Safety-Filter, Guardrails); der Kunde verantwortet den Einsatz – Freigaben für folgenreiche Aktionen, Automatisierung möglichst auf umkehrbare Aufgaben begrenzen.
+- **Moderation level:** prüft Eingabe und Antwort auf schädliche Inhalte (Fehlercode `ContentFiltered`), nicht auf Richtlinienkonformität oder Genauigkeit – dafür Anweisungen, Wissensumfang und Tool-Berechtigungen. Standard-Harness: Agent-, Knoten- und Prompt-Level, Ausnahmen im engsten Scope; GitHub-Copilot-Harness: nur agentweit; wirksam nach Speichern und Veröffentlichen.
+- **Modellwahl:** Use tags **Deep** (mehrstufiges Reasoning, höchste Latenz/Kosten), **Auto** (gemischte Workloads), **General** (Alltagschat, niedrigste Kosten); Release types *Experimental* und *Preview* nicht in Produktion, GA ohne Tag, *Default* als Fallback, *Retired* bis zu einen Monat; *Cross-geo* = Verarbeitung außerhalb der eigenen Geografie möglich.
+- **Allow ungrounded responses** (Standard-Harness, generative Orchestrierung): aus = Antworten in Turns ohne Wissensquelle oder Tool werden blockiert, auch manche Folgefragen.
+- **Transparenz:** Begrüßung für KI-Offenlegung, Zweck, Grenzen; *User feedback* auf *Safety & access* aktivieren. Offenlegung ersetzt keine Freigabe.
 
 ### Klassische Verwaltung: Umgebungen, Rollen, Sicherheit, Analytics
 
@@ -310,15 +421,44 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 - **Monitor and diagnose:** Topics-Liste zeigt Status, Fehler und Bearbeiter; Klick auf die Fehlerzahl öffnet den Canvas mit dem Topic checker.
 - **Entities und Flows (klassisch):** vorgefertigte Entities erkennen Alter, Farben, Zahlen, Namen; Dataverse-Tabellen erreicht ein Agent nur über Flows (*Call an action*; nur Flows der Lösung sichtbar).
 
-### ALM und Kosten
+### ALM
+
+- **Umgebungsplan:** Entwicklung und Test in Sandbox-Umgebungen (Developer-Umgebung für einen einzelnen Maker), Produktion vom Typ Production; Trial läuft nach 30 Tagen ab, die Default-Umgebung gehört nicht in den Lebenszyklus. Test und Produktion sind **Managed Environments**. Zugriff über Sicherheitsgruppen (Nicht-Mitglieder werden deaktiviert; Rollen weiterhin nötig).
+- **Pipeline host:** eigene Production-Umgebung, getrennt von der Entwicklung, in derselben Geografie; jede Umgebung gehört zu genau einem Host. Geteilte Pipelines im Custom Host. Pipelines exportieren eine Version bei der ersten Anfrage und promoten **dasselbe Managed-Artefakt** durch die Stufen; nicht in andere Tenants (dafür Azure DevOps oder GitHub Actions for Power Platform).
+- **Delegated deployment:** Stufe läuft nach Freigabe als **Service principal** oder Stage Owner (Stage Owner kann keine OAuth-Connection-References deployen); Approval-Flow ab *OnApprovalStarted*, *UpdateApprovalStatus* mit 20 (genehmigt) oder 30 (abgelehnt). **Gated extensions** fügen eigene Prüfschritte ein.
+- **Publisher und Prefix** vor der ersten Komponente anlegen – Ownership wandert nicht zwischen Publishern, Namen sind danach fix. Unmanaged nur in der Entwicklung; eine Managed-Lösung nicht in die Umgebung mit der Unmanaged-Lösung importieren. Vor dem Export *Add required objects*.
+- **Connection references** liefern die Verbindung je Umgebung, **Data-Source-Environment-Variables** Site und Liste; Werte reisen nicht in der Lösung, sondern werden je Zielumgebung gesetzt. Secrets aus Azure Key Vault zur Laufzeit. Nicht deployt werden u. a. Application-Insights-Einstellungen, manuelle Authentifizierung, Web-Channel-Sicherheit, Kanäle und Freigaben.
+
+### Kosten
+
+- **Copilot Credits** auf allen Harnesses, aber unterschiedlich gemessen: Die GitHub-Copilot-Harness rechnet als einzige **ab Build-Zeit** ab (LLM-gestütztes Erstellen, Preview, Evaluation); manuelle Konfiguration startet kein Modell. **B2E-Ausnahme** nur für Standard- und Copilot-Chat-Harness.
+- **Laufzeittreiber:** Modell je Aufgabe, Menge an Organisationskontext, Anzahl und Häufigkeit von Tool-Aufrufen, Orchestrierungskomplexität – sie verstärken sich; Schätzung über repräsentative Szenarien und den **Copilot Credits estimator**. Build-Verbrauch ist ein Richtungssignal, keine Abrechnungsgarantie.
+- **Admin-Steuerung:** Tenant-Pool (Pay-as-you-go oder Prepaid), Verteilung auf Umgebungen, Monatslimit je Agent, Benachrichtigungen, **Stop usage** – im Power Platform admin center (Licensing > Copilot Studio). Hat eine Umgebung keine Credits mehr, antworten veröffentlichte Agenten nicht mehr und Maker können weder natürlichsprachlich bauen noch Preview oder Evaluationen ausführen.
+
+### Lösungen auf der Standard-Harness
 
 - **Lösungen** tragen den Agenten samt Subkomponenten (Topics, Entities, Flows) zwischen Dev, Test und Prod: *Add existing > Agent*, neue Topics später per **Add required objects**; Subkomponenten nicht in Power Apps manuell ändern (Export scheitert). Export als **managed** für Test/Produktion; Import über *Import solution*. Topics allein lassen sich nicht migrieren. Agent Flows und Prompts sind ebenfalls lösungsfähig.
 - **Umgebungsstrategie:** Dev/Test/Prod trennen; **Environment variables** (Werte wie Site-URLs, API-Keys) und **Connection references** (Connector-Konten je Umgebung) früh anlegen.
 - **Power Platform Pipelines** bewegen Lösungen mit optionaler Genehmigung; Maker stellen Deployment-Anfragen, Admins konfigurieren.
-- **DLP**, **rollenbasierter Zugriff/Sharing** (Maker teilen auf Agentenebene, Admins über Umgebungsrollen und Sicherheitsgruppen) und **Auditing** (Erstellung, Änderung, Freigabe, Löschung im admin center) gehören zur Governance.
-- **Copilot Credits:** verbraucht durch Gespräche mit Modellaufruf, Wissensabruf mit semantischer Suche, modellgestützte Tool-/Workflow-Aufrufe, Evaluationsläufe, Agent-Flow-Aktionen, Prompt-Modelle (Basis/Standard/Premium), Computer-Use-Schritte (5/15). Reines Authoring nicht. Admins überwachen Kapazität im admin center; erschöpfte Kapazität → Kapazitätsfehler; Testsets fokussiert halten.
+- **DLP**, **rollenbasierter Zugriff/Sharing** (Maker teilen auf Agentenebene, Admins über Umgebungsrollen und Sicherheitsgruppen) und **Auditing** (Erstellung, Änderung, Freigabe, Löschung in Microsoft Purview > Audit) gehören zur Governance.
 
 ## Entscheidungshilfen für die Prüfung
+
+### Welche Harness, welcher Baustein?
+
+| Anforderung | Wahl | Warum nicht die anderen |
+|---|---|---|
+| mehrstufige, dateiintensive Arbeit, Plan passt sich an Zwischenergebnisse an | **GitHub Copilot harness** | Standard folgt maker-definierten Pfaden |
+| strukturierte, wiederholbare Gespräche mit festen Optionen | **Standard harness** (classic oder generative) | Enhanced orchestration nicht nötig |
+| Unternehmenswissen in Microsoft Copilot Chat für Mitarbeitende | **Copilot Chat harness** | Mitarbeitende bleiben in ihrer gewohnten Copilot-Oberfläche |
+| Kanal SharePoint, Direct Line, Messaging, Dynamics 365 Customer Service | **Standard harness** | GitHub-Copilot-Harness bietet diese Kanäle nicht |
+| gleiche Anleitung in mehreren Agenten, eine kanonische Version | **Skill** | Tool = einzelne Aktion |
+| feste Reihenfolge, festes Format, Audit | **Workflow** | Skill-Anweisungen erzwingen keine Sequenz |
+| Person muss Wert liefern oder entscheiden | **Request for information** im Workflow | End-user confirmation entscheidet nur über den Tool-Aufruf |
+| kuratierte Richtlinien in Foundry, die ein anderes Team pflegt | **Foundry IQ** | Upload wäre eine unverwaltete Kopie |
+| Kennzahlen aus dem Semantic Model | **Fabric IQ** | Foundry IQ ist für Dokumentwissen |
+| Meetings, Mails, Chats der Person | **Work IQ** | Admin-Setup, standardmäßig nur lesend |
+| Agent aus einem Workflow aufrufen | **Agent node** | Connector unterstützt GitHub-Copilot-Harness-Agenten nicht |
 
 ### Welche Integration?
 
@@ -333,7 +473,7 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 | feste Schrittfolge, Genehmigung, parallele Schritte | **Agent flow** | Connector-Tool = ein Schritt; Flow muss aufrufbar konfiguriert sein |
 | Einzelaufruf in einem Topic ohne Connector/OpenAPI/MCP | **Send HTTP request** | nicht teilbar |
 | viele Agenten teilen Tools, zentrales Team | **MCP server** | aber nicht aus Topics aufrufbar |
-| M365-Kontext (Mail, Kalender, Teams) ohne eigenen Server | **Work IQ MCP** | braucht M365-Copilot-Lizenz + Admin |
+| M365-Kontext (Mail, Kalender, Teams) ohne eigenen Server | **Work IQ** (MCP) | Admin-Setup; auf der Standard-Harness Legacy-Erfahrung mit eigener Abrechnung |
 | keine API, stabile UI, regelbasiert | **RPA / Desktop flow** | Computer Use ist nicht deterministisch |
 | keine API, variable UI, visuelle Entscheidungen | **Computer use** | Allowlist, Key Vault, Vorab-Check nicht vergessen |
 | Partneragent auf fremder Plattform mit eigenem Reasoning | **A2A** | Connector liefert nur Daten, MCP nur Tools |
@@ -379,7 +519,13 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 | Premium-Connector in Prod blockiert | DLP | Admin/Reklassifizierung oder anderes Muster |
 | Maker-Anmeldedaten nicht wählbar | anonymer Kanal | Authentifizierung konfigurieren |
 | Nutzer meldet sich je Connector an (Teams) | custom AD Auth | kein SSO für Connectors – einplanen |
-| Evaluation grün, Nutzer Access denied | Profil mit zu vielen Rechten | Authenticated user profile = Zielnutzer; als Standardnutzer validieren |
+| Evaluation grün, Nutzer Access denied | Evaluation lief unter dem Maker-Profil | abmelden, mit Testkonto anmelden, erneut evaluieren; als Standardnutzer validieren |
+| Workflow fehlt als Tool | Status Draft oder falscher Trigger | When an agent calls the flow, Respond to the agent (async off), Publish → Ready |
+| Skill aktiviert falsch / gar nicht | Beschreibung | Beschreibung schärfen; bei falscher Antwort die Anweisungen |
+| MCP-Server im Turn übersprungen | Limit gleichzeitiger Server | nur benötigte Server anhängen |
+| Foundry-IQ-Schritt im Trace, Ergebnis schlecht | Wissensbasis | mit dem Owner in Foundry tunen |
+| Credits-Anstieg auf Monitor | Preview- oder Evaluate-Läufe | Aufschlüsselung nach Erlebnis prüfen |
+| Publish blockiert durch Richtlinie | Zonen-/Datenrichtlinie | Agent anpassen oder Admin mit Begründung – nicht in laxere Umgebung umziehen |
 | Monitor: Erfolgsrate sinkt, Tool scheitert | Runtime failure | Verbindung/Dienst prüfen, nicht Instructions |
 | Fehler ohne Tool-Bezug, Kapazitätsmeldungen | Credits erschöpft | Admin: Kapazität/Limits |
 | Computer Use dupliziert Einträge | nicht idempotent | Vorab-Check, Supervision als Gate |
@@ -394,13 +540,20 @@ Anbindung: Agents > Add an agent > Connect to an external agent > Agent2Agent, E
 - HTTP-Request: Anmeldedaten in Environment variables; Raise an error ist Standard; Content-Type-Header bei POST.
 - Adaptive Cards: Teams/Live Chat v1.5, Web v1.6; Test-Bereich ≠ Teams; kein Action.Execute im Web; leere Variablen bei nicht abgesendeter Karte.
 - Child Agent: Beschreibung = Routing, Instructions = Ausführung; Trigger-Reihenfolge und Priority; Enabled vs. Delete.
-- Connected Agent: lokale Beschreibungskopie; Verlauf standardmäßig mit; eigene Transkripte; Trust Boundary.
+- Connected Agent: lokale Beschreibungskopie; Verlauf standardmäßig mit; eigene Transkripte; Least Privilege und minimaler Kontext. Auf der GitHub-Copilot-Harness nur Connected Copilot Studio Agents, keine Child Agents.
 - Foundry/Fabric/Agents SDK sind Preview; Fabric ohne Redirect und nicht in M365 Copilot; Foundry-Agent aus neuem Portal.
 - Copilot Connector: Admin richtet ein, ExternalItem.Read.All; Real-time: keine Zitate, DLP, Premium-Lizenz; Azure AI Search: Create new connection, metadata_storage_path zuerst.
-- MCP: nur generativ, nicht aus Topics, Beschreibungen serverseitig, Streamable HTTP, Allow all als Governance-Entscheidung; Work IQ braucht M365-Copilot-Lizenz.
+- MCP: nur generativ, nicht aus Topics, Beschreibungen serverseitig, Streamable HTTP, Allow all als Governance-Entscheidung; begrenzte Zahl gleichzeitiger Server. Work IQ: Global-Admin-Setup, eigene Spending Policy, standardmäßig nur lesend.
 - REST API tool nur in Copilot Studio; Custom connector muss geteilt sein; nur benötigte Endpunkte.
 - Computer Use: ~80/35 %, nicht idempotent, Prompt Injection → Allowlist; Cloud PC pool empfohlen; BYO-Maschine verliert Desktop-Flows; 5/15 Credits je Schritt; Logs sieben Tage Standard.
-- Evaluate: General quality vergleicht nicht mit erwarteten Antworten; positive und negative Routing-Tests; Läufe kosten Credits.
-- Publish ≠ verfügbar: Tenant-Freigabe; als Standardnutzer validieren; „Make agent available in Microsoft Copilot“.
+- Evaluate: General quality vergleicht nicht mit erwarteten Antworten; Profil = angemeldeter Nutzer (nicht wählbar); keine manuelle Authentifizierung; positive und negative Routing-Tests; Läufe kosten Credits.
+- Publish ≠ verfügbar: Veröffentlichen und Verteilen sind getrennte Prüfungen; als Standardnutzer validieren; keine Availability options auf der GitHub-Copilot-Harness voraussetzen.
+- Harness: nach der Erstellung nicht wechselbar; GitHub-Copilot-Harness rechnet ab Build-Zeit ab, ohne B2E-Ausnahme; leere Umgebung stoppt auch die Maker-Arbeit.
+- Workflows: 100 Sekunden bis *Respond to the agent*; Draft ist kein Tool; Request for information nur im Tenant, erste Antwort zählt.
+- Skills: `SKILL.md` mit `name` und `description`; ZIP nur mit Zusatzdateien; Tools per Rolle referenzieren.
+- ALM: Publisher/Prefix zuerst; dasselbe Managed-Artefakt durch alle Stufen; Stage Owner ohne OAuth-Connection-References; Pipelines nicht cross-tenant.
+- Governance: Zone nach Zweck und Risiko; Conditional Access auf Entra Agent ID nur in Teams; Inventory-Harness-Spalte nicht per API; Auditing in Purview.
+- Monitoring: Monitor-Credits sind maßgeblich; Sitzungen 28 Tage; Bot Transcript Viewer nur durch Admins.
+- Responsible AI: Moderation filtert Schädliches, nicht Unpassendes; Experimental/Preview-Modelle nicht produktiv; Allow ungrounded responses blockiert auch Folgefragen.
 - Authenticate with Microsoft = nur Teams; manuell für andere Kanäle; Require users to sign in = System-Topic; Redirect URI token.botframework.com.
 - Sitzung endet nach 30 Minuten Stille, 60 Minuten Dauer oder 100 Turns.

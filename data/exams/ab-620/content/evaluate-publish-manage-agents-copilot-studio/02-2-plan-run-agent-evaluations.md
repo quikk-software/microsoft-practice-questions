@@ -20,7 +20,7 @@ The **Preview** tab contains an interactive chat where you send messages to the 
 *   Exploring how the agent handles a specific phrase or edge case.
 *   Confirming that a knowledge change is reflected in the response.
 
-Results from the Preview tab are informal because they don't record metrics or let you run the same set of inputs across multiple sessions. A change that appears correct in one preview session might behave differently after a later update.
+The Preview tab supports interactive testing, but it doesn't run a saved, scored test set in the way the Evaluate tab does. A change that appears correct in one preview session might behave differently after a later update.
 
 The **Evaluate** tab runs a saved set of test conversations and scores the responses. Use the Evaluate tab when you need to:
 
@@ -38,8 +38,8 @@ To open the Evaluate tab, select **Evaluate** in the top navigation of the Copil
 
 *   **Test set**: A collection of conversations that represents the scenarios you want to evaluate.
 *   **Conversation**: A test case with one or more user messages and optional expected agent responses.
-*   **General quality**: A test method that assesses whether responses meet quality standards such as relevance and completeness.
-*   **Authenticated user profile**: The user identity the evaluation uses when calling knowledge sources and tools. Select a profile that reflects the permissions of your intended users.
+*   **General quality**: The currently available test method, which uses AI to assess whether responses meet quality standards such as relevance and completeness.
+*   **User profile**: The currently signed-in user's identity, which the evaluation and tool connections use. You can't select a different identity while signed in. To evaluate with typical user permissions, sign out, sign in with an appropriate test account, and then start the evaluation.
 
 ## Create conversations
 
@@ -83,29 +83,30 @@ These scenario types give you a useful starting point. If one type often receive
 
 ## Run an evaluation
 
-On the **Evaluate** tab, select **New evaluation**. Choose **Or, write some questions yourself**, and then use **Add conversations** > **Write** to create the test cases. In the **Configure test set** panel, enter a name, confirm **General quality** as the test method, select the authenticated user profile, and select **Evaluate**.
+On the **Evaluate** tab, select **New evaluation**. Choose **Or, write some questions yourself**, and then use **Add conversations** > **Write** to create the test cases. In the **Configure test set** panel, enter a name, confirm **General quality** as the test method, review the signed-in **User profile**, and select **Evaluate**.
 
 Copilot Studio saves each run separately. After you update the agent's instructions, knowledge, or tools, run the same test set again and compare the results with the earlier run.
 
 ## Interpret evaluation results
 
-Select an evaluation run to see results for each conversation. For each conversation, the evaluation reports a General quality score and its component dimensions. These reflect objective standards rather than a comparison against your expected outcomes.
+Select an evaluation run to see results for each conversation. Each test case reports **General quality** as **Pass** or **Fail**, and the evaluation summary shows an aggregate score across conversations. This is an AI-based assessment, not a deterministic check of every required behavior or a comparison against your expected answers. Relevance and completeness are qualities to investigate during review, not separate dimension scores that you should expect to see.
 
 When you review results:
 
 *   **Select a conversation** to review the agent's response and the available result details.
-*   **Look for patterns**: One low score might be an unusual case. Several low scores in the same area might show a gap in the instructions, knowledge, or tool setup.
+*   **Look for patterns**: One failed test case might be an unusual case. Several failures in the same area might show a gap in the instructions, knowledge, or tool setup.
 *   **Review what happened**: Check the answer, citations, selected tool, tool result, and any error. The Evaluate tab doesn't show the model's private reasoning.
+*   **Check expected behavior manually**: Verify boundaries, escalation, and connected-agent routing even when General quality reports a pass.
 
 Signal
 
 What to investigate
 
-Low relevance
+Irrelevant response
 
 Instructions may be too broad, too narrow, or missing context for this scenario
 
-Low completeness
+Incomplete response
 
 The response is partial; knowledge may be absent or not retrieved
 
@@ -132,3 +133,5 @@ A connection, permission, or configuration problem may prevent a tool or workflo
 Tip
 
 After you correct an issue, run the same test set again and compare its responses and scores with the baseline run.
+
+For more information, see [Evaluate an agent](/en-us/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-intro) and [View evaluation results](/en-us/microsoft-copilot-studio/agents-experience/analytics-agent-evaluation-view).

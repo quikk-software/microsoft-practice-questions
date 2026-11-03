@@ -1,5 +1,10 @@
 {
   "learningPaths": [
+    "learn.wwl.design-configure-agents-github-copilot-copilot-studio",
+    "learn.wwl.automate-workflows-agents-github-copilot-copilot-studio",
+    "learn.wwl.integrate-agents-enterprise-systems-github-copilot-copilot-studio",
+    "learn.wwl.design-build-connected-agent-solutions-github-copilot-copilot-studio",
+    "learn.wwl.evaluate-publish-manage-agents-github-copilot-copilot-studio",
     "learn.wwl.design-agent-conversations-responses-topics-copilot-studio",
     "learn.wwl.design-build-multi-agent-solutions-copilot-studio",
     "learn.wwl.integrate-agents-enterprise-systems-copilot-studio",

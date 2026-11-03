@@ -83,3 +83,72 @@ Test and manage agents
   Authentifizierungsoptionen/Anmeldemodi; „Design agents for internal or
   external audiences“ nur implizit über Kanal-/Auth-Entscheidungen
 - Nachschlagewerk `data/exams/ab-620/compendium.md` angelegt (2026-09-29, ~7.500 Wörter, 7 Kapitel, 34 TOC-Einträge, 15 Tabellen): Architektur (Orchestrierung · Topics · Tools · Knowledge · Agents) → Konversation (Topics, Generative answers vs. Custom prompts, Tools/Agent Flows/HTTP aus Topics, Nachrichten, Adaptive Cards) → Integration (Muster-Vergleich, Auth/DLP, MCP, Agent Flows, Computer Use) → Wissen (Copilot vs. Real-time Connector, Azure AI Search) → Multi-Agent (Child vs. Connected, Muster, Verbindungsoptionen, A2A) → Betrieb (Evaluate/Monitor, Publish, Verwaltung, ALM/Credits) → Entscheidungshilfen (Integration, Topic-Mechanismus, Fehlerbild → Stellschraube, Stolperfallen). SSR-Render geprüft (keine doppelten/fehlenden Anker).
+
+## Aktualisierung 2026-11-03: GitHub-Copilot-Harness-Lernpfade
+
+**Anlass:** Der Kurs `course.ab-620t00` (geändert 2026-10-08) listet fünf neue
+Lernpfade für Agenten auf der GitHub-Copilot-Harness. Der Study Guide (Stand
+2026-10-16) nennt unverändert dieselben Skills. Von den 110 gespeicherten Units
+waren 98 identisch und 12 geändert (Module `design-multi-agent-solutions-copilot-studio`
+und `evaluate-publish-manage-agents-copilot-studio`); 9 Quellzitate waren veraltet.
+
+- [x] `sources.json`: 5 neue Pfade ergänzt, die 4 bisherigen Pfade und die zwei
+      Einzelmodule bleiben
+  - `learn.wwl.design-configure-agents-github-copilot-copilot-studio`
+  - `learn.wwl.automate-workflows-agents-github-copilot-copilot-studio`
+  - `learn.wwl.integrate-agents-enterprise-systems-github-copilot-copilot-studio`
+  - `learn.wwl.design-build-connected-agent-solutions-github-copilot-copilot-studio`
+  - `learn.wwl.evaluate-publish-manage-agents-github-copilot-copilot-studio`
+- [x] Inhalt komplett gelöscht und neu ingestiert: **234 Units** (vorher 110), 0 Fehler;
+      die unveränderten Units sind byte-identisch
+- [x] Alle neuen und geänderten Units gelesen (17 neue Module, 130 Units in den neuen Pfaden)
+- [x] **119 neue Fragen** (ab620-154 … ab620-272) in Batches 9–14: Harness und Kosten,
+      Anweisungen, Skills, Workflows und Human in the Loop, Integration, Tools, Wissen,
+      MCP, Microsoft IQ, Connected Agents und Agent-Knoten, ALM, Monitoring und
+      Application Insights, Governance und Sicherheit, Evaluation und Modellmigration,
+      Responsible AI
+- [x] 11 Bestandsfragen überarbeitet (IDs bleiben, da der Seed nur upsertet):
+  - 034: auf die Standard-Harness eingegrenzt
+  - 044: Beschreibungen schärfen und testen, bevor man aufteilt
+  - 045: Zitat zu den Orchestrierungs-Hops
+  - 046: serieller vs. konkurrierender Workflow
+  - 047: Matching „Baustein je Harness“
+  - 048: Cloud Flow mit Execute Agent and wait
+  - 127: Preview vs. Evaluate
+  - 130: Evaluation unter dem angemeldeten Profil
+  - 131: Signal „Incomplete response“
+  - 134: Veröffentlichen ≠ Verteilen
+  - 136: keine Availability options auf der GitHub-Copilot-Harness voraussetzen
+- [x] Glossar 124 → **159 Begriffe**
+  - 36 neu, darunter die drei Harnesses, Enhanced orchestration model, Skill,
+    Copilot Studio workflow, Agent node, Request for information, B2E exception,
+    Microsoft/Foundry/Fabric/Work IQ, Governance zones, Environment group,
+    Entra Agent ID, Agent inventory, Agent 365, Managed Environments, Pipeline host,
+    Delegated deployment, Acceptance gate, Model use tag, Moderation level
+  - 10 aktualisiert, u. a. ALM (Audit in Purview), Evaluation user profile,
+    Copilot Credits (Build-Zeit), Monitor tab, Multi-agent architecture
+  - `trust-boundary` entfernt (Konzept nicht mehr im Material)
+  - Alle 272 Fragen haben Glossartreffer
+- [x] Längen-Tell bereinigt: In 12 % der Fragen ist die richtige Antwort strikt die
+      längste, in 14 % strikt die kürzeste; Rangverteilung 31/104/51/31; keine
+      Gedankenstrich-Begründungen
+- [x] Nachschlagewerk überarbeitet
+  - Neue Kapitel: Harnesses und Agenten auf der GitHub-Copilot-Harness
+    (Anweisungen, Skills, Workflows, Tools, MCP, Wissen, Microsoft IQ)
+  - Neue Abschnitte: Multi-Agent je Harness, Monitoring und Telemetrie, Governance
+    und Sicherheit, Responsible AI, ALM, Kosten
+  - Veraltete Aussagen korrigiert: Trust Boundary, System of Record,
+    Authenticated user profile, Preinstallation und Installationslink, Teildimensionen
+  - 48 Anker, 19 Tabellen; SSR-Render geprüft
+- [x] Validiert (0 Fehler, 272 wörtliche Zitate), 868 Embeddings
+- [x] Supabase: alte `content_units` für ab-620 gelöscht (Chunks per Cascade), danach
+      neu geseedet (234 Units, 868 Chunks, 272 Fragen)
+- [x] Ziehungssimulation: Dabei fiel ein Fehler in `drawExam` auf. Gerundete
+      Schwierigkeits-Sollwerte konnten die Bereichsquote überschreiten, sodass
+      AB-620 41 statt 40 Fragen zog. Behoben; alle Examen ziehen jetzt exakt 40.
+
+**Pool jetzt:** 272 Fragen
+
+- Bereiche: plan-configure 121 / integrate-extend 87 / test-manage 64
+- Schwierigkeit: easy 40 / medium 148 / hard 84
+- Typen: single-choice 217, matching 24, yes-no 21, multiple-choice 7, ordering 3

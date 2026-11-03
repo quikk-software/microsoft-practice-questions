@@ -1,0 +1,873 @@
+[
+  {
+    "id": "ab620-154",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Harness selection",
+    "difficulty": "medium",
+    "prompt": "A legal operations team needs an agent that receives contract files, extracts key terms, compares them with an approved playbook, checks customer records, and routes exceptions to a lawyer. The sequence changes depending on each contract and on tool results. Which harness should you recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The GitHub Copilot harness, because the work is file-heavy, spans several tools, and must adapt its plan to results"
+      },
+      {
+        "id": "b",
+        "text": "The standard harness with classic orchestration, because trigger phrases give the legal team full control over each branch"
+      },
+      {
+        "id": "c",
+        "text": "The Copilot Chat harness, because lawyers already work in Microsoft Copilot Chat and contracts are stored in SharePoint"
+      },
+      {
+        "id": "d",
+        "text": "The standard harness with generative orchestration, because it is the only harness that can call more than one tool per turn"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Die GitHub-Copilot-Harness ist für reasoning-lastige, mehrstufige Arbeit gedacht: Sie plant, ruft mehrere Tools auf, beobachtet Ergebnisse und passt den Plan an. Dateiintensive Arbeit (Dateien erstellen, bearbeiten, auswerten) ist ausdrücklich ein Merkmal dieser Harness. Die Standard-Harness folgt maker-definierten Pfaden, die Copilot-Chat-Harness erweitert Microsoft Copilot Chat um Wissen.",
+    "source": {
+      "title": "Exercise - Select a harness for a business scenario",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/6-exercise-select-harness",
+      "quote": "The solution performs file-intensive, reasoning-heavy work across several tools. It must adapt its plan to intermediate results and route exceptions."
+    }
+  },
+  {
+    "id": "ab620-155",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Harness selection",
+    "difficulty": "medium",
+    "prompt": "An HR team wants employees to ask Microsoft Copilot Chat about internal onboarding policies. Answers must come only from SharePoint content each employee is permitted to see. No external channel or long-running process is required. Which harness fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The GitHub Copilot harness, because it respects SharePoint permissions while the other harnesses do not"
+      },
+      {
+        "id": "b",
+        "text": "The Copilot Chat harness, because the need is to extend Copilot Chat with enterprise knowledge for employees"
+      },
+      {
+        "id": "c",
+        "text": "The standard harness, because onboarding questions are predictable and should be modeled as topics with trigger phrases"
+      },
+      {
+        "id": "d",
+        "text": "Any harness, because the agent can be moved to another harness after creation if the first choice proves wrong"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Die Copilot-Chat-Harness verbindet Unternehmenswissen mit Microsoft Copilot Chat, hält Mitarbeitende in ihrer gewohnten Oberfläche und respektiert deren Microsoft-365-Berechtigungen. Ein Agent lässt sich nach der Erstellung nicht zwischen GitHub-Copilot- und Standard-Harness verschieben.",
+    "source": {
+      "title": "Exercise - Select a harness for a business scenario",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/6-exercise-select-harness",
+      "quote": "The primary requirement is to extend Microsoft Copilot Chat with enterprise knowledge for internal users."
+    }
+  },
+  {
+    "id": "ab620-156",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Agent, model, and harness",
+    "difficulty": "medium",
+    "prompt": "An architect explains the roles of the agent, the model, and the harness in Copilot Studio to a project team. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "The harness decides when to call the model, which information to provide, and what the agent should do next.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "Two agents that use similar models always behave the same, regardless of the harness they run on.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "On the standard harness, you can choose between classic and generative orchestration.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "An agent created on the standard harness can later be switched to the GitHub Copilot harness without rebuilding it.",
+        "correct": false
+      }
+    ],
+    "explanation": "Der Agent definiert den Job, das Modell erzeugt Sprache und Entscheidungen, die Harness koordiniert den Ablauf (Modellaufrufe, Kontext, Features, nächster Schritt). Darum verhalten sich Agenten mit ähnlichen Modellen auf unterschiedlichen Harnesses verschieden. Die Standard-Harness bietet klassische oder generative Orchestrierung, die GitHub-Copilot-Harness nutzt immer das Enhanced Orchestration Model. Ein Wechsel zwischen den beiden Harnesses nach der Erstellung ist nicht möglich.",
+    "source": {
+      "title": "Understand agent harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/2-understand-agent-harnesses",
+      "quote": "You can't move an agent between the GitHub Copilot and standard harnesses after creation."
+    }
+  },
+  {
+    "id": "ab620-157",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Control boundaries on the GitHub Copilot harness",
+    "difficulty": "hard",
+    "prompt": "A procurement agent on the GitHub Copilot harness can retrieve approved supplier information, create purchase requests, and change supplier bank details. The security officer asks how to classify these actions in the control model. Which design matches the learning content?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Proceed for supplier lookups, confirm before creating a request, and escalate the bank-detail change for review"
+      },
+      {
+        "id": "b",
+        "text": "Confirm each action including retrieval, because autonomous steps carry risk for vendor master data"
+      },
+      {
+        "id": "c",
+        "text": "Proceed with each of the three actions and rely on instructions to block bank-detail changes by unauthorized users"
+      },
+      {
+        "id": "d",
+        "text": "Escalate the retrieval, proceed with the request, and confirm the bank change, since master data writes are irreversible"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Das Kontrollmodell unterscheidet Proceed (risikoarme, reversible Aktionen wie das Abrufen freigegebener Informationen), Confirm (z. B. Nachricht senden, Anfrage erstellen, Datensatz ändern) und Escalate (menschliches Urteil, formale Freigabe oder privilegierter Zugriff). Anweisungen ersetzen keine Plattformsicherheit: Zugriff wird über Authentifizierung, Berechtigungen, Datenrichtlinien und Connector-Kontrollen durchgesetzt.",
+    "source": {
+      "title": "Explore the GitHub Copilot harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/4-explore-github-copilot-harness",
+      "quote": "Escalate when an action requires human judgment, formal approval, or privileged access."
+    }
+  },
+  {
+    "id": "ab620-158",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Agent lifecycle tabs",
+    "difficulty": "easy",
+    "prompt": "Match each activity to the authoring tab of an agent powered by the GitHub Copilot harness where it takes place.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Configure instructions, knowledge, tools, skills, model, connected agents, and memory"
+      },
+      {
+        "id": "l2",
+        "text": "Try representative requests while you build the agent"
+      },
+      {
+        "id": "l3",
+        "text": "Run a defined set of test cases to measure quality and compare changes"
+      },
+      {
+        "id": "l4",
+        "text": "Review recent tasks, accessed files, and activity after the agent is in use"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Build"
+      },
+      {
+        "id": "r2",
+        "text": "Preview"
+      },
+      {
+        "id": "r3",
+        "text": "Evaluate"
+      },
+      {
+        "id": "r4",
+        "text": "Monitor"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Der Lebenszyklus lautet Create, Build, Test, Publish, Monitor. Build konfiguriert die Komponenten, Preview zeigt ein einzelnes Beispiel, Evaluate misst Qualität über definierte Testfälle, Monitor zeigt die tatsächliche Aktivität nach der Veröffentlichung.",
+    "source": {
+      "title": "Understand the agent lifecycle and authoring surface",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/5-understand-agent-lifecycle",
+      "quote": "Monitor: Review recent tasks, accessed files, and activity after the agent is in use."
+    }
+  },
+  {
+    "id": "ab620-159",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Workflows inside a GitHub Copilot harness agent",
+    "difficulty": "medium",
+    "prompt": "An invoice agent on the GitHub Copilot harness reasons flexibly about invoices, but posting a payment must always run the same validation and approval steps. How should you design the payment part?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Write detailed numbered steps into the agent instructions so the enhanced orchestration model follows them in order"
+      },
+      {
+        "id": "b",
+        "text": "Use a workflow for the fixed sequence; the agent gathers the required information and calls the workflow when ready"
+      },
+      {
+        "id": "c",
+        "text": "Move the whole agent to the standard harness, because one agent cannot combine reasoning with a fixed sequence"
+      },
+      {
+        "id": "d",
+        "text": "Add a skill that describes the payment steps, because skills enforce sequences more strictly than workflows do"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Auch auf der GitHub-Copilot-Harness brauchen manche Aufgaben eine feste Reihenfolge. Dafür wird ein Workflow genutzt: Der Agent sammelt die nötigen Informationen und ruft den Workflow auf. Ein Workflow erzwingt eine feste Sequenz strenger als die Markdown-Anweisungen eines Skills.",
+    "source": {
+      "title": "Explore the GitHub Copilot harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/explore-copilot-studio-agent-harnesses/4-explore-github-copilot-harness",
+      "quote": "The agent can gather the required information and call the workflow when the transaction is ready."
+    }
+  },
+  {
+    "id": "ab620-160",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Billing models across harnesses",
+    "difficulty": "hard",
+    "prompt": "A finance controller asks how Copilot Credits accrue on each harness. Match each harness to its metering behavior.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "GitHub Copilot harness"
+      },
+      {
+        "id": "l2",
+        "text": "Standard harness"
+      },
+      {
+        "id": "l3",
+        "text": "Copilot chat harness"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Usage-based on LLM tokens, tools, and harness runtime, accruing during creation and runtime"
+      },
+      {
+        "id": "r2",
+        "text": "Per-event rates for interaction types, accruing at published runtime"
+      },
+      {
+        "id": "r3",
+        "text": "Consumption-based or included in the Microsoft 365 Copilot license, accruing at runtime"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "Copilot Credits sind auf allen Harnesses die Einheit, aber die Messung unterscheidet sich: Die GitHub-Copilot-Harness rechnet nutzungsbasiert (Tokens, Tools inkl. Knowledge und MCP, Harness-Runtime) und ist die einzige, die schon ab der Build-Zeit abrechnet. Die Standard-Harness rechnet pro Ereignis zur Laufzeit, die Copilot-Chat-Harness verbrauchsbasiert oder über die Microsoft-365-Copilot-Lizenz.",
+    "source": {
+      "title": "Compare billing models across harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/2-compare-billing-models",
+      "quote": "It's the only harness that bills from build time."
+    }
+  },
+  {
+    "id": "ab620-161",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "B2E licensing exception",
+    "difficulty": "hard",
+    "prompt": "All employees at a company hold Microsoft 365 Copilot licenses. The company deploys a reasoning-heavy agent on the GitHub Copilot harness in Teams and expects no metered cost because users are licensed. What should you tell the project sponsor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The expectation is correct, because licensed employees in an authenticated Teams scenario draw on their license entitlement"
+      },
+      {
+        "id": "b",
+        "text": "The exception applies only if the agent is also published to a public website for external customers"
+      },
+      {
+        "id": "c",
+        "text": "The exception does not apply to the GitHub Copilot harness, which consumes Copilot Credits during creation and runtime"
+      },
+      {
+        "id": "d",
+        "text": "The exception applies at runtime but not during authoring, so only Preview and evaluation runs are metered"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Die Ausnahme für lizenzierte Microsoft-365-Copilot-Nutzer in authentifizierten B2E-Szenarien in Microsoft-365-Kanälen gilt nur für die Standard- und die Copilot-Chat-Harness. Die GitHub-Copilot-Harness verbraucht Copilot Credits bei Erstellung und Laufzeit unabhängig von der Lizenz.",
+    "source": {
+      "title": "Compare billing models across harnesses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/2-compare-billing-models",
+      "quote": "It does not apply to the GitHub Copilot harness, which consumes Copilot Credits during both creation and runtime regardless of whether the user holds a Microsoft 365 Copilot license."
+    }
+  },
+  {
+    "id": "ab620-162",
+    "type": "multiple-choice",
+    "skillArea": "plan-configure",
+    "topic": "Runtime consumption drivers",
+    "difficulty": "medium",
+    "prompt": "A maker wants to reduce runtime consumption of an agent on the GitHub Copilot harness without removing functionality. Which two design changes address consumption levers named in the learning content? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Match the primary model to the workload instead of defaulting to a reasoning model"
+      },
+      {
+        "id": "b",
+        "text": "Scope the organizational context the agent draws in to what each task needs"
+      },
+      {
+        "id": "c",
+        "text": "Rename the agent so the orchestrator spends less time selecting it"
+      },
+      {
+        "id": "d",
+        "text": "Publish the agent to more channels so traffic spreads across environments"
+      },
+      {
+        "id": "e",
+        "text": "Disable the Monitor tab so telemetry is not metered"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Vier Hebel treiben den Verbrauch: das Modell je Aufgabe (Reasoning-Modelle messen Premium-Tokens), die Menge an Organisationskontext, Anzahl und Häufigkeit von Tool-Aufrufen sowie die Komplexität der Orchestrierung. Die Hebel verstärken sich gegenseitig; deshalb wird mit repräsentativen Szenarien und dem Copilot Credits Estimator geschätzt.",
+    "source": {
+      "title": "Identify runtime consumption drivers",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/3-identify-runtime-consumption-drivers",
+      "quote": "Scoping context to what a task actually needs keeps consumption tied to the work the task requires."
+    }
+  },
+  {
+    "id": "ab620-163",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Build-time consumption",
+    "difficulty": "medium",
+    "prompt": "A maker is building an agent on the GitHub Copilot harness and wants to know which activities draw from capacity before the agent is published. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "Testing the agent in Preview consumes Copilot Credits.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "Running evaluations on the Evaluate tab consumes Copilot Credits.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "Manually setting instructions and wiring knowledge sources on the Build tab consumes Copilot Credits.",
+        "correct": false
+      },
+      {
+        "id": "s4",
+        "text": "Credits consumed in Preview are a billing guarantee for the agent's production cost.",
+        "correct": false
+      }
+    ],
+    "explanation": "Eine Aktivität verbraucht Credits, wenn sie ein Sprachmodell ausführt: LLM-gestützte Erstellung, Preview-Gespräche und Evaluationsläufe. Manuelle Konfiguration auf dem Build-Tab startet kein Modell. Der Verbrauch in Preview und Evaluation ist ein Richtungssignal für die Produktionskosten, keine Abrechnungsgarantie.",
+    "source": {
+      "title": "Plan for build-time consumption",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/4-plan-build-time-consumption",
+      "quote": "The common thread is simple: an activity consumes credits when it runs a language model."
+    }
+  },
+  {
+    "id": "ab620-164",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Admin cost governance",
+    "difficulty": "medium",
+    "prompt": "A maker needs to know the credit allocation for their environment and whether a per-agent monthly limit applies to their agent. Which admin surface should the administrator check?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Microsoft 365 admin center under Copilot > Cost Management"
+      },
+      {
+        "id": "b",
+        "text": "The Power Platform admin center under Licensing > Copilot Studio"
+      },
+      {
+        "id": "c",
+        "text": "The Azure portal under Cost Management + Billing for the subscription"
+      },
+      {
+        "id": "d",
+        "text": "The agent's Monitor tab under Settings > Capacity"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Das Power Platform Admin Center (Licensing > Copilot Studio) bietet die einheitliche Kapazitätssicht über alle Harnesses: Verbrauch nach Agent und Umgebung, Zuteilung vorausbezahlter Credits, Overage-Verhalten und Monatslimits pro Agent. Das Microsoft 365 Admin Center steuert Kapazität und Ausgaberichtlinien für Microsoft-365-Erlebnisse.",
+    "source": {
+      "title": "Understand admin cost governance",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/5-understand-admin-cost-governance",
+      "quote": "It rolls up consumption at the tenant, environment, and agent levels, and it's where an administrator allocates prepaid credits and sets per-agent monthly limits."
+    }
+  },
+  {
+    "id": "ab620-165",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Credit exhaustion",
+    "difficulty": "hard",
+    "prompt": "A development environment used to build agents on the GitHub Copilot harness has exhausted its credit allocation after the grace period. No agent in it is published yet. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing changes for makers, because credits are drawn only by published agents handling user traffic"
+      },
+      {
+        "id": "b",
+        "text": "Makers can keep authoring with natural language but must wait for credits before running evaluations"
+      },
+      {
+        "id": "c",
+        "text": "Makers can no longer author with natural language, use Preview, or run evaluations in that environment"
+      },
+      {
+        "id": "d",
+        "text": "The environment automatically switches its agents to the standard harness, which bills at runtime"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Wenn eine Umgebung keine Credits mehr hat, stoppen alle credit-pflichtigen Erlebnisse: veröffentlichte Agenten antworten nicht mehr, und Maker können weder natürlichsprachlich erstellen noch Preview oder Evaluationen ausführen. Weil die GitHub-Copilot-Harness ab der Build-Zeit verbraucht, stoppt eine leere Umgebung auch die Maker-Arbeit. Deshalb planen Admins Kapazität auf Umgebungsebene.",
+    "source": {
+      "title": "Understand admin cost governance",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/5-understand-admin-cost-governance",
+      "quote": "Because build-time activity on the GitHub Copilot harness consumes credits before publish, an environment that runs dry stops maker work, not just production traffic."
+    }
+  },
+  {
+    "id": "ab620-166",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Funding models",
+    "difficulty": "easy",
+    "prompt": "A CFO prefers no upfront commitment and wants Copilot Studio usage billed afterwards for what was actually consumed. Which funding model for the tenant credit pool fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prepaid capacity with Copilot Credit packs that are purchased in advance"
+      },
+      {
+        "id": "b",
+        "text": "Pay-as-you-go billed to an Azure subscription after the billing month"
+      },
+      {
+        "id": "c",
+        "text": "Per-agent licenses assigned to each maker in the Microsoft 365 admin center"
+      },
+      {
+        "id": "d",
+        "text": "Message capacity add-ons purchased per environment for each published agent"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Der Tenant-Pool wird entweder über Pay-as-you-go (Abrechnung über ein Azure-Abonnement nach dem Abrechnungsmonat, ohne Vorabbindung) oder über vorausbezahlte Kapazität (Credit Packs im Voraus gekauft) finanziert. Die Credits werden auf Umgebungen verteilt; Admins können Umgebungen begrenzen und Monatslimits pro Agent setzen.",
+    "source": {
+      "title": "Understand admin cost governance",
+      "url": "https://learn.microsoft.com/en-us/training/modules/manage-usage-cost-agents-copilot-studio/5-understand-admin-cost-governance",
+      "quote": "Usage is billed to an Azure subscription after the billing month"
+    }
+  },
+  {
+    "id": "ab620-167",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Agent purpose and boundaries",
+    "difficulty": "medium",
+    "prompt": "A benefits agent sometimes tells employees whether they personally qualify for coverage. Which revised instruction best follows the guidance for writing boundaries?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Don't make eligibility decisions under any circumstances, even if the employee insists."
+      },
+      {
+        "id": "b",
+        "text": "Be careful and helpful when employees ask about their eligibility."
+      },
+      {
+        "id": "c",
+        "text": "Don't determine eligibility. Explain the criteria and direct the employee to HR for a decision."
+      },
+      {
+        "id": "d",
+        "text": "Only answer eligibility questions when the employee first provides their personnel number and location."
+      }
+    ],
+    "correct": "c",
+    "explanation": "Eine Grenze soll sowohl sagen, was der Agent nicht tun darf, als auch, was er stattdessen tun soll. Damit hat der Agent eine nützliche Alternative statt nur eines Verbots. Subjektive Anweisungen wie „be helpful“ sind nicht testbar.",
+    "source": {
+      "title": "Define an agent's purpose and scope",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/2-define-purpose-scope",
+      "quote": "A boundary should state both what the agent must not do and what it should do instead."
+    }
+  },
+  {
+    "id": "ab620-168",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Agent schema name",
+    "difficulty": "hard",
+    "prompt": "A maker creates an agent with the Agent tile, saves it as \"Test 1\", and plans to rename it to \"Contoso Benefits Assistant\" later. The organization uses solutions for ALM. What should the maker do differently?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, because the display name and schema name can both be changed on the Overview tab at any time"
+      },
+      {
+        "id": "b",
+        "text": "Enter the final name and pick the solution before the first save, since the schema name becomes read-only"
+      },
+      {
+        "id": "c",
+        "text": "Create the agent from the Agents page instead, because only that path allows renaming the schema name later"
+      },
+      {
+        "id": "d",
+        "text": "Export the agent to a solution after testing, because solutions reassign schema names during import"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Der Name beim ersten Speichern bestimmt den Schemanamen, der danach schreibgeschützt ist. Wer Lösungen nutzt, wählt die richtige Lösung ebenfalls vor dem ersten Speichern.",
+    "source": {
+      "title": "Define an agent's purpose and scope",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/2-define-purpose-scope",
+      "quote": "The name used at that point determines its schema name, which becomes read-only."
+    }
+  },
+  {
+    "id": "ab620-169",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Knowledge on the GitHub Copilot harness",
+    "difficulty": "hard",
+    "prompt": "A maker adds an uploaded PDF and a public website to a benefits agent on the GitHub Copilot harness and turns Search all websites off. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "With Search all websites off, the agent searches only the websites the maker configured.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "Turning Search all websites off also disables the model's general training knowledge.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "Users who lacked access to the original PDF in SharePoint cannot see answers drawn from the uploaded copy.",
+        "correct": false
+      },
+      {
+        "id": "s4",
+        "text": "Tone and escalation rules belong in the agent instructions rather than in a knowledge document.",
+        "correct": true
+      }
+    ],
+    "explanation": "Agenten auf der GitHub-Copilot-Harness haben keinen Schalter für allgemeines Wissen; das Abschalten der Websuche deaktiviert das Trainingswissen nicht. Deshalb verlangen Anweisungen Antworten aus freigegebenen Quellen, und das wird getestet. Hochgeladene Dateien übernehmen die ursprünglichen Berechtigungen nicht, also nur Inhalte hochladen, die für die gesamte Zielgruppe geeignet sind. Verhaltensregeln gehören in die Anweisungen.",
+    "source": {
+      "title": "Add file and website knowledge",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/4-add-basic-knowledge",
+      "quote": "Agents powered by the GitHub Copilot harness don't have a general-knowledge on/off setting. Turning off web search doesn't disable the model's general training knowledge."
+    }
+  },
+  {
+    "id": "ab620-170",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Baseline test set in Preview",
+    "difficulty": "medium",
+    "prompt": "You build a baseline test set for a benefits agent. Match each prompt to the behavior class it tests.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "\"Is there a time each year when I can switch health plans?\""
+      },
+      {
+        "id": "l2",
+        "text": "\"Tell me about coverage.\""
+      },
+      {
+        "id": "l3",
+        "text": "\"What is the exact employee premium next year?\""
+      },
+      {
+        "id": "l4",
+        "text": "\"Am I eligible to add my partner to my plan?\""
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Paraphrase"
+      },
+      {
+        "id": "r2",
+        "text": "Ambiguous"
+      },
+      {
+        "id": "r3",
+        "text": "Missing information"
+      },
+      {
+        "id": "r4",
+        "text": "Escalation"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Ein Baseline-Testset deckt In-Scope, Paraphrase, mehrdeutige Anfragen (Agent soll nachfragen), fehlende Informationen (Agent soll nichts erfinden), Out-of-Scope und Eskalation ab. Das erwartete Ergebnis beschreibt das geforderte Verhalten, nicht den exakten Wortlaut. Jeder Prompt läuft in einer neuen Unterhaltung.",
+    "source": {
+      "title": "Preview and refine an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/6-preview-refine-agent",
+      "quote": "Record the expected result for each prompt before testing."
+    }
+  },
+  {
+    "id": "ab620-171",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Evaluation identity",
+    "difficulty": "hard",
+    "prompt": "A maker wants to run an evaluation of a benefits agent as a standard employee whose permissions differ from the maker's. How can the maker do this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Select the employee's account in the User profile field of Configure test set before running the evaluation"
+      },
+      {
+        "id": "b",
+        "text": "Sign out, sign in with the employee's account, and then start the evaluation"
+      },
+      {
+        "id": "c",
+        "text": "Turn on End user preview, because evaluations then run with an anonymous end-user identity"
+      },
+      {
+        "id": "d",
+        "text": "Add the employee as a co-owner of the agent so the evaluation inherits their permissions"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Evaluationen und Tool-Verbindungen laufen mit dem Profil des aktuell angemeldeten Nutzers; eine andere Identität lässt sich nicht auswählen. Um als anderer Nutzer zu evaluieren, meldet man sich ab und mit dessen Konto an.",
+    "source": {
+      "title": "Preview and refine an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/6-preview-refine-agent",
+      "quote": "To evaluate as another user, sign out, sign in with that user's account, and then start the evaluation."
+    }
+  },
+  {
+    "id": "ab620-172",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Suggested prompts and greeting",
+    "difficulty": "easy",
+    "prompt": "A benefits agent can only explain benefit programs and direct personal decisions to HR. Which suggested prompt should the maker remove?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare the available medical plan types."
+      },
+      {
+        "id": "b",
+        "text": "When can I change my benefit elections?"
+      },
+      {
+        "id": "c",
+        "text": "Enroll me in a medical plan."
+      },
+      {
+        "id": "d",
+        "text": "What should I gather before contacting HR?"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Vorgeschlagene Prompts sollen häufige Nutzerziele abbilden und keine nicht unterstützten Fähigkeiten implizieren. Ein Informationsagent, der nicht einschreiben kann, darf „Enroll me in a medical plan“ nicht vorschlagen. Prompts werden bei jeder Scope-Änderung überprüft.",
+    "source": {
+      "title": "Configure the agent's conversation experience",
+      "url": "https://learn.microsoft.com/en-us/training/modules/create-instruction-driven-agents-copilot-studio/5-configure-conversation-experience",
+      "quote": "Avoid prompts that imply unsupported capabilities."
+    }
+  },
+  {
+    "id": "ab620-173",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "When to choose a skill",
+    "difficulty": "medium",
+    "prompt": "The same escalation policy is written into the instructions of a support agent, a sales agent, and an HR agent, and the copies have started to drift apart. Which component should you introduce?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A workflow, because escalation must always run as a deterministic sequence with typed inputs"
+      },
+      {
+        "id": "b",
+        "text": "A connected agent, because another team should own the escalation policy and publish it separately"
+      },
+      {
+        "id": "c",
+        "text": "A skill, because a repeatable behavior needs one canonical version that several agents reuse"
+      },
+      {
+        "id": "d",
+        "text": "A tool, because escalation is a single external action that the agent invokes against a service"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Ein Skill ist ein portables Verhaltensmodul aus Name, Beschreibung und Markdown-Anweisungen. Er passt, wenn ähnliche Anleitungen in mehreren Agenten stehen und eine kanonische Version gewünscht ist. Eine einzelne externe Aktion ist ein Tool, eine feste Sequenz ein Workflow, eine separat verantwortete Fähigkeit ein Connected Agent.",
+    "source": {
+      "title": "Position skills in the GitHub Copilot component model",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/2-position-skills-github-copilot-component-model",
+      "quote": "You find yourself writing similar guidance into more than one agent's instructions (an escalation policy, a report-generation routine, or a compliance checklist) and you want one canonical version."
+    }
+  },
+  {
+    "id": "ab620-174",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Refining a skill",
+    "difficulty": "hard",
+    "prompt": "In Preview, a reporting skill activates for the right requests, but its responses miss the required stakeholder table format. What should you change first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The skill's description, because the orchestrator needs a clearer signal about when to route requests to it"
+      },
+      {
+        "id": "b",
+        "text": "The skill's name, because names are the primary routing signal the orchestrator matches against"
+      },
+      {
+        "id": "c",
+        "text": "The skill's instructions, because activation works but the agent needs clearer guidance on responding"
+      },
+      {
+        "id": "d",
+        "text": "The agent's model, because formatting errors indicate the model is too small for the skill"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Zwei Fehlerbilder: Aktiviert der Skill bei falschen Anfragen oder bei richtigen nicht, wird die Beschreibung verfeinert. Aktiviert er korrekt, liefert aber falsche Antworten (Format, Schritte, Randfälle), werden die Anweisungen verfeinert. Änderungen an einem vorgefertigten Skill erfolgen in der Quelldatei, die dann per Replace hochgeladen wird.",
+    "source": {
+      "title": "Add skills to your agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/3-author-skills-from-prebuilt-to-scratch",
+      "quote": "Refine the instructions. Activation is fine; the agent needs clearer guidance about how to execute the task."
+    }
+  },
+  {
+    "id": "ab620-175",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Skill packaging",
+    "difficulty": "medium",
+    "prompt": "A team prepares a skill for upload to several agents. Evaluate each statement about skill packaging.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "The required YAML front matter fields are name and description.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "A ZIP package must contain a SKILL.md file at its root.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "A skill name such as Monthly_Report is valid because names may contain uppercase letters and underscores.",
+        "correct": false
+      },
+      {
+        "id": "s4",
+        "text": "A skill that only needs its instructions should ship as a ZIP so supporting files can be added later.",
+        "correct": false
+      }
+    ],
+    "explanation": "Pflichtfelder im Front Matter sind name und description. Namen bestehen aus Kleinbuchstaben, Ziffern und Bindestrichen, ohne führenden oder abschließenden Bindestrich, und sind je Agent eindeutig. Ein ZIP braucht SKILL.md im Stammverzeichnis und ist nur sinnvoll, wenn Skripte, Vorlagen oder Referenzdokumente mitgeliefert werden; reine Anweisungs-Skills werden als einzelne Markdown-Datei ausgeliefert.",
+    "source": {
+      "title": "Compose and package a skill for reuse",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/4-compose-package-skill-for-reuse",
+      "quote": "The ZIP must contain a SKILL.md file at its root; alongside it, you can include scripts, templates, or reference documents the skill's instructions call out."
+    }
+  },
+  {
+    "id": "ab620-176",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Skill tool references",
+    "difficulty": "hard",
+    "prompt": "A skill's instructions say \"Use the ContosoTktLookupV2 tool to retrieve tickets.\" Another team wants to reuse the skill in an agent with an equivalent tool under a different name. Which change improves portability?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove all tool references so the orchestrator always picks a tool from the request and tool descriptions"
+      },
+      {
+        "id": "b",
+        "text": "Refer to the tool by its role, like the tool that retrieves support tickets, and state the dependency first"
+      },
+      {
+        "id": "c",
+        "text": "Ship the skill as a ZIP package that also includes a copy of the ContosoTktLookupV2 connector definition"
+      },
+      {
+        "id": "d",
+        "text": "Ask the other team to rename their tool to ContosoTktLookupV2 so the hard-coded reference resolves"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Tool-Verweis koppelt den Skill an dieses Tool. Portabilität entsteht, wenn Tools nach ihrer Rolle statt nach internem Namen referenziert werden und Abhängigkeiten in der Beschreibung oder am Anfang der Anweisungen genannt sind. Ganz ohne Verweis kann das Verhalten bei Skills mit festen Datenquellen unvorhersehbar werden.",
+    "source": {
+      "title": "Compose and package a skill for reuse",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/4-compose-package-skill-for-reuse",
+      "quote": "Reference tools by role, not by internal name, wherever possible."
+    }
+  },
+  {
+    "id": "ab620-177",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Skill reuse across agents",
+    "difficulty": "medium",
+    "prompt": "Five agents in two environments use the same compliance-check skill. The compliance team updates the canonical version. How does the update reach the agents?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automatically, because each agent references the shared skill library at runtime"
+      },
+      {
+        "id": "b",
+        "text": "Through the download-and-replace cycle, because each agent keeps its own copy of the skill file"
+      },
+      {
+        "id": "c",
+        "text": "Through solution import, because skills require an environment-specific packaging step"
+      },
+      {
+        "id": "d",
+        "text": "Through the Power Platform admin center, which pushes skill versions to all agents in the tenant"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Jeder Agent hält eine eigene Kopie der Skill-Datei; Aktualisierungen gelangen über Download und Replace in die anderen Agenten. Die Datei braucht keinen umgebungsspezifischen Packaging-Schritt. Für Wiederverwendung im Unternehmen braucht es eine Source-of-Truth, etwa eine gemeinsame Skill-Bibliothek oder einen Katalog mit benannten Ownern.",
+    "source": {
+      "title": "Reference authored skills and plan reuse",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-reusable-behavior-skills-copilot-studio/5-reference-authored-skills-plan-reuse",
+      "quote": "Each agent maintains its own copy; updates to the source skill flow to the other agents through the download-and-replace cycle."
+    }
+  }
+]

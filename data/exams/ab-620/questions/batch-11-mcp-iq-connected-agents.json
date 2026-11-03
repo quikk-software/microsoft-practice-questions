@@ -1,0 +1,725 @@
+[
+  {
+    "id": "ab620-206",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "MCP server vs. connector vs. workflow",
+    "difficulty": "medium",
+    "prompt": "A customer-service agent on the GitHub Copilot harness needs customer records and loan application status from two internal systems. No prebuilt connector covers them, and a platform team already exposes both through one MCP server. Which tool type fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A connector, because connectors are always the first choice for any line-of-business system"
+      },
+      {
+        "id": "b",
+        "text": "An MCP server, because the internal systems are already exposed through the MCP standard"
+      },
+      {
+        "id": "c",
+        "text": "A workflow, because loan status lookups are multistep, deterministic processes"
+      },
+      {
+        "id": "d",
+        "text": "A knowledge source, because customer records are reference content that rarely changes"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein MCP-Server passt, wenn der Agent Daten oder Aktionen aus einem eigenen Dienst, einer Datenbank oder einer internen API braucht, kein vorgefertigter Connector existiert und ein MCP-Server die Fähigkeiten bereits bereitstellt (oder erstellt werden kann). Auf der GitHub-Copilot-Harness sind MCP-Tools und Workflows derzeit die beiden Arten eigener Tools.",
+    "source": {
+      "title": "Decide when to use an MCP server",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/2-decide-when-use-mcp-server",
+      "quote": "An MCP server already exposes the service's capabilities, or your organization can create one."
+    }
+  },
+  {
+    "id": "ab620-207",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Who controls MCP tool selection",
+    "difficulty": "medium",
+    "prompt": "You connect an agent to a platform team's MCP server. Match each element to who controls it.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Names and descriptions of the server's tools"
+      },
+      {
+        "id": "l2",
+        "text": "Server name and server description on the Add MCP server page"
+      },
+      {
+        "id": "l3",
+        "text": "Whether each individual tool is turned on"
+      },
+      {
+        "id": "l4",
+        "text": "Guidance on when the agent looks up a loan application"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "The server's owner"
+      },
+      {
+        "id": "r2",
+        "text": "You, on the server entry"
+      },
+      {
+        "id": "r3",
+        "text": "You, with the tool toggles"
+      },
+      {
+        "id": "r4",
+        "text": "You, in the agent instructions"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Tool-Namen und -Beschreibungen schreibt der Server-Owner; unklare Beschreibungen meldet man an ihn zurück. Der Maker steuert Server-Name und -Beschreibung, die Tool-Schalter und die Agent-Anweisungen.",
+    "source": {
+      "title": "Decide when to use an MCP server",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/2-decide-when-use-mcp-server",
+      "quote": "For an MCP tool, the server's owner writes the tool name and description that the orchestrator relies on."
+    }
+  },
+  {
+    "id": "ab620-208",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Refreshing an MCP server",
+    "difficulty": "hard",
+    "prompt": "The platform team adds a new tool to its MCP server for an unrelated system. Your customer-service agent should not use it. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, because new tools on an existing server are disabled by default until the maker enables them"
+      },
+      {
+        "id": "b",
+        "text": "Edit the server entry to refresh the tool list, then make sure the new tool is turned off"
+      },
+      {
+        "id": "c",
+        "text": "Remove the server from the agent, because removing it deletes the new tool on the server"
+      },
+      {
+        "id": "d",
+        "text": "Ask the platform team to rename the tool so the orchestrator won't select it"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ändern sich URL, Authentifizierung oder Tools eines Servers, wird der Server-Eintrag im Tools-Dialog bearbeitet; das aktualisiert die Verbindung und liest die Tool-Liste neu ein. Danach Schalter prüfen, damit nur benötigte Tools aktiv sind. Entfernen löst nur die Zuordnung zum Agenten und löscht nicht den Server.",
+    "source": {
+      "title": "Choose which MCP tools the agent uses",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/4-choose-mcp-tools-agent-uses",
+      "quote": "You edit the server entry to refresh the tool list, and then make sure that the new tool is turned off for the customer-service agent."
+    }
+  },
+  {
+    "id": "ab620-209",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Troubleshooting MCP tool calls",
+    "difficulty": "hard",
+    "prompt": "Match each MCP symptom to what you should check first.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "An error node shows an authentication failure"
+      },
+      {
+        "id": "l2",
+        "text": "An error node shows a timeout for a long-running tool call"
+      },
+      {
+        "id": "l3",
+        "text": "Expected tools don't appear after selecting Add"
+      },
+      {
+        "id": "l4",
+        "text": "A tool the owner changed is missing or out of date"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Whether the server's credentials are current"
+      },
+      {
+        "id": "r2",
+        "text": "Whether the MCP server is available"
+      },
+      {
+        "id": "r3",
+        "text": "Whether Copilot Studio can reach the server URL"
+      },
+      {
+        "id": "r4",
+        "text": "Edit the server entry to refresh the tool list"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Die Symptomtabelle verbindet Activity-Trace- und Tool-Listen-Beobachtungen mit Prüfungen: Anmeldedaten aktualisieren, Serververfügbarkeit mit dem Owner klären, Erreichbarkeit der URL und Anmeldedaten prüfen, Server-Eintrag bearbeiten, um Tools neu einzulesen. Wird ein aktives Tool nicht aufgerufen, werden Server-Name, -Beschreibung oder Anweisungen geschärft.",
+    "source": {
+      "title": "Test and troubleshoot MCP tool calls",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-mcp-servers-github-copilot/5-test-troubleshoot-mcp-tool-calls",
+      "quote": "Confirm that Copilot Studio can reach the server URL and that the credentials are current."
+    }
+  },
+  {
+    "id": "ab620-210",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Knowledge source vs. Microsoft IQ",
+    "difficulty": "medium",
+    "prompt": "A sales operations agent needs pricing policy answers. The policy team maintains a tuned knowledge base in Microsoft Foundry. You also have a few product sheets you write and update yourself. How should you ground the agent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Upload the Foundry content and product sheets as files so you control retrieval for both"
+      },
+      {
+        "id": "b",
+        "text": "Use Foundry IQ for pricing policy and upload your product sheets as a file knowledge source"
+      },
+      {
+        "id": "c",
+        "text": "Use Work IQ for both, because it reads all content a user can access across Microsoft 365 apps"
+      },
+      {
+        "id": "d",
+        "text": "Use Fabric IQ for pricing policy and Foundry IQ for the product sheets"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Die Wahl zwischen Wissensquelle und Microsoft IQ hängt davon ab, wer das Retrieval gestaltet: Bei einer Wissensquelle wählt der Maker die Inhalte in Copilot Studio, bei einer IQ-Fähigkeit nutzt der Agent ein Setup, das ein anderes Team pflegt. Eigene Produktblätter, die kein anderes Team verwaltet, passen besser als hochgeladene Dateien.",
+    "source": {
+      "title": "Choose a Microsoft IQ capability for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/2-choose-iq-capability-agent",
+      "quote": "The choice between a knowledge source and a Microsoft IQ capability comes down to who shapes the retrieval."
+    }
+  },
+  {
+    "id": "ab620-211",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Foundry IQ authentication",
+    "difficulty": "hard",
+    "prompt": "Your organization grants access to a Foundry IQ knowledge base through each user's Microsoft Entra identity and wants no keys or secrets stored in the connection. Which authentication type should you choose, and what do you enter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "API key, entering the Foundry IQ Search Service endpoint and the key"
+      },
+      {
+        "id": "b",
+        "text": "Service principal, entering the endpoint, tenant ID, client ID, and client secret"
+      },
+      {
+        "id": "c",
+        "text": "Microsoft Entra ID Integrated, entering only the Foundry IQ Search Service endpoint"
+      },
+      {
+        "id": "d",
+        "text": "Client Certificate Auth, entering the endpoint, IDs, certificate secret, and password"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Jede Foundry-IQ-Verbindung braucht den Search-Service-Endpunkt. API key ergänzt den Schlüssel, Client Certificate Auth Tenant-ID, Client-ID, Zertifikatsgeheimnis und Passwort, Service Principal Tenant-ID, Client-ID und Secret. Microsoft Entra ID Integrated braucht nur den Endpunkt. Pro Agent ist eine Foundry-IQ-Verbindung möglich.",
+    "source": {
+      "title": "Connect an agent to a Foundry IQ knowledge base",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/3-connect-foundry-iq-knowledge-base",
+      "quote": "Choose the type that matches how your organization grants access to the knowledge base, and have its values ready before you start."
+    }
+  },
+  {
+    "id": "ab620-212",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Tuning Foundry IQ retrieval",
+    "difficulty": "hard",
+    "prompt": "The activity trace shows a Foundry IQ retrieval step for a discount question, but the returned items are not the policy passages you expect. Where should the fix happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In Copilot Studio, by adding the same documents again as a SharePoint knowledge source"
+      },
+      {
+        "id": "b",
+        "text": "In Copilot Studio, by changing the Foundry IQ connection's authentication type"
+      },
+      {
+        "id": "c",
+        "text": "In Microsoft Foundry, where the owner tunes the knowledge base's retrieval or ranking"
+      },
+      {
+        "id": "d",
+        "text": "In the Power Platform admin center, by raising the environment's credit allocation"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Fehlt der Foundry-IQ-Schritt im Trace, liegt es an Auswahl, Scope oder Beschreibung. Zeigt der Trace den Schritt, aber unerwartete Ergebnisse, muss die Wissensbasis selbst in Microsoft Foundry mit ihrem Owner getunt werden. Das Entfernen der Verbindung ändert die Wissensbasis in Foundry nicht.",
+    "source": {
+      "title": "Connect an agent to a Foundry IQ knowledge base",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/3-connect-foundry-iq-knowledge-base",
+      "quote": "That tuning happens in Microsoft Foundry, not in Copilot Studio."
+    }
+  },
+  {
+    "id": "ab620-213",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Separating Fabric IQ and Foundry IQ",
+    "difficulty": "medium",
+    "prompt": "A sales agent has a Foundry IQ tool for pricing policy and a Fabric IQ tool for sales performance. \"How much discount did sellers give last quarter?\" is routed to the policy tool. What fixes the routing most directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove the Foundry IQ tool, because two IQ tools cannot coexist on one agent"
+      },
+      {
+        "id": "b",
+        "text": "Say in each description which questions the tool doesn't handle, so the boundary is clear"
+      },
+      {
+        "id": "c",
+        "text": "Turn on End user preview so orchestration uses the end-user routing rules"
+      },
+      {
+        "id": "d",
+        "text": "Move the semantic model into the Foundry knowledge base so a single tool answers both kinds"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Analytische und Richtlinienfragen teilen Vokabular. Wenn beide Beschreibungen nennen, welche Fragen sie nicht behandeln (z. B. „Don't use for questions about pricing or discount policy“), hat die Orchestrierung eine klare Grundlage für die Wahl.",
+    "source": {
+      "title": "Connect an agent to Fabric IQ business data",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/4-connect-fabric-iq-business-data",
+      "quote": "When both descriptions state which questions they don't handle, orchestration has a clearer basis for choosing between the two tools."
+    }
+  },
+  {
+    "id": "ab620-214",
+    "type": "yes-no",
+    "skillArea": "integrate-extend",
+    "topic": "Work IQ readiness",
+    "difficulty": "hard",
+    "prompt": "A team wants to add Work IQ to a sales agent on the GitHub Copilot harness so sellers can summarize recent customer meetings and email. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "A Global Administrator must complete a one-time Work IQ setup for the tenant.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "The tenant needs a usage-based billing plan in Copilot Studio, because Work IQ uses Copilot Credits.",
+        "correct": true
+      },
+      {
+        "id": "s3",
+        "text": "The workload-specific Mail and Calendar tools are a new label for Work IQ and can be used instead.",
+        "correct": false
+      },
+      {
+        "id": "s4",
+        "text": "Summarizing meetings and email requires an administrator to turn on write operations first.",
+        "correct": false
+      }
+    ],
+    "explanation": "Work IQ braucht die einmalige Tenant-Einrichtung durch einen Global Administrator, einen nutzungsbasierten Abrechnungsplan mit Azure-Abonnement und eine eigene Ausgaberichtlinie. Mail, Calendar und Co. gehören zur Legacy-Erfahrung auf der Standard-Harness mit anderer Abrechnung. Work IQ ist standardmäßig nur lesend; Lesen von Meetings und Mails funktioniert ohne Schreibfreigabe.",
+    "source": {
+      "title": "Connect an agent to Work IQ for Microsoft 365 context",
+      "url": "https://learn.microsoft.com/en-us/training/modules/connect-agents-microsoft-iq-github-copilot/5-connect-work-iq-microsoft-365-context",
+      "quote": "They aren't a new label for Work IQ."
+    }
+  },
+  {
+    "id": "ab620-215",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "When to split into multiple agents",
+    "difficulty": "medium",
+    "prompt": "One support agent covers billing, technical support, and account management. A different team owns each area, and their updates keep colliding. What does the learning content suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep one agent, because routing problems are always fixed by rewriting descriptions"
+      },
+      {
+        "id": "b",
+        "text": "Split along team ownership, which is a structural boundary for separate agents"
+      },
+      {
+        "id": "c",
+        "text": "Split into one agent per tool, because each tool should have its own orchestration context"
+      },
+      {
+        "id": "d",
+        "text": "Move all three areas into one workflow so that a single team can control the path"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Mit einem Agenten starten und erst teilen, wenn eine strukturelle Grenze vorliegt: Team-Ownership, getrennte große Domänen oder Wiederverwendung durch mehrere Primäragenten. Ein Signal allein kann genügen. Vorher kleinste Änderungen versuchen (Beschreibungen, Anweisungen, zusätzliches Tool oder Wissen).",
+    "source": {
+      "title": "Decide when to use multiple agents",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
+      "quote": "Team ownership gives Fabrikam a clear boundary to split along."
+    }
+  },
+  {
+    "id": "ab620-216",
+    "type": "yes-no",
+    "skillArea": "integrate-extend",
+    "topic": "Multi-agent signals by harness",
+    "difficulty": "hard",
+    "prompt": "An architect reviews multi-agent guidance for both harnesses. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "On the standard harness, routing precision can start to degrade beyond about 30 to 40 choices of action.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "On the GitHub Copilot harness, a capability kept inside the primary agent is modeled as a child agent.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "Each delegated agent adds an orchestration hop that can increase latency.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "Before splitting, try the smallest change, such as making descriptions more distinct.",
+        "correct": true
+      }
+    ],
+    "explanation": "Auf der Standard-Harness gelten zusätzlich eigene Konfiguration, eigener Lebenszyklus und Routing-Genauigkeit (Faustregel 30–40 Aktionen). Fähigkeiten im Agenten werden auf der Standard-Harness als Child Agent, auf der GitHub-Copilot-Harness als Anweisungen, Skill oder Tool abgebildet. Jeder delegierte Agent kostet einen Orchestrierungs-Hop und vergrößert Test- und Governance-Aufwand.",
+    "source": {
+      "title": "Decide when to use multiple agents",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/2-understand-multi-agent-architectures",
+      "quote": "On the GitHub Copilot harness, you keep the capability in the agent as instructions, a skill, or a tool."
+    }
+  },
+  {
+    "id": "ab620-217",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Coordination pattern choice",
+    "difficulty": "medium",
+    "prompt": "A quarterly vendor contract review must validate each contract against several policy agents in a defined order and then route it to a legal reviewer before sign-off. Which coordination pattern fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Orchestrator/subagent, because the primary agent should decide the order at runtime"
+      },
+      {
+        "id": "b",
+        "text": "Workflow-oriented, because the path is known and needs strict ordering and auditability"
+      },
+      {
+        "id": "c",
+        "text": "A single agent with a long instruction set listing the review steps in order"
+      },
+      {
+        "id": "d",
+        "text": "Orchestrator/subagent with overlapping descriptions so every agent reviews the contract"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Entscheidend ist, wie viel vom Prozesspfad vor der Laufzeit bekannt ist. Beim Workflow-orientierten Muster ruft eine Workflow-Engine Agenten in einer festen Reihenfolge auf, mit Vor- und Nachbedingungen und Freigabe-Gates. Das Orchestrator/Subagent-Muster passt zu offenen Anwendungsfällen und ist falsch bei strikter Reihenfolge, starken Abhängigkeiten oder konstanter Erfolgsrate.",
+    "source": {
+      "title": "Choose a coordination pattern",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-select-multi-agent-orchestration-pattern",
+      "quote": "Use the workflow-oriented pattern when your process requires strict ordering, enforces business rules such as an approval chain, or needs auditability."
+    }
+  },
+  {
+    "id": "ab620-218",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Delegation options by harness",
+    "difficulty": "hard",
+    "prompt": "Match each delegation option to its current availability on the GitHub Copilot harness.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Connected Copilot Studio agent"
+      },
+      {
+        "id": "l2",
+        "text": "Microsoft Foundry agent"
+      },
+      {
+        "id": "l3",
+        "text": "Agent2Agent (A2A) protocol agent"
+      },
+      {
+        "id": "l4",
+        "text": "Agent called from an automation step"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Available, currently the only connection type"
+      },
+      {
+        "id": "r2",
+        "text": "Not currently; preview on the standard harness"
+      },
+      {
+        "id": "r3",
+        "text": "Not currently; available on the standard harness"
+      },
+      {
+        "id": "r4",
+        "text": "Through the agent node of a Copilot Studio workflow"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Auf der GitHub-Copilot-Harness ist der Connected Copilot Studio Agent derzeit die einzige Verbindungsart. Foundry-, Fabric- und Agents-SDK-Agenten sind auf der Standard-Harness Preview, A2A ist dort verfügbar. Aus Automatisierung ruft ein Copilot-Studio-Workflow den Agenten über den Agent-Knoten auf; der Power-Automate-Connector unterstützt GitHub-Copilot-Harness-Agenten nicht.",
+    "source": {
+      "title": "Identify implementation options by harness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-design-agent-organization",
+      "quote": "The Microsoft Copilot Studio connector in Power Automate doesn't support GitHub Copilot harness agents."
+    }
+  },
+  {
+    "id": "ab620-219",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Governing multi-agent solutions",
+    "difficulty": "medium",
+    "prompt": "A primary agent hands tasks to three connected agents, one of which can change customer contracts. Which governance practice from the learning content applies regardless of the coordination pattern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pass the full conversation history to every agent so each one has the maximum available context"
+      },
+      {
+        "id": "b",
+        "text": "Apply least privilege, pass only needed context, and require approval for high-impact actions"
+      },
+      {
+        "id": "c",
+        "text": "Give all connected agents the same service identity to simplify auditing"
+      },
+      {
+        "id": "d",
+        "text": "Disable traceability across agents to reduce latency at each handoff"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Agenten hinzuzufügen ist auch eine Governance-Entscheidung: Least Privilege für jeden Agenten und Tool-Aufruf, nur benötigten Kontext weitergeben, menschliche Freigabe für folgenreiche agentenübergreifende Aktionen sowie Auditierbarkeit und End-to-End-Nachverfolgbarkeit.",
+    "source": {
+      "title": "Choose a coordination pattern",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-multi-agent-solutions-copilot-studio/3-select-multi-agent-orchestration-pattern",
+      "quote": "Apply least privilege to every agent and tool call, pass only the context the receiving agent needs, and require human approval for high-impact cross-agent actions."
+    }
+  },
+  {
+    "id": "ab620-220",
+    "type": "multiple-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Connected agent requirements",
+    "difficulty": "medium",
+    "prompt": "You can't add the HR team's benefits agent as a connected agent to your GitHub Copilot harness help agent. Which two conditions must the benefits agent meet? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is powered by the GitHub Copilot harness"
+      },
+      {
+        "id": "b",
+        "text": "Allow other agents to connect is on and the agent is published after that change"
+      },
+      {
+        "id": "c",
+        "text": "It is published to a public website channel without authentication"
+      },
+      {
+        "id": "d",
+        "text": "It uses classic orchestration so routing is deterministic"
+      },
+      {
+        "id": "e",
+        "text": "It is in a different environment to isolate HR data"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Primär- und Zielagent laufen auf der GitHub-Copilot-Harness, liegen in derselben Umgebung, der Zielagent ist veröffentlicht mit aktivierter Einstellung „Allow other agents to connect“ (wirksam nach Speichern und Veröffentlichen), und der Maker besitzt ihn oder er ist mit ihm geteilt.",
+    "source": {
+      "title": "Prepare an agent for other agents to connect",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/2-prepare-agent-connection",
+      "quote": "An agent built on the standard harness doesn't meet this requirement, even if it's published and shared with you."
+    }
+  },
+  {
+    "id": "ab620-221",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Sharing a connected agent",
+    "difficulty": "hard",
+    "prompt": "The HR team must share its benefits agent with the maker of a primary agent. Which configuration is a prerequisite for sharing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authentication set to No authentication, so the primary agent can call it anonymously"
+      },
+      {
+        "id": "b",
+        "text": "Authenticate with Microsoft, recipient licenses, and the Teams + Microsoft 365 channel"
+      },
+      {
+        "id": "c",
+        "text": "Publishing to the demo website, which is the channel used for agent-to-agent calls"
+      },
+      {
+        "id": "d",
+        "text": "Granting the maker co-owner rights, so they can edit the benefits agent's instructions"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Teilen setzt voraus: Nutzerauthentifizierung „Authenticate with Microsoft“, Copilot-Studio-Pro-User-Lizenz für die Empfänger und Veröffentlichung in „Teams + Microsoft 365“ mit aktivierter Option „Make agent available in Microsoft 365 Copilot“. Geteilte Personen können den Agenten ansehen und testen, aber nicht bearbeiten.",
+    "source": {
+      "title": "Prepare an agent for other agents to connect",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/2-prepare-agent-connection",
+      "quote": "People you share with can view and test the agent, but they can't edit it or its content."
+    }
+  },
+  {
+    "id": "ab620-222",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Troubleshooting delegation",
+    "difficulty": "medium",
+    "prompt": "Match each delegation symptom to the fix the learning content recommends.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "The primary agent answers a request that belongs to a connected agent"
+      },
+      {
+        "id": "l2",
+        "text": "A request goes to the wrong connected agent"
+      },
+      {
+        "id": "l3",
+        "text": "A general request the primary agent should handle is delegated"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Make the connected agent's description more specific and check the primary agent's instructions for conflicts"
+      },
+      {
+        "id": "r2",
+        "text": "Remove overlap between the connected agents' descriptions so each names a distinct domain"
+      },
+      {
+        "id": "r3",
+        "text": "Narrow the connected agent's description so it doesn't claim general requests"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "Delegation hängt von Name und Beschreibung des Connected Agents, Nachricht und Kontext sowie den Anweisungen des Primäragenten ab. Getestet wird mit Nachrichten innerhalb, außerhalb und an der Grenze zwischen Domänen; nach jeder Änderung erneut testen.",
+    "source": {
+      "title": "Test and troubleshoot delegation",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/4-test-troubleshoot-delegation",
+      "quote": "Narrow the connected agent's description so it doesn't claim general requests."
+    }
+  },
+  {
+    "id": "ab620-223",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Workflow agent node options",
+    "difficulty": "medium",
+    "prompt": "An onboarding workflow needs a benefits summary from the HR benefits agent, which the HR team publishes and also uses in Teams. Which agent node option should the workflow use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "New agent for this workflow, because inline agents can be reused in other workflows"
+      },
+      {
+        "id": "b",
+        "text": "An existing agent, because it's published, reused elsewhere, and owned by another team"
+      },
+      {
+        "id": "c",
+        "text": "A Power Automate cloud flow calling the agent through Execute Agent and wait"
+      },
+      {
+        "id": "d",
+        "text": "A connected agent on the workflow's Build tab, because workflows delegate like agents"
+      }
+    ],
+    "correct": "b",
+    "explanation": "„An existing agent“ ruft einen veröffentlichten Agenten mit seiner Konfiguration auf und passt bei Wiederverwendung oder fremdem Eigentum. „New agent for this workflow“ ist inline, auf den Workflow beschränkt und nicht wiederverwendbar; Agent-Node-Evaluationen gibt es nur für Inline-Agenten.",
+    "source": {
+      "title": "Call an agent from a workflow agent node",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/5-call-agent-workflow-agent-node",
+      "quote": "If you need the same agent in more than one place, build it as a published agent and select it as an existing agent."
+    }
+  },
+  {
+    "id": "ab620-224",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Request human assistance when unsure",
+    "difficulty": "hard",
+    "prompt": "A workflow uses a new inline agent to approve exceptions to a benefits policy. Wrong decisions cost more than delays. What does turning on Request human assistance when unsure do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent escalates when unsure by emailing the connection owner and waits for a reply"
+      },
+      {
+        "id": "b",
+        "text": "The agent routes every decision to an assignee chosen in the node before it takes any action"
+      },
+      {
+        "id": "c",
+        "text": "The workflow skips the agent and sends the exception to the HR queue directly"
+      },
+      {
+        "id": "d",
+        "text": "The agent posts its decision to Teams and continues without waiting for input"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Bei einem neuen Inline-Agenten kann „Request human assistance when unsure“ aktiviert werden: Der Agent eskaliert bei geringer Sicherheit per E-Mail an den Connection Owner und wartet. Geeignet für Entscheidungen, bei denen Fehler teurer sind als Verzögerung. Für eine bestimmte, von der Richtlinie geforderte Person ist „Request for information“ die bessere Wahl.",
+    "source": {
+      "title": "Call an agent from a workflow agent node",
+      "url": "https://learn.microsoft.com/en-us/training/modules/build-connected-agent-solutions-github-copilot/5-call-agent-workflow-agent-node",
+      "quote": "The agent emails the connection owner for input and waits for a reply before it continues."
+    }
+  }
+]

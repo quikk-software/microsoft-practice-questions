@@ -1,0 +1,394 @@
+[
+  {
+    "id": "ab620-245",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Governance levels",
+    "difficulty": "medium",
+    "prompt": "A maker opens the authentication setting of a standard harness HR agent and finds that No authentication isn't available. What does this indicate, and who owns the decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent's schema name is locked; the maker can change it after republishing"
+      },
+      {
+        "id": "b",
+        "text": "A tenant-level data policy requires authentication; an admin owns the change"
+      },
+      {
+        "id": "c",
+        "text": "The agent uses generative orchestration, which disables unauthenticated chat"
+      },
+      {
+        "id": "d",
+        "text": "The agent is still a draft; the option appears once it is published"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Tenant-Admins setzen Datenrichtlinien, die nicht authentifizierte Nutzung, Kanäle, Wissensquellen und Connectors erlauben oder blockieren. Die Wirkung zeigt sich im Agenten: Fehlt „No authentication“, entfernt eine Richtlinie die Option, und die Entscheidung liegt bei einem Admin. Agent-Einstellungen wirken nur innerhalb der Grenzen von Tenant und Umgebung.",
+    "source": {
+      "title": "Understand the Copilot Studio governance model",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/2-governance-model",
+      "quote": "A data policy that requires authentication removes that option, so the decision belongs to an admin."
+    }
+  },
+  {
+    "id": "ab620-246",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Agent-level controls by harness",
+    "difficulty": "hard",
+    "prompt": "Match each agent-level control to how it appears on the GitHub Copilot harness.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Security settings location"
+      },
+      {
+        "id": "l2",
+        "text": "Authentication options"
+      },
+      {
+        "id": "l3",
+        "text": "Web channel security"
+      },
+      {
+        "id": "l4",
+        "text": "Setting that lets other agents invoke this agent"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Settings > Safety & access from the toolbar menu"
+      },
+      {
+        "id": "r2",
+        "text": "No authentication or Authenticate with Microsoft"
+      },
+      {
+        "id": "r3",
+        "text": "Secret 1 and Secret 2"
+      },
+      {
+        "id": "r4",
+        "text": "Allow other agents to connect on the AI & behavior tab"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Auf der Standard-Harness liegen Sicherheitseinstellungen unter Settings > Security mit drei Authentifizierungsoptionen (inkl. Authenticate manually) und „Require secured access“. Die GitHub-Copilot-Harness bietet zwei Optionen, Web-Channel-Sicherheit mit zwei Secrets und führt jede Aufgabe in einer gesicherten Sandbox aus.",
+    "source": {
+      "title": "Understand the Copilot Studio governance model",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/2-governance-model",
+      "quote": "The GitHub Copilot harness also runs each task in a secure sandbox that Copilot Studio governs."
+    }
+  },
+  {
+    "id": "ab620-247",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Zoned governance classification",
+    "difficulty": "medium",
+    "prompt": "An IT-approved maker builds an HR benefits agent in Copilot Studio. Employees across departments use it, it answers from HR data sources that need approval for shared use, and it has no service-level agreement. Which governance zone fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Zone 1, because it supports a single department's productivity"
+      },
+      {
+        "id": "b",
+        "text": "Zone 2, because it serves other teams and needs approved shared data sources"
+      },
+      {
+        "id": "c",
+        "text": "Zone 3, because any agent built in Copilot Studio is enterprise-grade by default"
+      },
+      {
+        "id": "d",
+        "text": "No zone, because zones apply only to agents with an SLA"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Zone 1: private, schreibgeschützte Agenten aus Inhalten, auf die der Maker Zugriff hat. Zone 2: IT-freigegebene Maker mit Coach bauen Agenten für andere Teams in IT-verwalteten Umgebungen. Zone 3: professionelle Entwickler und IT bauen große, geschäftskritische Agenten für die gesamte Organisation, oft mit SLA. Die Zone folgt Zweck und Risiko, nicht der Abteilung.",
+    "source": {
+      "title": "Apply a zoned governance strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/3-zoned-governance-strategy",
+      "quote": "Use Zone 1 for a private, read-only agent built from content its maker can already access."
+    }
+  },
+  {
+    "id": "ab620-248",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Environment groups and rules",
+    "difficulty": "hard",
+    "prompt": "An environment admin wants to change an agent sharing option in a Zone 2 environment, but the setting is read-only. The environment belongs to an environment group. What explains this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A published group rule owns the setting, so a tenant admin must change it at group level"
+      },
+      {
+        "id": "b",
+        "text": "The environment is unmanaged, so sharing settings are locked until Managed Environments is on"
+      },
+      {
+        "id": "c",
+        "text": "The agent is still a draft, and sharing settings unlock after the first publish"
+      },
+      {
+        "id": "d",
+        "text": "The environment belongs to two groups whose rules conflict and cancel each other"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Tenant-Admins definieren Regeln für eine Umgebungsgruppe (z. B. Agent-Sharing, generative KI, Transkriptzugriff). Beim Veröffentlichen erben alle Umgebungen der Gruppe die Regel, die Einstellung wird schreibgeschützt und lokal nicht überschreibbar. Jede Umgebung gehört zu genau einer Gruppe; Gruppen überschneiden sich nicht.",
+    "source": {
+      "title": "Apply a zoned governance strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/3-zoned-governance-strategy",
+      "quote": "Environment admins can't override the rule locally, so any change goes through a tenant admin at the group level."
+    }
+  },
+  {
+    "id": "ab620-249",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Authentication by audience and channel",
+    "difficulty": "hard",
+    "prompt": "Customers of a retail company sign in with a non-Microsoft OAuth 2.0 identity provider, and the agent must identify them to return order data. Which harness and authentication option support this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Copilot harness with Authenticate with Microsoft"
+      },
+      {
+        "id": "b",
+        "text": "Standard harness with Authenticate manually and generic OAuth 2.0"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Copilot harness with No authentication and web channel secrets"
+      },
+      {
+        "id": "d",
+        "text": "Standard harness with No authentication and Require secured access"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Nur die Standard-Harness bietet „Authenticate manually“ für Microsoft Entra ID V2 oder andere OAuth-2.0-Anbieter, mit Zugriffstoken für Topics. Die GitHub-Copilot-Harness unterstützt keinen anderen Identitätsanbieter. Web-Channel-Sicherheit schützt den Kanal, ersetzt aber keine Nutzerauthentifizierung für nutzerbezogene Daten.",
+    "source": {
+      "title": "Design an identity and authentication strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy",
+      "quote": "Neither option supports another identity provider"
+    }
+  },
+  {
+    "id": "ab620-250",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Authentication constraints",
+    "difficulty": "hard",
+    "prompt": "An architect reviews authentication choices for standard harness agents. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "Choosing Authenticate manually blocks the Teams + Microsoft 365 channel.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "With No authentication, sharing still limits which users can chat with the agent.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "If Authentication for agents later disallows a published agent's option, the agent stops responding until it complies.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "Require Microsoft authentication still allows Authenticate manually with any OAuth 2.0 provider.",
+        "correct": false
+      }
+    ],
+    "explanation": "Teams + Microsoft 365 unterstützt nur „Authenticate with Microsoft“. Sharing begrenzt Chat-Nutzer nur mit Microsoft-Authentifizierung oder manueller Entra-Authentifizierung mit „Require users to sign in“. „Authentication for agents“ (Preview) wirkt auch auf veröffentlichte Agenten; „Require Microsoft authentication“ erlaubt nur „Authenticate with Microsoft“.",
+    "source": {
+      "title": "Design an identity and authentication strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy",
+      "quote": "If a published agent's authentication option is no longer allowed, the agent can't publish updates and stops responding to users until its setting meets the requirement."
+    }
+  },
+  {
+    "id": "ab620-251",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Microsoft Entra Agent ID",
+    "difficulty": "hard",
+    "prompt": "Security wants Conditional Access to restrict an HR agent's connector calls to compliant devices. The agent runs in Microsoft Teams and Microsoft 365 Copilot. Where is Conditional Access on the agent identity enforced?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In both channels, because the Entra Agent ID is used for every channel"
+      },
+      {
+        "id": "b",
+        "text": "Only in Microsoft Teams, which authenticates end to end with the agent identity"
+      },
+      {
+        "id": "c",
+        "text": "Only in Microsoft 365 Copilot, because Teams uses the maker's credentials"
+      },
+      {
+        "id": "d",
+        "text": "In neither channel, because Conditional Access applies only to custom connectors"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Copilot Studio erstellt für neue Standard-Harness-Agenten automatisch eine Microsoft Entra Agent ID. Admins sehen Connector-Berechtigungen (nur First-Party- und zertifizierte Connectors), Sign-in-Logs und können Conditional Access anwenden. Erzwungen wird Conditional Access nur in Teams; in Microsoft 365 Copilot sind Berechtigungen sichtbar, aber nicht ausgewertet.",
+    "source": {
+      "title": "Design an identity and authentication strategy",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/4-identity-authentication-strategy",
+      "quote": "Conditional Access on the agent identity is enforced only when the agent runs in Microsoft Teams, because Teams is the only channel that authenticates end to end with the agent identity token."
+    }
+  },
+  {
+    "id": "ab620-252",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Channels by harness",
+    "difficulty": "medium",
+    "prompt": "A deployment plan requires the agent in SharePoint and in a native mobile app through Direct Line. The team intends to build it on the GitHub Copilot harness. What should you point out?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both channels are available on the GitHub Copilot harness after enabling web channel security"
+      },
+      {
+        "id": "b",
+        "text": "Neither SharePoint nor mobile apps are available on the GitHub Copilot harness"
+      },
+      {
+        "id": "c",
+        "text": "SharePoint is available, but mobile apps require the Copilot Chat harness"
+      },
+      {
+        "id": "d",
+        "text": "Mobile apps are available, but SharePoint requires Authenticate manually"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Die GitHub-Copilot-Harness bietet Microsoft 365 Copilot und Teams, die Demo-Website und Web-Apps per iframe. SharePoint, Mobile- und native Apps über Direct Line, Messaging-Plattformen und Dynamics 365 Customer Service gibt es nur auf der Standard-Harness. Hängt ein Plan an solchen Kanälen, wird die Harness Teil der Readiness-Entscheidung.",
+    "source": {
+      "title": "Evaluate channel options and pre-deployment readiness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/5-channel-deployment-readiness",
+      "quote": "If a deployment plan depends on a channel that the GitHub Copilot harness doesn't offer, such as SharePoint or a mobile app, the harness becomes part of the readiness decision."
+    }
+  },
+  {
+    "id": "ab620-253",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Responding to a blocked publish",
+    "difficulty": "medium",
+    "prompt": "Publishing a Zone 2 agent is blocked because a data policy blocks one of its connectors. A maker suggests moving the agent to a personal developer environment where the connector is allowed. What is the correct response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Approve it, because developer environments are designed for publishing blocked agents"
+      },
+      {
+        "id": "b",
+        "text": "Don't move it; change the agent or take the need to the admin who owns the policy"
+      },
+      {
+        "id": "c",
+        "text": "Approve it, but only after downloading the violation details for the audit log"
+      },
+      {
+        "id": "d",
+        "text": "Don't move it; delete the connector from the tenant so the policy no longer applies"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Zwei Wege: den Agenten anpassen (Connector oder Quelle entfernen, erlaubten Kanal wählen, Authentifizierung ändern) oder den Admin mit der Geschäftsbegründung kontaktieren; auf der Standard-Harness Details herunterladen. Ein Umzug in eine weniger restriktive Umgebung umgeht den Freigabepfad der Zone.",
+    "source": {
+      "title": "Evaluate channel options and pre-deployment readiness",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/5-channel-deployment-readiness",
+      "quote": "Don't move the agent to a less restricted environment, such as a personal developer environment, to get around a block."
+    }
+  },
+  {
+    "id": "ab620-254",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Agent inventory and Agent 365",
+    "difficulty": "hard",
+    "prompt": "An admin reviews published agents using agent inventory and Microsoft Agent 365. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "Inventory reflects the published version, so unpublished changes appear only after the next publish.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "The Harness column is returned as a field in programmatic inventory queries.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "Copilot Studio agents appear in the Agent 365 registry automatically when they're created.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "An agent set to No authentication still produces Agent 365 telemetry for unauthenticated sessions.",
+        "correct": false
+      }
+    ],
+    "explanation": "Inventory listet Entwurfs- und veröffentlichte Agenten mit Owner, Umgebung, Veröffentlichung, Authentifizierung, Kanälen, Sharing und Fähigkeiten (teils Preview, teils leer). Die Harness-Spalte gibt es in der Admin-Center-Ansicht, nicht in API-Abfragen. Agent 365 registriert Copilot-Studio-Agenten automatisch; Telemetrie setzt eine Agent-365-Lizenz, authentifizierte Sitzungen und keinen Multi-Tenant-Agenten voraus.",
+    "source": {
+      "title": "Monitor and govern agents using Agent 365 and agent inventory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/6-agent-365-inventory-observability",
+      "quote": "An agent set to No authentication doesn't produce Agent 365 telemetry for unauthenticated sessions."
+    }
+  },
+  {
+    "id": "ab620-255",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Blocking an agent",
+    "difficulty": "medium",
+    "prompt": "An admin blocks a published agent from inventory in the Power Platform admin center while investigating unexpected tool activity. What is the effect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent is deleted from its environment and must be restored later from a solution backup"
+      },
+      {
+        "id": "b",
+        "text": "No one can use it in any channel, but makers can still open and test it; it's reversible"
+      },
+      {
+        "id": "c",
+        "text": "End users can still chat in Teams, but new channels can't be added until it's unblocked"
+      },
+      {
+        "id": "d",
+        "text": "The agent's ownership is reassigned to the admin until the investigation is closed"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Blockieren ist reversibel: Maker können den Agenten in Copilot Studio öffnen und testen, aber niemand kann ihn in anderen Kanälen nutzen. Im Agent-365-Registry können Admins ebenfalls blockieren oder Ownership neu zuweisen; das Löschen eines Copilot-Studio-Agenten erfordert Environment-Admin-Rechte. Purview protokolliert jede Governance-Aktion.",
+    "source": {
+      "title": "Monitor and govern agents using Agent 365 and agent inventory",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-governance-security-strategy-copilot-studio/6-agent-365-inventory-observability",
+      "quote": "Makers can still open and test a blocked agent in Copilot Studio, but no one can use it in any other channel."
+    }
+  }
+]

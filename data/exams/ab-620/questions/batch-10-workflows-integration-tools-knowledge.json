@@ -1,0 +1,1045 @@
+[
+  {
+    "id": "ab620-178",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Human-in-the-loop decision point",
+    "difficulty": "medium",
+    "prompt": "An expense agent calls a reimbursement workflow. The employee confirms in chat that the agent should submit the claim. Policy requires a manager to approve claims above a threshold. Where should the manager's decision be collected?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the chat before the tool call, because the employee's confirmation already serves as the approval"
+      },
+      {
+        "id": "b",
+        "text": "Inside the workflow at the decision point, since user confirmation doesn't replace the manager"
+      },
+      {
+        "id": "c",
+        "text": "After the reimbursement is posted, so the manager can reverse it if the claim violates policy"
+      },
+      {
+        "id": "d",
+        "text": "Through the agent node's Request human assistance when unsure setting, which emails a chosen manager"
+      }
+    ],
+    "correct": "b",
+    "explanation": "End-User-Confirmation klärt, ob der Agent ein Tool aufrufen soll. Die In-Workflow-Entscheidung klärt, ob der Workflow eine Aktion ausführen darf, und gehört an den Entscheidungspunkt vor der abhängigen Aktion. „Request human assistance when unsure“ am Agent-Knoten mailt den Connection Owner statt eines gewählten Empfängers und eignet sich daher nicht, wenn eine Richtlinie eine bestimmte Person verlangt.",
+    "source": {
+      "title": "Decide when a workflow step needs a human decision",
+      "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/2-decide-when-workflow-step-needs-human-decision",
+      "quote": "A confirmation from the employee doesn't replace the manager's decision."
+    }
+  },
+  {
+    "id": "ab620-179",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Request for information action",
+    "difficulty": "hard",
+    "prompt": "A workflow on the GitHub Copilot harness uses the Request for information action to obtain a missing project code from the project owner. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "Title, Message, and Assigned to are required fields of the action.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "The request can be sent to an external project owner outside the tenant.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "If several people are assigned, the workflow uses the first response and ignores later ones.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "A project code that contains only digits should use the Number input type.",
+        "correct": false
+      }
+    ],
+    "explanation": "Die Aktion braucht Title, Message und Assigned to. Anfragen laufen über Outlook an Personen im eigenen Tenant, nicht an externe Empfänger. Bei mehreren Empfängern zählt die erste Antwort. Der Eingabetyp richtet sich nach der Bedeutung des Werts: Ein Projektcode identifiziert ein Projekt und bleibt Text, auch wenn er nur Ziffern enthält. Eingabenamen ohne Leerzeichen vermeiden ein bekanntes Problem mit {{ }}.",
+    "source": {
+      "title": "Implement a request-for-information pattern",
+      "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/3-implement-request-information-pattern",
+      "quote": "You can't use the action to send a request to an external project owner."
+    }
+  },
+  {
+    "id": "ab620-180",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Branching on a human decision",
+    "difficulty": "hard",
+    "prompt": "A workflow asks a manager for a Yes/No decision through Request for information before posting a large reimbursement, then branches on the Approved response. The manager has not answered after three days. What is the state of the run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The run takes the No branch, because an unanswered request is treated as a decline after the timeout"
+      },
+      {
+        "id": "b",
+        "text": "The run takes the Yes branch, because the employee already confirmed the submission in chat"
+      },
+      {
+        "id": "c",
+        "text": "The run waits; it reaches neither branch, and the reimbursement stays behind the gate"
+      },
+      {
+        "id": "d",
+        "text": "The run fails with an error, because the Request for information action has a 100-second limit"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Die Aktion pausiert den Workflow, bis eine Antwort eingeht. Ohne Antwort gibt es keinen Ja- oder Nein-Wert, daher erreicht der Lauf keinen Zweig. Eine Verzweigung auf Approved erzeugt weder Eskalation noch Frist noch No-Answer-Pfad, und eine ausstehende Antwort darf nicht als No behandelt werden. Die 100-Sekunden-Grenze betrifft „Respond to the agent“, nicht die Anfrage selbst.",
+    "source": {
+      "title": "Branch a workflow on a human decision",
+      "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/4-branch-workflow-human-decision",
+      "quote": "Until then, the branching step has no Yes or No value to check, so the run doesn't reach either branch and the reimbursement step stays behind the gate."
+    }
+  },
+  {
+    "id": "ab620-181",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Human review and the agent response window",
+    "difficulty": "hard",
+    "prompt": "An agent calls a workflow as a tool. The workflow requests a manager decision that usually takes several hours, and the design places this request before Respond to the agent so the agent can report the decision. What is the problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "None, because the workflow's ability to wait for the reviewer extends the agent's response window"
+      },
+      {
+        "id": "b",
+        "text": "A review that can take hours can't sit before Respond to the agent, which has a 100-second limit"
+      },
+      {
+        "id": "c",
+        "text": "Request for information cannot be used in workflows that start with When an agent calls the flow"
+      },
+      {
+        "id": "d",
+        "text": "The agent must use asynchronous response, which reports the manager's decision when it arrives"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Workflow, den ein Agent als Tool aufruft, muss innerhalb von 100 Sekunden über „Respond to the agent“ antworten. Eine menschliche Anfrage davor hält den Tool-Aufruf offen. Dauert die Prüfung Stunden oder Tage, darf der Agent nicht darauf warten und die Entscheidung im selben Tool-Aufruf melden.",
+    "source": {
+      "title": "Decide when a workflow step needs a human decision",
+      "url": "https://learn.microsoft.com/en-us/training/modules/add-human-loop-workflows-copilot-studio/2-decide-when-workflow-step-needs-human-decision",
+      "quote": "The workflow's ability to wait for that reviewer doesn't extend the agent's response window."
+    }
+  },
+  {
+    "id": "ab620-182",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Agent reasoning vs. deterministic workflow",
+    "difficulty": "medium",
+    "prompt": "A task agent answers questions such as \"Which tasks are overdue?\" and must send a notification email with a prescribed format when a milestone is reached. Which design does the learning content recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Let the agent compose and send the email itself, because reasoning adapts the format to each task"
+      },
+      {
+        "id": "b",
+        "text": "The agent reasons and decides; a workflow with defined inputs sends the email the same way every time"
+      },
+      {
+        "id": "c",
+        "text": "Build both the questions and the email as a single workflow, because workflows handle vague input best"
+      },
+      {
+        "id": "d",
+        "text": "Use a skill for the email format, because skills enforce field order more strictly than workflows"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Agent-Reasoning eignet sich für kontextabhängige Fragen, Zusammenfassungen und die Wahl zwischen Tools. Ein Workflow eignet sich, wenn Felder, Format oder Reihenfolge fest sind, ein Connector Nachrichten sendet oder Datensätze ändert, Bestätigung nötig ist oder Audit verlangt wird. Die meisten nützlichen Agenten kombinieren beides.",
+    "source": {
+      "title": "Plan workflow automation",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/2-plan-workflow-automation",
+      "quote": "The agent reasons about what to do; a workflow executes the predictable action."
+    }
+  },
+  {
+    "id": "ab620-183",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Workflow contract inputs",
+    "difficulty": "medium",
+    "prompt": "In testing, an agent sometimes calls a notification workflow with a guessed recipient address. The trigger input is named Recipient Email with the description \"Email address\". What is the most effective fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the input type from Text to Boolean so the agent must confirm the value"
+      },
+      {
+        "id": "b",
+        "text": "Rewrite the description to require a full work or school address and forbid guessing"
+      },
+      {
+        "id": "c",
+        "text": "Add a template input so the agent can pass the full email body including the recipient"
+      },
+      {
+        "id": "d",
+        "text": "Set the input to a Custom value so every notification goes to the same shared mailbox"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Der Agent liest die Eingabebeschreibungen, um Werte aus der Unterhaltung zu finden oder nachzufragen. Eine präzise Beschreibung (Zweck, Kontext, erwartetes Format, „Do not guess or infer this value“) reduziert fehlende und falsch interpretierte Werte. Der Vertrag soll minimal bleiben; eine feste Vorlage gehört in die Connector-Aktion.",
+    "source": {
+      "title": "Plan workflow automation",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/2-plan-workflow-automation",
+      "quote": "The agent reads input descriptions to determine which conversation values to use."
+    }
+  },
+  {
+    "id": "ab620-184",
+    "type": "multiple-choice",
+    "skillArea": "plan-configure",
+    "topic": "Workflow not available as a tool",
+    "difficulty": "medium",
+    "prompt": "A maker saved a notification workflow, but it doesn't appear when adding tools to the agent. Which two conditions must hold for the workflow to appear? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The workflow is published and its status is Ready"
+      },
+      {
+        "id": "b",
+        "text": "Asynchronous response in Respond to the agent is set to Off"
+      },
+      {
+        "id": "c",
+        "text": "The workflow uses a Recurrence trigger to run independently"
+      },
+      {
+        "id": "d",
+        "text": "The workflow is shared with every end user as run-only"
+      },
+      {
+        "id": "e",
+        "text": "The workflow contains at least one approval step"
+      }
+    ],
+    "correct": [
+      "a",
+      "b"
+    ],
+    "explanation": "Ein agent-aufrufbarer Workflow nutzt „When an agent calls the flow“ und „Respond to the agent“, hat „Asynchronous response“ auf Off und ist veröffentlicht mit Status Ready. Ein Entwurf (Draft) steht Agenten nicht zur Verfügung; der Status wechselt beim Veröffentlichen über Publishing zu Ready oder Error.",
+    "source": {
+      "title": "Build and publish a standalone workflow",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/3-build-publish-standalone-workflow",
+      "quote": "Until the status is Ready, the workflow doesn't appear as an available tool when you add tools to an agent."
+    }
+  },
+  {
+    "id": "ab620-185",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "End-user confirmation for workflow tools",
+    "difficulty": "easy",
+    "prompt": "A workflow tool sends an email to another employee. The team wants the user to approve the action before it runs. Which tool setting achieves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set every input to Custom value so the workflow cannot run without maker approval"
+      },
+      {
+        "id": "b",
+        "text": "Set Ask the end user before running to Yes and adjust the confirmation prompt"
+      },
+      {
+        "id": "c",
+        "text": "Set the Completion behavior to Show a message so the user sees the result first"
+      },
+      {
+        "id": "d",
+        "text": "Add a Request for information step addressed to the user who started the chat"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Für folgenreiche Aktionen (Nachricht senden, Datensatz anlegen oder ändern, schwer umkehrbar) wird „Ask the end user before running“ auf Yes gesetzt. Der Agent zeigt die Bestätigung und wartet; bei Abbruch läuft der Workflow nicht.",
+    "source": {
+      "title": "Add and configure a workflow tool for an agent",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/4-add-configure-workflow-tool",
+      "quote": "When the agent is ready to call the tool, it presents the confirmation message and waits for the user to approve or cancel."
+    }
+  },
+  {
+    "id": "ab620-186",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Diagnosing workflow tool problems",
+    "difficulty": "medium",
+    "prompt": "Match each observed behavior of a workflow tool to where you should look first.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "The agent never selects the workflow"
+      },
+      {
+        "id": "l2",
+        "text": "The agent calls the workflow with a wrong input value"
+      },
+      {
+        "id": "l3",
+        "text": "The agent runs the workflow without asking the user"
+      },
+      {
+        "id": "l4",
+        "text": "The workflow runs but the email never arrives"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Tool description in the configuration panel"
+      },
+      {
+        "id": "r2",
+        "text": "Input description in the tool configuration"
+      },
+      {
+        "id": "r3",
+        "text": "Ask the end user before running setting"
+      },
+      {
+        "id": "r4",
+        "text": "Activity panel and connector action details"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Die Diagnosetabelle ordnet Fehlerbilder ihrer Ursache zu: zu vage Tool-Beschreibung, unklare Eingabebeschreibung, fehlende Bestätigungseinstellung, Verbindungs-, Empfänger- oder Connector-Fehler (Activity-Panel). Ein Status Error deutet auf Veröffentlichungs- oder Authentifizierungsprobleme.",
+    "source": {
+      "title": "Test and troubleshoot workflow behavior",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/5-test-troubleshoot-workflow",
+      "quote": "Ask the end user before running setting"
+    }
+  },
+  {
+    "id": "ab620-187",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "Testing workflows in the designer",
+    "difficulty": "hard",
+    "prompt": "A maker wants to check only the Send an email (V2) action with sample values, without publishing the workflow. Which test should the maker use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A whole-workflow test from the Test command, because it runs only the selected action"
+      },
+      {
+        "id": "b",
+        "text": "A node test on the action, which runs only that action and doesn't publish the workflow"
+      },
+      {
+        "id": "c",
+        "text": "A Preview conversation, because Preview never calls live connectors"
+      },
+      {
+        "id": "d",
+        "text": "An evaluation run, because evaluations test single actions against expected outputs"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Node-Test führt nur die gewählte Aktion mit Beispielwerten gegen den Connector aus und veröffentlicht nichts. Ein Whole-Workflow-Test führt den gesamten Workflow aus und kann Änderungen vorher automatisch speichern und veröffentlichen. Beide nutzen Live-Connectoren und können echte E-Mails senden.",
+    "source": {
+      "title": "Test and troubleshoot workflow behavior",
+      "url": "https://learn.microsoft.com/en-us/training/modules/automate-agent-tasks-workflows-copilot-studio/5-test-troubleshoot-workflow",
+      "quote": "A whole-workflow test can automatically save and publish changes before it runs; a node test doesn't publish the workflow."
+    }
+  },
+  {
+    "id": "ab620-188",
+    "type": "matching",
+    "skillArea": "plan-configure",
+    "topic": "Knowledge, tool, or connected agent",
+    "difficulty": "medium",
+    "prompt": "A utility's case agent must handle four requests. Match each request to the agent component it calls for.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "\"What does the current escalation policy say?\""
+      },
+      {
+        "id": "l2",
+        "text": "\"What's the status of case 204?\""
+      },
+      {
+        "id": "l3",
+        "text": "\"Submit the approved update for case 204.\""
+      },
+      {
+        "id": "l4",
+        "text": "\"Ask the specialist team to assess this exception.\""
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Knowledge"
+      },
+      {
+        "id": "r2",
+        "text": "Tool (read)"
+      },
+      {
+        "id": "r3",
+        "text": "Tool (write)"
+      },
+      {
+        "id": "r4",
+        "text": "Connected agent"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Wissen beantwortet Fragen aus Inhalten, Tools lesen aktuelle Daten oder ändern Systeme, ein Connected Agent übernimmt Spezialarbeit, die ein anderer Agent verantwortet. Lesen und Schreiben werden getrennt geplant, weil sie unterschiedliche Berechtigungen brauchen können. Skills sind keine Integrationswahl.",
+    "source": {
+      "title": "Identify the capability each business need calls for",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/2-identify-capability-business-need",
+      "quote": "Permission to read case records doesn't necessarily include permission to change them."
+    }
+  },
+  {
+    "id": "ab620-189",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "When to add a connected agent",
+    "difficulty": "medium",
+    "prompt": "A maker proposes a separate connected agent that only looks up one extra field from a database. The field uses the same access and governance as the main agent, and the same team owns everything. What should you recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build the connected agent, because separating each data source improves routing accuracy"
+      },
+      {
+        "id": "b",
+        "text": "Keep the work in the main agent and use a knowledge source or tool for the extra data"
+      },
+      {
+        "id": "c",
+        "text": "Use a skill, because skills are the integration choice for single database lookups"
+      },
+      {
+        "id": "d",
+        "text": "Use Work IQ, because it reads any database a user has permission to see"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Connected Agent lohnt sich bei eigener Domäne mit eigenem Wissen und Tools, abweichendem Zugriff oder Governance, Wiederverwendung durch mehrere Agenten oder Eigentum eines anderen Teams. Trifft nichts davon zu, bleibt die Arbeit im Agenten; jeder zusätzliche Agent kostet Design-, Test- und Wartungsaufwand.",
+    "source": {
+      "title": "Identify the capability each business need calls for",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/2-identify-capability-business-need",
+      "quote": "If your agent needs only one more source of data, a knowledge source or tool may be the simpler choice."
+    }
+  },
+  {
+    "id": "ab620-190",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Foundry IQ, Fabric IQ, Work IQ",
+    "difficulty": "medium",
+    "prompt": "Match each requirement to the IQ tool the learning content recommends.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Answer procedure questions from a knowledge base another team built and tunes in Microsoft Foundry"
+      },
+      {
+        "id": "l2",
+        "text": "Answer analytical questions about business data grounded in the organization's semantic model"
+      },
+      {
+        "id": "l3",
+        "text": "Answer requests that depend on a person's email, calendar, and Teams context"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Foundry IQ"
+      },
+      {
+        "id": "r2",
+        "text": "Fabric IQ (preview)"
+      },
+      {
+        "id": "r3",
+        "text": "Work IQ (preview)"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3"
+    },
+    "explanation": "Die IQ-Tools bringen Kontext aus Plattformen, in denen die Organisation Daten bereits verwaltet: Foundry IQ (getunte Wissensbasis in Foundry), Fabric IQ (Geschäftsdaten und Analytik mit semantischem Modell) und Work IQ (Microsoft-365-Kontext über MCP-Tools). Alle werden als Tool hinzugefügt.",
+    "source": {
+      "title": "Compare agent tools",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/3-compare-agent-tools",
+      "quote": "Foundry IQ, Fabric IQ, and Work IQ mainly bring context into the conversation."
+    }
+  },
+  {
+    "id": "ab620-191",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "MCP server limits",
+    "difficulty": "hard",
+    "prompt": "An agent on the GitHub Copilot harness has six MCP servers attached. In some turns, tools from one server are never called even though the request matches them. Which explanation from the learning content fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MCP servers on this harness can only expose one tool each, so extra tools are hidden"
+      },
+      {
+        "id": "b",
+        "text": "Only a capped number of servers can run at once in a conversation, so extra ones are skipped"
+      },
+      {
+        "id": "c",
+        "text": "The orchestrator ignores MCP servers whose descriptions were written by the maker"
+      },
+      {
+        "id": "d",
+        "text": "MCP servers run only in classic orchestration, so they are skipped on the GitHub Copilot harness"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Ein Agent kann mehrere MCP-Server verbinden, aber die Zahl gleichzeitig laufender Server pro Unterhaltung ist begrenzt; überzählige Server werden in diesem Turn übersprungen. Deshalb nur benötigte Server anhängen. Beim Hinzufügen werden alle Tools eines Servers verfügbar; einzelne Tools lassen sich abschalten.",
+    "source": {
+      "title": "Compare agent tools",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/3-compare-agent-tools",
+      "quote": "If the agent tries to use more servers than that in one turn, the extra servers are skipped for that turn, so attach only the servers the agent needs."
+    }
+  },
+  {
+    "id": "ab620-192",
+    "type": "yes-no",
+    "skillArea": "plan-configure",
+    "topic": "Identity and access for integration approaches",
+    "difficulty": "hard",
+    "prompt": "You validate access for the integration approaches of an agent on the GitHub Copilot harness. Evaluate each statement.",
+    "statements": [
+      {
+        "id": "s1",
+        "text": "A connected agent must also run on the GitHub Copilot harness, be in the same environment, be published, and allow connections.",
+        "correct": true
+      },
+      {
+        "id": "s2",
+        "text": "Each agent can have several Foundry IQ connections, one per knowledge base.",
+        "correct": false
+      },
+      {
+        "id": "s3",
+        "text": "Work IQ can send email only after an administrator turns on write operations in the Microsoft 365 admin center.",
+        "correct": true
+      },
+      {
+        "id": "s4",
+        "text": "If an administrator turns off maker-provided credentials, tools fall back to end-user credentials.",
+        "correct": true
+      }
+    ],
+    "explanation": "Für Connected Agents gilt: GitHub-Copilot-Harness, gleiche Umgebung, veröffentlicht, Verbindung erlaubt, Eigentum oder Freigabe. Pro Agent ist eine Foundry-IQ-Verbindung möglich. Work IQ ist schreibgeschützt, bis ein Admin Schreiboperationen aktiviert. Ist die Maker-Anmeldung abgeschaltet, verbinden sich Tools mit Endnutzer-Anmeldedaten.",
+    "source": {
+      "title": "Confirm identity and access for each approach",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/4-confirm-identity-access",
+      "quote": "Tools then connect with end-user credentials, and users sign in when a tool needs it."
+    }
+  },
+  {
+    "id": "ab620-193",
+    "type": "single-choice",
+    "skillArea": "plan-configure",
+    "topic": "End-user vs. maker-provided credentials",
+    "difficulty": "medium",
+    "prompt": "A case agent must record each case update under the staff member who requested it, while case lookups use one service identity approved by IT. Which credential design fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Maker-provided credentials for updates and end-user credentials for lookups"
+      },
+      {
+        "id": "b",
+        "text": "End-user credentials for updates and maker-provided credentials for lookups"
+      },
+      {
+        "id": "c",
+        "text": "Maker-provided credentials for both, with the requester's name passed as an input"
+      },
+      {
+        "id": "d",
+        "text": "End-user credentials for both, with IT granting every user lookup rights"
+      }
+    ],
+    "correct": "b",
+    "explanation": "End-User-Anmeldedaten passen, wenn individuelle Berechtigungen gelten oder Aktionen unter der anfragenden Person protokolliert werden sollen. Maker-Anmeldedaten passen für Systeme, auf die Nutzer keinen eigenen Zugriff haben; alle Nutzer erreichen dann, was diese Anmeldedaten erlauben, also Rechte minimal halten.",
+    "source": {
+      "title": "Confirm identity and access for each approach",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/4-confirm-identity-access",
+      "quote": "For example, a case update might need to be recorded under the staff member who requested it, while a case lookup might use one set of credentials that the utility's IT team approves for the agent."
+    }
+  },
+  {
+    "id": "ab620-194",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Tool descriptions and access control",
+    "difficulty": "hard",
+    "prompt": "A Submit case update tool's description says to use it only when approval is recorded. A reviewer asks whether this prevents unapproved updates. What is the correct answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Yes, because the orchestrator refuses to call a tool whose description condition is not met"
+      },
+      {
+        "id": "b",
+        "text": "No, the description guides selection; permissions and the approval process decide if an update happens"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the same condition is repeated in the agent's instructions, which then act as an access control"
+      },
+      {
+        "id": "d",
+        "text": "No, because descriptions are ignored for tools that write data and only used for read tools"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Eine Beschreibung steuert die Auswahl, nicht den Zugriff. Gute Beschreibungen sagen, wann das Tool genutzt wird, was es zurückgibt und grenzen es von anderen Tools ab. Ob ein Update tatsächlich passieren darf, entscheiden die Berechtigungen des Tools und der Genehmigungsprozess.",
+    "source": {
+      "title": "Write descriptions that help the agent choose",
+      "url": "https://learn.microsoft.com/en-us/training/modules/design-integration-strategies-agents-github-copilot/5-write-capability-descriptions",
+      "quote": "A description guides the agent's choice, but it doesn't control access."
+    }
+  },
+  {
+    "id": "ab620-195",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Choosing the smallest tool component",
+    "difficulty": "medium",
+    "prompt": "Submitting an equipment request means creating one SharePoint list item. Later, the organization requires a manager approval before the item exists. How should the tool choice change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep the connector action and add an instruction telling the agent to ask the manager first"
+      },
+      {
+        "id": "b",
+        "text": "Switch to a workflow, because the requirement is now a fixed sequence of steps"
+      },
+      {
+        "id": "c",
+        "text": "Switch to an MCP server, because approvals require the MCP standard"
+      },
+      {
+        "id": "d",
+        "text": "Switch to a knowledge source, because approval rules are stored in policy documents"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Wähle die kleinste Komponente, die die Anforderung erfüllt: Für das reine Anlegen genügt die Connector-Aktion „Create item“. Verlangt die Organisation vorher eine Genehmigung, ist das eine feste Schrittfolge, und ein Workflow passt.",
+    "source": {
+      "title": "Choose a tool for an enterprise action",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/2-choose-tool-enterprise-action",
+      "quote": "If your organization requires an approval before the item exists, the requirement is a fixed sequence of steps, and a workflow fits."
+    }
+  },
+  {
+    "id": "ab620-196",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Connector actions and connections",
+    "difficulty": "medium",
+    "prompt": "A help agent needs to look up one equipment request by its SharePoint item ID and create new requests. The SharePoint connector offers several read and write actions. Which configuration follows the guidance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make all connector actions available so the orchestrator can choose the best one per request"
+      },
+      {
+        "id": "b",
+        "text": "Make only Get item and Create item available, which limits what the agent can do to the list"
+      },
+      {
+        "id": "c",
+        "text": "Make only Get items available and let the agent create items through its instructions"
+      },
+      {
+        "id": "d",
+        "text": "Leave actions unselected; the orchestrator infers the needed actions from the connection"
+      }
+    ],
+    "correct": "b",
+    "explanation": "Eine Aktion definiert, was das Tool tut; die Verbindung ist der authentifizierte Zugang. Nur die passende Leseaktion (Get item bei SharePoint-ID, Get items mit Filter bei anderer Spalte) und Create item freigeben. Eine nicht freigegebene Aktion kann der Agent nicht aufrufen.",
+    "source": {
+      "title": "Add a tool for an enterprise action",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/3-add-tool-enterprise-action",
+      "quote": "An action that you leave out is one the agent can't call."
+    }
+  },
+  {
+    "id": "ab620-197",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Blocked tools",
+    "difficulty": "easy",
+    "prompt": "In the Add a tool dialog, a maker sees a connector that appears disabled and can't be selected. What should the maker do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hover over the cross icon to read the policy restriction and contact an administrator"
+      },
+      {
+        "id": "b",
+        "text": "Change the data policy in the agent's Settings so the connector can be added"
+      },
+      {
+        "id": "c",
+        "text": "Add the connector through Custom Connector on the Advanced tab instead"
+      },
+      {
+        "id": "d",
+        "text": "Reconnect the connector with maker-provided credentials to bypass the block"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Governance-Richtlinien wie Datenrichtlinien können Tools sperren (Preview). Gesperrte Tools erscheinen deaktiviert; das Kreuzsymbol nennt die Einschränkung. Eine Richtlinie lässt sich im Agenten nicht ändern, also Administrator fragen oder eine freigegebene Alternative nutzen.",
+    "source": {
+      "title": "Add a tool for an enterprise action",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/3-add-tool-enterprise-action",
+      "quote": "You can't change a policy restriction from within your agent."
+    }
+  },
+  {
+    "id": "ab620-198",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Diagnosing tool problems by layer",
+    "difficulty": "hard",
+    "prompt": "Match each activity-trace observation to the layer it points to.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "No tool node appears for a request that should call the tool"
+      },
+      {
+        "id": "l2",
+        "text": "The expected tool node appears, but its input values are missing or wrong"
+      },
+      {
+        "id": "l3",
+        "text": "The expected tool and inputs appear, but the output doesn't match the list item"
+      },
+      {
+        "id": "l4",
+        "text": "An Error node shows an authentication failure"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Routing"
+      },
+      {
+        "id": "r2",
+        "text": "Inputs"
+      },
+      {
+        "id": "r3",
+        "text": "Results"
+      },
+      {
+        "id": "r4",
+        "text": "Connection"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Die Schichten werden in Reihenfolge geprüft: Routing (Name, Beschreibung, Anweisungen, Tool hinzugefügt?), Inputs (Inputs-Panel, Beschreibung), Results (Konfiguration, Aktionen, Daten), Connection (Anmeldedaten, Dienstverfügbarkeit). Spätere Schichten liefern erst Evidenz, wenn die früheren funktionieren.",
+    "source": {
+      "title": "Test tool use and plan evaluations",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/5-test-tool-use-plan-evaluations",
+      "quote": "Check the layers in order, because a later layer only produces evidence when the earlier ones work."
+    }
+  },
+  {
+    "id": "ab620-199",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "Repeatable evaluation cases for tools",
+    "difficulty": "hard",
+    "prompt": "You choose test cases to keep for repeated evaluation runs of an equipment-request tool. Which case needs special handling before you keep it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A positive status lookup against an authorized test item whose status you keep stable"
+      },
+      {
+        "id": "b",
+        "text": "A negative case, such as a policy question that knowledge should answer without a tool call"
+      },
+      {
+        "id": "c",
+        "text": "A request that creates a new list item, because each run adds another item to the list"
+      },
+      {
+        "id": "d",
+        "text": "An input case that checks whether the agent extracts the request number from other wording"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Empfohlen sind ein positiver, ein negativer, ein Input-Fall und ein Lookup mit bekanntem Ergebnis. Schreibaktionen sind anders zu behandeln: Jeder Lauf legt ein neues Element an; solche Fälle nur mit Testdaten und unter Berücksichtigung der erzeugten Einträge behalten. Bauen, Testen und Evaluieren kann Copilot Credits verbrauchen.",
+    "source": {
+      "title": "Test tool use and plan evaluations",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/5-test-tool-use-plan-evaluations",
+      "quote": "Each run of a case that creates an item adds another item to the list."
+    }
+  },
+  {
+    "id": "ab620-200",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Preview configuration changes",
+    "difficulty": "medium",
+    "prompt": "During an active Preview conversation, a maker edits a tool description on the Build tab. When does the new description take effect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only after the agent is republished to its channels"
+      },
+      {
+        "id": "b",
+        "text": "Immediately, including the turn that is currently in progress"
+      },
+      {
+        "id": "c",
+        "text": "On the next turn; if not after a couple of turns, select New chat"
+      },
+      {
+        "id": "d",
+        "text": "Only after the maker signs out and signs in again"
+      }
+    ],
+    "correct": "c",
+    "explanation": "Ein laufender Turn nutzt noch die vorherige Konfiguration, der nächste übernimmt die Änderungen automatisch. Greift eine Änderung nach ein paar Turns nicht, startet „New chat“ eine Unterhaltung ohne vorherigen Kontext.",
+    "source": {
+      "title": "Refine tool selection with descriptions",
+      "url": "https://learn.microsoft.com/en-us/training/modules/extend-agents-tools-github-copilot/4-refine-tool-selection-descriptions",
+      "quote": "If a change doesn't take effect after a couple of turns, select New chat to start a new conversation."
+    }
+  },
+  {
+    "id": "ab620-201",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Choosing a knowledge source",
+    "difficulty": "medium",
+    "prompt": "A policy owner keeps editing the original Word document in SharePoint. The maker uploaded a copy of it as knowledge. Employees report outdated answers. What explains this and what should change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uploads are copies that don't change with the original; use the SharePoint library as source"
+      },
+      {
+        "id": "b",
+        "text": "SharePoint changes reach agents only weekly; reupload the file after each edit instead"
+      },
+      {
+        "id": "c",
+        "text": "The agent caches answers per user; ask employees to start a New chat each time"
+      },
+      {
+        "id": "d",
+        "text": "Uploaded files expire after 30 days; set a reminder to refresh the knowledge source"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Änderungen in SharePoint erreichen den Agenten automatisch; die Konfiguration wird nur bei geänderter Ablage oder Verbindung angepasst. Eine hochgeladene Datei ist eine Kopie. Weitere Auswahlfragen: Wer besitzt die maßgebliche Version, welcher kleinste Umfang enthält die Antwort, ist die Bedeutung der Daten klar?",
+    "source": {
+      "title": "Compare available knowledge sources",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/2-compare-available-knowledge-sources",
+      "quote": "An uploaded file is a copy, so it doesn't change when the owner edits the original."
+    }
+  },
+  {
+    "id": "ab620-202",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "SharePoint document titles",
+    "difficulty": "easy",
+    "prompt": "A SharePoint policy library contains files titled Document1 and Scan_0042. Employees asking about remote work rarely get answers from them. Which fix does the learning content suggest?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have owners rename titles using the words employees use in their questions"
+      },
+      {
+        "id": "b",
+        "text": "Upload the files separately so the agent indexes them as attachments"
+      },
+      {
+        "id": "c",
+        "text": "Turn on Search all websites so the agent finds the policies elsewhere"
+      },
+      {
+        "id": "d",
+        "text": "Move the files to Dataverse so the agent queries them as table rows"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Der Agent nutzt den Dokumenttitel als ein Signal bei der Auswahl von SharePoint-Inhalten. Titel in der Sprache der Fragen machen Dokumente leichter auffindbar; Owner können die Title-Spalte anpassen, und der Agent übernimmt geänderte Titel automatisch.",
+    "source": {
+      "title": "Compare available knowledge sources",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/2-compare-available-knowledge-sources",
+      "quote": "A title that uses the words employees use in their questions makes a document easier to find."
+    }
+  },
+  {
+    "id": "ab620-203",
+    "type": "single-choice",
+    "skillArea": "integrate-extend",
+    "topic": "Copilot connector types",
+    "difficulty": "hard",
+    "prompt": "A maker plans to use a Copilot connector for known-issue history from Azure DevOps. The admin says it is a federated connector. How does this differ from a synced connector?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A federated connector fetches data in real time instead of indexing it into Microsoft Graph"
+      },
+      {
+        "id": "b",
+        "text": "A federated connector is configured by the maker inside the agent instead of by an admin"
+      },
+      {
+        "id": "c",
+        "text": "A federated connector ignores source permissions, while a synced connector enforces them"
+      },
+      {
+        "id": "d",
+        "text": "A federated connector is available only on the standard harness, not on the GitHub Copilot harness"
+      }
+    ],
+    "correct": "a",
+    "explanation": "Synced Connectors indexieren Inhalte in Microsoft Graph, die Verbindung richtet meist ein Admin im Microsoft 365 Admin Center ein. Federated Connectors holen Daten in Echtzeit. Bei beiden erfolgt die Einrichtung außerhalb des Agenten; Vorschläge im Add-knowledge-Dialog erscheinen nur bei installierten und freigegebenen Connectoren.",
+    "source": {
+      "title": "Add a knowledge source",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/3-add-knowledge-source",
+      "quote": "A federated connector fetches data in real time instead of indexing it."
+    }
+  },
+  {
+    "id": "ab620-204",
+    "type": "matching",
+    "skillArea": "integrate-extend",
+    "topic": "Diagnosing knowledge answers",
+    "difficulty": "hard",
+    "prompt": "Match each observation from testing a grounded agent to its likely cause.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "The intended source doesn't appear in the Searched knowledge card"
+      },
+      {
+        "id": "l2",
+        "text": "The intended source appears, but the retrieved content is stale"
+      },
+      {
+        "id": "l3",
+        "text": "Relevant content is retrieved, but the answer goes beyond it"
+      },
+      {
+        "id": "l4",
+        "text": "The answer works for the maker but not for another employee"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "Source selection"
+      },
+      {
+        "id": "r2",
+        "text": "Content"
+      },
+      {
+        "id": "r3",
+        "text": "Instructions or presentation"
+      },
+      {
+        "id": "r4",
+        "text": "Audience access"
+      }
+    ],
+    "correct": {
+      "l1": "r1",
+      "l2": "r2",
+      "l3": "r3",
+      "l4": "r4"
+    },
+    "explanation": "Jedes Muster im Activity Trace verweist auf eine Ursache und einen Verantwortlichen: Quellenauswahl (Maker: Beschreibung, Scope; Owner: Titel), Inhalt (Content Owner), Anweisungen (Maker), Zielgruppenzugriff (Owner oder Admin). Probleme dort beheben, wo sie entstehen, und je Test nur einen Faktor ändern.",
+    "source": {
+      "title": "Validate grounded answers and refine source selection",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/4-validate-grounded-answers-refine-source-selection",
+      "quote": "Rewriting instructions doesn't update a stale policy document, and a better description doesn't give a user access to a record."
+    }
+  },
+  {
+    "id": "ab620-205",
+    "type": "single-choice",
+    "skillArea": "test-manage",
+    "topic": "General quality and source verification",
+    "difficulty": "hard",
+    "prompt": "An evaluation shows Pass for \"Which laptop models am I allowed to order?\" The expected source is the purchasing records table in Dataverse. What does the Pass result prove?",
+    "options": [
+      {
+        "id": "a",
+        "text": "That the answer came from the purchasing records table and matches the expected response"
+      },
+      {
+        "id": "b",
+        "text": "That the response met quality standards like relevance and completeness, not its source"
+      },
+      {
+        "id": "c",
+        "text": "That every employee profile receives the same answer regardless of access"
+      },
+      {
+        "id": "d",
+        "text": "That the activity trace contained a Knowledge node for the Dataverse table"
+      }
+    ],
+    "correct": "b",
+    "explanation": "General quality bewertet Relevanz und Vollständigkeit und vergleicht nicht mit der erwarteten Antwort. Ein Pass zeigt weder die genutzte Quelle noch Übereinstimmung mit der Referenz; die Quelle wird in Preview über den Activity Trace geprüft. Evaluationen laufen unter einem Nutzerprofil, das bei Vergleichen gleich sein sollte.",
+    "source": {
+      "title": "Plan evaluations for grounded answers",
+      "url": "https://learn.microsoft.com/en-us/training/modules/ground-agents-enterprise-knowledge-github-copilot/5-plan-evaluations-grounded-answers",
+      "quote": "It doesn't show that the answer came from the intended source or that it matches your expected response."
+    }
+  }
+]
